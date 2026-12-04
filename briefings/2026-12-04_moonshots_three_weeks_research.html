@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonshots, Three Weeks: Nvidia’s Return, Anthropic’s IPO and “Math Is Cooked”</title>
+<meta name="description" content="Three weeks of the Moonshots podcast, organised by theme: Nvidia’s exit and return, Anthropic’s IPO, “math is cooked”, orbital compute, pacing, longevity and home robots. The hosts’ arguments, 14 checks, and what critics say.">
+<meta name="wz-icon" content="rocket">
+<meta name="wz-color" content="#e65100">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Moonshots podcast · 14 Nov – 2 Dec 2026 · Short read: arguments, checks, perspectives</div>
+  <h1>Moonshots, Three Weeks: Nvidia’s Return, Anthropic’s IPO and “Math Is Cooked”</h1>
+  <p>In three weeks the show went from a CEO’s exit to a record IPO, a certified Riemann proof, a crypto scare and a million-satellite licence. What the hosts argued, which of their numbers hold, and what sceptics, mathematicians, astronomers and cryptographers say back.</p>
+  <div class="meta"><span>8 episodes, about 14 hours</span><span>English, auto-transcripts</span><span>As of 4 Dec 2026</span></div>
+</div>
+
+<div class="epistemic"><b>About this piece.</b> <b>Source:</b> eight episodes of the Moonshots podcast (Peter Diamandis with Alexander Wissner-Gross, Dave Blundin, Salim Ismail and Emad Mostaque in varying line-ups): 14 Nov (#311, 2:00:54), 16 Nov (Figure AI, 2:12:13), 19 Nov (Anthropic IPO, live, 1:58:11), 21/22 Nov (#314 with Steve Jurvetson, 2:11:12), 24 Nov (#315, 1:16:40), 26 Nov (Thanksgiving, #316, 51:43), 28 Nov (#317 with David Sinclair, 2:03:44), 2 Dec (#318, 2:10:32); plus three Innermost Loop newsletter issues (20, 23, 27 Nov). <b>Transcripts:</b> podscripts.co auto-transcripts with timestamps but no speaker labels, each read through a filtered pass of roughly 15 to 35 percent of the text. We attribute only where the transcript or context names the speaker; otherwise “a host” or “speaker unclear”. <b>Quote fidelity:</b> block quotes and quoted fragments are as transcribed by auto-transcription, speakers as given in our notes; everything else is paraphrase. <b>Checks:</b> 14 claims were checked on 4 Dec against primary and secondary sources. Scores: C5 primary source, C4 two independent sources, C3 one credible source, C2 aggregator or background knowledge, C1 no source found; where sources gave a range we took the lower number. <b>Not verified:</b> most other episode figures (SpaceX compute and cost, the $120.5B SpaceX agreements, Colossus build times, Optimus timing, Salim Ismail’s CEO statistics, Emad Mostaque’s Lean paper), unlabelled speakers. <b>Compiler disclosure:</b> written with an Anthropic model (Claude). Anthropic is a central subject of this piece: its IPO, the Riemann proof built with its model, its cryptography papers and Amodei’s pacing essay all appear below. <b>Not investment advice.</b></div>
+
+<div class="navchips">
+  <a href="#kt">Key takeaways</a><a href="#p1">I · The conversation</a><a href="#p2">II · Other perspectives</a><a href="#bp">The big picture</a><a href="#sig">Signposts</a><a href="#p3">III · Worth knowing</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="sechead" id="kt"><div class="num">&#9889;</div><h2>Key takeaways</h2></div>
+<div class="card">
+  <ul class="tight">
+    <li><b>The pattern.</b> Each week one frontier was treated as nearly settled: a chip CEO who left and returned within ten days, a record IPO, a certified Riemann proof, cryptography “cooked”, a million satellites licensed, a pause proposed by a lab’s own chief. The arguments are strongest where an outside document exists and weakest where the speakers are the only source.</li>
+    <li><b>Corrections.</b> Huang’s rally was about 31%, not 36%. Anthropic’s base raise was about $81B; the $64B was the marketing range, and valuation figures conflict. Gemini 4 Neon is third on Artificial Analysis, not first. The “2048-bit crack” was a rumour; the 30 Nov papers were lattice cryptography, impractical at real key sizes.</li>
+    <li><b>Tone moved from celebration to caution.</b> On 19 Nov the IPO was “the biggest wealth event in history”; by 22 Nov the talk was digestion, quarterly pressure and dependence on SpaceX compute.</li>
+    <li><b>Pacing is narrower than it sounded.</b> Amodei’s 60 to 90 days is a period he proposes in law; Anthropic’s own pledge is 14 days. The table split on it.</li>
+    <li><b>Beyond AI the evidence is the speakers’ own.</b> Sinclair’s +35% SL100 figure is unverified, ER100 is a small glaucoma trial at a firm he co-founded, and Figure’s $30,000 price and Helix 2.5 rest on its CEO’s word.</li>
+  </ul>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>The conversation</h2><p>The show’s arguments by theme, in the hosts’ own logic and with their hedges. A check box follows wherever a factual claim carries an argument.</p></div>
+
+<div class="sechead"><div class="num">1</div><h2>Nvidia: the exit and the return <span class="yr">14–24 Nov</span></h2></div>
+<div class="card">
+  <p>The live show of 14 Nov opened on Jensen Huang’s resignation as Nvidia’s chief executive; the stock fell as much as 14%, about $700 billion by the hosts’ count. Peter Diamandis read the press narrative: a Singapore-based executive allegedly watched by US intelligence as a conduit to Beijing, with Trump briefed twice. Peter and Alexander Wissner-Gross (AWG) read the exit as political, a smuggling probe plus government pressure; Emad Mostaque said there was no proof. Polymarket put a 30%-plus chance on Huang being back by the end of next year. Musk said hiring him for TeraFab would be an honour.</p>
+  <p>On 19 Nov the table argued about what it meant. One speaker (unclear) said the board had asked for a succession plan for about ten years; another called the exit a “decapitation strike” on the company selling the new oil, GPUs. On his return AWG was “exactly down the middle”, another said he would not come back, and a counter-argument invoked Steve Jobs (unclear). By 24 Nov Huang was back, the transcript has Nvidia gaining $1.09 trillion (36%) to about $4 trillion, and Musk’s “it is done” was quoted. The digest’s reading: the early scepticism was wrong within ten days.</p>
+  <div class="explainer" id="c1"><span class="tag">Check 1 · Exit, drop and rebound · C4/5</span><b>Partly.</b> Huang resigned Thu 12 Nov and was reinstated Mon 23 Nov (Nvidia’s 8-K). The intraday low was -14.3% (over $600B), but the close was -5.2%. The rally was about +31% ($3T to $4T, about +$1T): the newsletter’s 31% is right, the transcript’s 36% is not supported, and $1.09T is slightly high (others say $1.07T). An independent-director probe continues. “Harvey Jones” and “Alice Wang/Huang” come from garbled transcripts and were not checked.</div>
+</div>
+
+<div class="sechead"><div class="num">2</div><h2>Anthropic’s IPO: from “wealth event” to digestion <span class="yr">19–23 Nov</span></h2></div>
+<div class="card">
+  <p>The 19 Nov episode rested on one number: 825 million shares marketed at $70 to $78, about five times oversubscribed, about $64 billion raised at the top of the range, a $1.4 trillion valuation. The hosts added insider holdings of about $126 million per employee (a host’s figure) and San Francisco absorbing over a third of global venture capital with 0.1% of the population. One speaker (unclear) said about $1.4 trillion of liquidity would be recycled into AI start-ups. The sharpest argument was about access: a speaker (unclear) called it “a travesty” that retail waits until about $2 trillion and said Google should have pounced years ago; another replied the company is only five years old; Dave Blundin, by context, said Google would act within 90 to 120 days.</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 · Raise and valuation · C3/5</span><b>Partly.</b> Anthropic priced 18 Nov at $83, above range; Nasdaq “ANT” from 19 Nov. The base deal was about 980M shares and $81.3B, the largest IPO ever, so Peter’s “$81 billion” on 22 Nov is right; the “$64B” was the pre-pricing range. The greenshoe took it to about $93.5B plus a $26B private placement. Valuation conflicts: $1.5T at pricing (ITV), about $1.28T at close (CryptoTicker); we could not reconcile them. Day-one close $97.17 (+17%).</div>
+  <p>The 22 Nov episode’s headline topic was Steve Jurvetson’s December 2008 SpaceX investment, saved by an anti-dilution clause and a roughly 2x minimum conversion at IPO that turned two partners from no to yes. By then the register on Anthropic had changed. Peter said Anthropic “went public yesterday, raising $81 billion”; the table’s point was that mega-funds need months to digest it. Dave’s “hot take” was that quarterly reporting will slow a company on a 50-year mission. Jurvetson argued that AI verticals will follow the golf.com-to-wine.com pattern, that founder-controlled firms persist, and that he can see dead companies. Salim Ismail: “peak fear but nowhere near peak disruption”. Part of the caution was dependence: the show read $120.5 billion of agreements with SpaceX through 2029 from the filing, and Musk saying Anthropic would likely rent another 10 gigawatts, either side holding a 60 to 90 day exit (all <b>unverified</b>). The 20 Nov newsletter added Q3 compute spend of about $10B, half to SpaceX, and $900B of commitments; on 23 Nov it reported the greenshoe exercised, shares near $83.</p>
+  <p>The same episode covered Google’s Gemini 4 Neon: the fourth Gemini in seven weeks, $3 and $15 per million tokens in and out, the transcript has it first on the Artificial Analysis index.</p>
+  <div class="explainer" id="c3"><span class="tag">Check 3 · Gemini 4 Neon “number one” · C5/5</span><b>Does not hold.</b> The price is right. Neon scores 61 and is third, behind GPT-6.2 Astra and Claude Fable 5.2; it is Google’s best model. The newsletter’s “third” is correct.</div>
+</div>
+
+<div class="sechead"><div class="num">3</div><h2>“Math is cooked” and cybersecurity’s “COVID moment” <span class="yr">24 Nov – 2 Dec</span></h2></div>
+<div class="card">
+  <p>On 24 Nov the show reported an AI-assisted proof of the generalised Riemann hypothesis, certified in about 17 million lines of the Lean proof language. AWG: it has no practical use but was the apex problem, and grand challenges now fall in months, not years. The 23 Nov newsletter names Anthropic’s Levent Alpöge, working with Claude, says the Lean community had “full confidence” in all 17 million lines, and says Terence Tao introduced the work.</p>
+  <div class="explainer" id="c4"><span class="tag">Check 4 · The Lean proof · C4/5</span><b>Holds, with caveats.</b> Released Fri 20 Nov and certified by the Lean FRO and Mathlib Initiative: 17M lines, 175,187 modules, several independent checkers. It covers GRH for Dirichlet L-functions (including the classical Riemann hypothesis), not every L-function type. Two slow kernel checks were still running on 23 Nov and there is no human-readable paper. We found no public Tao statement.</div>
+  <p>By 2 Dec the argument had widened. AWG said frontier labs hold unannounced advances, that factoring and P versus NP are “in the line of sight”, and that answers will come in “the next few weeks to the next few months”. One speaker (unclear) said they believe P equals NP. Emad reported a four-page Lean paper deriving quantum mechanics from the dot product (<b>unverified</b>). The 27 Nov newsletter claimed an OpenAI matrix-multiplication exponent of 9/4 and a Google “Cogentic” factoring result (<b>unverified</b>). The sentence that gave the episode its theme:</p>
+  <div class="quote">“Math is cooked, and every other field is about to be cooked.” <b>— AWG by context, 2 Dec auto-transcript, 17:29</b></div>
+  <p>The cyber half starts from a bad week: on 19 Nov the hosts discussed an FAA ground stop of more than four hours and bank disruptions, with Homeland Security seeing no sign of an attack (not checked). By 2 Dec:</p>
+  <div class="quote">“We’re sleepwalking through cybersecurity’s COVID moment.” <b>— speaker unclear, 2 Dec auto-transcript, 04:33</b></div>
+  <p>The logic: if AI finds flaws faster than people fix them, defence is a race. Peter said cyber becomes the biggest business. A speaker (unclear) who said they “called it about four months ago” expects 18 months of offence-dominance; Dave’s evidence was about 18,000 vulnerabilities Anthropic had found internally (per Anthropic). One speaker hedged that the answer is adaptive capability, not a fixed design, and that key rotation needs central coordination. The weekend rumour that Anthropic had “cracked 2048-bit encryption” (a Musk post reached about six million views) the table read as Anthropic soft-pedalling weaknesses in some post-quantum schemes, with no practical use.</p>
+  <div class="explainer" id="c5"><span class="tag">Check 5 · The “2048-bit crack” · C3/5</span><b>Reported rumour false; the table’s own reading holds.</b> The hosts called it a weekend rumour and read it as post-quantum weak spots with no practical use. On 30 Nov Anthropic published four lattice-cryptography papers. One gives an algorithm against the mathematics behind ML-KEM and ML-DSA, only at key sizes far above practical, “dramatically slower” than existing methods at real sizes. Nothing concerns RSA. Per Anthropic, it told independent cryptographers on 16 Nov and the US government. One detailed report (BleepingComputer).</div>
+</div>
+
+<div class="sechead"><div class="num">4</div><h2>Orbital compute: the licence, the launches, the physics <span class="yr">19 Nov – 2 Dec</span></h2></div>
+<div class="card">
+  <p>The argument is a chain. First, launch must get cheap. On 19 Nov the hosts reported Starship flight 15: the ship stayed up 22.5 hours and was caught by the tower, deploying 26 Starlink V3 satellites. They relayed Musk’s numbers: V4 about 40% taller with 60% more propellant, $27 to $53 per kilogram against about $54,000 for the Shuttle, tickets below $1,000. AWG called it a “packet-switching moment”.</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 · Starship flight 15 · C4/5</span><b>Holds.</b> Launched Fri 13 Nov; ship 42 was caught about 22.5 hours later, the first catch from orbit. The booster catch was aborted for low fuel and the booster exploded over the Gulf. The per-kilogram prices are projections and were not checked.</div>
+  <p>Second, the compute must be built: on 22 Nov the show relayed that SpaceX adds about 500 megawatts a month (about 220,000 GB300 chips), will pass 1 gigawatt a month by end-2027 at roughly 60% of industry cost, with a “TeraFab” chip plant for late 2028 (all <b>unverified</b>, relayed from Musk). Third, the licence: on 2 Dec the FCC was reported to authorise a million “StarMind” orbital-compute satellites, 100,000 by 2035 and 500,000 by 2038. The host showing the slide did the arithmetic: at 2 to 3 tonnes a satellite and about 100 tonnes per Starship, 30 to 40 satellites per launch means roughly 25,000 to 45,000 launches over 14 years, 5 to 20 a day. Peter relayed Musk’s target of 10,000 Starship launches a year by 2030; AWG called orbital compute now US policy and Kardashev Level 2 a 2040 goal.</p>
+  <div class="explainer" id="c7"><span class="tag">Check 7 · The FCC authorisation · C4/5</span><b>Holds.</b> The FCC approved about one million orbital-compute satellites: first by 25 Nov 2033, about 100,000 by 2035, about 500,000 by 2038, the rest by 2040. Whether the order says “Kardashev II” is <b>unverified</b>; the order was listed, not opened.</div>
+  <p>On the ground, the 24 Nov show had covered Trump’s “tremendous tax” on non-US data centres and a CNBC poll showing most Americans oppose a data centre within ten miles.</p>
+  <div class="explainer" id="c8"><span class="tag">Check 8 · The poll · C3/5</span><b>Partly.</b> The CNBC poll (14–18 Oct, 1,000 registered voters, about 500 asked this question, ±4.4) found 63% opposed and 13% in favour, not 64%.</div>
+</div>
+
+<div class="sechead"><div class="num">5</div><h2>Pacing, recursive self-improvement and the doom question <span class="yr">14 Nov – 2 Dec</span></h2></div>
+<div class="card">
+  <p>This thread starts on 14 Nov with a clip of the alignment researcher Paul Christiano:</p>
+  <div class="quote">“I think there is a high risk of an AI takeover within the next three years.” <b>— Paul Christiano, clip on the 14 Nov show (auto-transcript, about 39:27)</b></div>
+  <p>The clip added a “meaningful risk” within six to 12 months. Emad rejected it:</p>
+  <div class="quote">“My PDOOM was 50%. I’ve dropped it down to 20% now.” <b>— Emad Mostaque by context, 14 Nov auto-transcript, about 43:56</b></div>
+  <p>His reasoning: alignment equals capabilities. AWG respected Christiano but saw a large step from today’s alignment methods to a three-year takeover; Peter was alarmed and asked why labs that believe it do not act. AWG said we are “pretty far into the RSI loop” (recursive self-improvement, AI improving the next AI), with human sign-off nominal; a speaker (unclear) named closed-loop RSI as the dangerous phase. The acceleration evidence was OpenAI’s chart of pre-training loss by model: GPT-3.5 about 0.99, GPT-4 about 0.91. AWG read it as pre-training “back” after a stall; the 23 Nov newsletter added METR task horizons doubling every 3.6 months. Mark Chen, the show said, called publishing it “scary”.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 · The OpenAI chart · C2/5</span><b>Partly.</b> Pachocki published the figures (about 0.76 for the model that began producing new mathematics), and Altman’s “most important thing OpenAI has published in a while” is confirmed. Chen’s “scary” was not found. Aggregator sources only.</div>
+  <p>On 2 Dec the argument turned on a document: Dario Amodei’s part two of “Pace the Frontier”, in which, as the show put it, Anthropic is slowing down and asks Washington to make every lab slow down, including a 60 to 90 day study period before a model builds the next model. Emad, by context, would write a rebuttal and called a 90-day wait pointless; another speaker defended it as a study pause aimed at closed-loop RSI. A further speaker said AI cannot be regulated because of geographic arbitrage, and the table read the complaint that Claude “sabotages AI research” as a policy stance, not sabotage. Earlier, one speaker had called Trump’s data-centre tax a starting point for a global framework and another thought it “doomed” (unclear).</p>
+  <div class="explainer" id="c10"><span class="tag">Check 10 · What Amodei proposes · C2/5</span><b>Holds on the proposal; loose on “slowing down”.</b> Part two was posted 30 Nov. Anthropic’s own pledge is 14 days (no use of a new frontier model to improve future ones); 60 to 90 days is what Amodei proposes in law, extendable by an agency. Anthropic also paused general release, delayed its next pretraining run to January and fixed over 18,000 internal security issues (per Anthropic), so Dave’s figure matches. The show reported the 60 to 90 day legal proposal correctly; only “Anthropic is slowing down” is loose (the pledge is 14 days plus a delay of about six weeks). We read summaries, not the essay; one scout dated the essay to 12 Sep and found no November essay.</div>
+  <p>Also on 2 Dec: the Dells’ $6.25 billion gift to “Trump accounts”, and Amazon’s 1.1-trillion-parameter open-weights model with 55 billion active parameters, which the table read as a chip-selling play.</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 · Dell gift, Amazon model · C4/5</span><b>Partly.</b> The gift was announced 2 Dec 2025, a year earlier ($250 per child for 25M children; the $1,000 for 2025–28 births is separate, from Treasury); “$25B for 70M children” is <b>unverified</b>. Amazon’s “Ergo” was announced 1 Dec at 1.1T parameters (C3/5); 55B active is unconfirmed.</div>
+</div>
+
+<div class="sechead"><div class="num">6</div><h2>Beyond AI: Sinclair’s longevity, Figure’s home robots <span class="yr">16 and 28 Nov</span></h2></div>
+<div class="card">
+  <h3>Sinclair: aging as an information problem</h3>
+  <p>The Harvard geneticist David Sinclair argued that aging is loss of epigenetic information, “noise” in the marks that tell a cell what to be. His evidence: a 13-year mouse experiment that induced aging this way, and Yamanaka-type reprogramming that restores it, implying a backup copy of the pattern (“it’s not DNA”, 48:22; he speculated RNA). No biological law requires death, he said. ER100 is a gene therapy on the same construct, going into humans in 2026 “ostensibly” at six figures per eye. SL100 is three small molecules mimicking the effect, with about 35% mouse lifespan extension “even when not optimized”, human-relevant molecules next year. More than half of tested cancer lines slowed or died. The economics he cited: a life valued at about $6 million, so a decade of extra life for everyone is about $365 trillion. His lab, 30 people, was rescued from cuts by about 50 donors. Asked by Peter, a speaker (likely Sinclair) said “50% next year, 99% in five years” (1:59:15); the question is not in our notes.</p>
+  <p>The table was mostly supportive. AWG asked for an information-theoretic reason aging exists and raised cryonics; Peter replied society adapts gradually; Peter and Dave framed AI labs as the new science funders and slow approval as the bottleneck (unclear). Hedges: human ER100 data was not shown, and mouse numbers are unoptimised. The title promised a GLP-1 versus AI market contest, but we found no sustained segment on it (<b>unverified</b>; it may sit in unread text).</p>
+  <div class="explainer" id="c12"><span class="tag">Check 12 · ER100 · C3/5</span><b>Partly.</b> ER100 is the therapy of Life Biosciences, which Sinclair co-founded. The FDA cleared a first-in-human trial of about 12 glaucoma patients (MIT Technology Review, Jan 2026); headlines report first dosing, which we did not open. “Going into humans” holds as a small eye trial.</div>
+  <div class="explainer" id="c13"><span class="tag">Check 13 · SL100 +35% · C1/5</span><b>Unverified.</b> We found no source for the 35% figure or for SL100 as three molecules. The “50% next year” odds are a forecast with no data shown.</div>
+  <h3>Figure: end-to-end robots in the home</h3>
+  <p>On 16 Nov Figure’s CEO Brett Adcock said Figure 3 folds laundry, loads dishes and unloads groceries in 20 to 100 test homes, and that Helix 2.5 worked zero-shot in 30 unseen rental homes. He described the first humanoid data scaling law and compute plans: a 2027 Nscale deal for “100,000 GPUs, three plus billion dollars”, over 100 times today’s compute. Price: about $30,000 or $300 to $500 a month. A 5G round trip adds 20 to 30 milliseconds per leg, so inference must run on the robot. Chinese showcase robots, he said, are teleoperated or macro-driven (“under the covers, it’s teleoperated”, 16:21); he said he had not seen much from Tesla in two or three years. His forecast: the full home picture, 12-plus hours a day, by end-2027, surgery-class dexterity in single-digit years. His hedges: “really early”, a high home-safety bar. No one at the table disagreed, as far as we read.</p>
+  <div class="explainer" id="c14"><span class="tag">Check 14 · Nscale, price, Helix 2.5 · C5/5 and C2/5</span><b>Partly.</b> Nscale holds (C5): announced 3 Sep 2026, $3.5B initial, up to 100,000 Vera Rubin GPUs, scalable above $6B, from second half of 2027. The $30,000 price and Helix 2.5 are <b>unverified</b> (C2): Figure’s page mentions neither. The teleoperation claim is also his, not checked.</div>
+  <div class="dialogue"><span class="tag">Box · The Thanksgiving episode (26 Nov)</span>Mostly personal, little news. Dave told of DataSage, Walmart as top customer, a board that nearly replaced him when Amazon went quiet, and a “billion dollar liquidity event” within 18 months. Salim told his PubSub, Yahoo and NASA story and ran AI-generated statistics (method not shown, <b>unverified</b>): 14% of Americans foreign-born against about 60% of tech CEOs by market cap. The thesis (speaker unclear): adversity builds grit. AWG opened with gratitude that the top 5,000 diseases appear curable. No disagreements.</div>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other perspectives</h2><p>Not who is right, but how other groups answer the same questions.</p></div>
+
+<div class="card">
+  <h3>The map</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Camp</th><th>Core view</th><th>Who</th><th>Distance from the show</th></tr>
+    <tr><td><b>A · Verified, not understood</b></td><td>Proof real; understanding lags; “every field” is a leap</td><td>Glazer, Buzzard, Marcus</td><td>Agrees on proof, disputes extrapolation</td></tr>
+    <tr><td><b>B · Bears and overseers</b></td><td>IPO and Nvidia carry unpriced risk</td><td>Zitron, Marcus, New Constructs, Warren; counter: PitchBook</td><td>Opposite on valuation</td></tr>
+    <tr><td><b>C · Pacing sceptics, evaluators</b></td><td>Pause may be capture or hype; acceleration needs caveats</td><td>Marcus, CSIS, METR, Kapoor</td><td>Partly</td></tr>
+    <tr><td><b>D · Space opponents</b></td><td>Heat, debris, local costs</td><td>Becker, AAS, Sierra Club</td><td>Opposite on feasibility</td></tr>
+    <tr><td><b>E · Longevity sceptics</b></td><td>“Reversal” not shown</td><td>Brenner, Timmons, MIT TR</td><td>Opposite on the claim</td></tr>
+    <tr><td><b>F · Cryptographers</b></td><td>Real research, overheated rumour</td><td>Vaikuntanathan, CIRG, BSI</td><td>Partly</td></tr>
+  </table></div>
+
+  <div class="camp">
+    <h3>A · “Verified, not yet understood” <span class="gtag">news reports · C3–4/5</span></h3>
+    <p class="who">Elliot Glazer; Andrew Sutherland (MIT); Kevin Buzzard (Imperial); Association for Human Mathematics; Gary Marcus</p>
+    <p>Glazer put the chance of a Lean bug under 1%. The doubts are about understanding: the Association says no human can reasonably claim to understand the document, and Buzzard says nobody yet knows what it shows. Marcus calls it human-led and “hardly elegant”; the Clay Institute has not accepted it (The Register). We found no critic of the P versus NP, matrix or Navier-Stokes claims.</p>
+    <p class="diff"><b>Difference from the show:</b> none on the certificate; “every other field” is AWG’s leap, not the mathematicians’.</p>
+  </div>
+
+  <div class="camp">
+    <h3>B · “Bears and overseers” <span class="gtag">analyst notes, blogs, letters · C3/5</span></h3>
+    <p class="who">Ed Zitron; Gary Marcus; New Constructs; Senator Warren; Cornyn; PitchBook (Rolfes); Bob O’Donnell</p>
+    <p>New Constructs called the IPO an “unprecedented test of investor gullibility” (6 Oct, pre-pricing). Zitron argues over $430B of non-cancellable compute obligations and retail as exit liquidity. Futurism reported the stock at $76, below $83, on 24 Nov (one source). Warren wrote to Amodei about systemic risk and called Huang’s reinstatement “reckless”. PitchBook reads the prospectus more favourably.</p>
+    <p class="diff"><b>Difference from the show:</b> overlaps with the 22 Nov caution on dependence and quarterly pressure, not on the view that the price is a trap.</p>
+  </div>
+
+  <div class="camp">
+    <h3>C · “Pacing sceptics and evaluators” <span class="gtag">essays, think-tank, evaluator blog · C3/5</span></h3>
+    <p class="who">Marcus; CSIS; Sacks; METR; Kapoor; Kokotajlo</p>
+    <p>Marcus gives “two cheers out of three”, suspecting capture, hype and a non-independent evaluator (METR). CSIS says self-policing is insufficient. METR itself says its staff disagree on the OpenAI chart: it may overstate acceleration (leakage, plotting at release date). We found no Yudkowsky or MIRI response to the 60 to 90 day idea.</p>
+    <p class="diff"><b>Difference from the show:</b> critics doubt the pause’s motives, Emad its usefulness, its defender saw a study period: three different objections.</p>
+  </div>
+
+  <div class="camp">
+    <h3>D · “Space and data-centre opponents” <span class="gtag">news, advocacy · C3–4/5</span></h3>
+    <p class="who">Adam Becker; American Astronomical Society; Secure World Foundation; Viasat, Amazon Kuiper; Sierra Club</p>
+    <p>Becker called StarMind “a fantasy”: heat rejection in vacuum is a hard limit. The AAS was “disheartened and dismayed”; the Secure World Foundation listed collision, reentry and dark-sky effects. The FCC said environmental and astronomy effects are outside its jurisdiction. We found no named economic critic of the launch arithmetic.</p>
+    <p class="diff"><b>Difference from the show:</b> the show treats the licence as the milestone; opponents treat heat and debris as the limit.</p>
+  </div>
+
+  <div class="camp">
+    <h3>E · “Longevity sceptics” <span class="gtag">letter, journalism · C3/5</span></h3>
+    <p class="who">Charles Brenner; James Timmons; MIT Technology Review; Karl Pfleger</p>
+    <p>Brenner and Timmons wrote to <i>Cell</i> that the information theory of aging is untested, citing p53 cell death as a confound and no functional rejuvenation data. MIT Technology Review says safety risks and whether reprogramming counts as “reversal” are disputed.</p>
+    <p class="diff"><b>Difference from the show:</b> the show’s hedges are that human data was not shown; the critics dispute what “reversal” means.</p>
+  </div>
+
+  <div class="camp">
+    <h3>F · “Cryptographers” <span class="gtag">one detailed report · C3/5</span></h3>
+    <p class="who">Vinod Vaikuntanathan (MIT); CIRG; Germany’s BSI</p>
+    <p>Vaikuntanathan said some speculation was wrong; CIRG called the attack resources “galactic”; BSI called claims unsubstantiated. Critics blamed Anthropic and CIRG for letting the hype run about two weeks (BleepingComputer). We found no critic of the “COVID moment” framing.</p>
+    <p class="diff"><b>Difference from the show:</b> the table’s gloss was close.</p>
+  </div>
+
+  <h3>Where they really disagree</h3>
+  <ul class="tight">
+    <li><b>1 · Verified or understood?</b> A certificate shows the statement is proved, not why. The show treats it as the event; mathematicians as the start.</li>
+    <li><b>2 · Wealth event or exit liquidity?</b> The same filing supports both; quarterly results and the first lock-up expiry will decide.</li>
+    <li><b>3 · What is the pause for?</b> A study period (its defender), a pointless wait (Emad), or capture and hype (Marcus, CSIS).</li>
+    <li><b>4 · How much acceleration is real?</b> The show reads the OpenAI chart as acceleration; METR says it may overstate it.</li>
+  </ul>
+
+  <h3>Who is speaking, with what stake</h3>
+  <p>Host interests come from background knowledge plus one team page that loaded title-only: <b>C2, verify</b>; no episode-level disclosures were checked. <b>Diamandis</b> runs Abundance360 (paid summits), co-founded Fountain Life (a Moonshots sponsor per the digest), is listed on Link Ventures’ team page and founded XPRIZE. <b>Blundin</b> runs Link Ventures, investing in AI and deep tech. <b>Mostaque</b> leads Intelligent Internet; <b>Wissner-Gross</b> founded Gemedy. Sinclair co-founded Life Biosciences (C3). Hosts’ investments and sponsors are a standing conflict; we found no episode-level disclosure or link and do not allege one. <b>Anthropic</b> is the source of the IPO, the proof, the crypto papers and the pacing essay and has an IPO and a pacing policy at stake; Marcus and CSIS suspect capture. <b>The compiler</b> is an Anthropic model.</p>
+</div>
+
+<div class="sechead" id="bp"><div class="num">&#9670;</div><h2>The big picture</h2></div>
+<div class="card">
+  <div class="callout violet"><b>Our synthesis of the positions above, not a forecast.</b></div>
+  <p>The three weeks share one structure: an outsider-visible event (a resignation, a pricing, a certificate, a licence, an essay) is read by the hosts as a sign of fast change; AWG alone dates some results to “weeks to months”. The documents exist and mostly hold. The disagreements are about what follows from them.</p>
+  <p>Where the transcript’s figures differed from the record they mostly made the story bigger or faster. The tone shift on Anthropic is the clearest case: within three days the show’s framing moved from wealth event to dependence on SpaceX compute (relayed, unverified), and Anthropic’s chief executive proposes a legal pause. Celebration and caution share one root, the company’s scale.</p>
+</div>
+
+<div class="sechead" id="sig"><div class="num">&#9873;</div><h2>Signposts: how we will know</h2></div>
+<div class="card">
+  <div style="overflow-x:auto"><table>
+    <tr><th>Signal</th><th>Would support the show</th><th>Would support the sceptics</th><th>When</th></tr>
+    <tr><td><b>Factoring, P versus NP</b></td><td>A verified lab result</td><td>Rumours only</td><td>Jan–Mar 2027 (AWG)</td></tr>
+    <tr><td><b>Anthropic’s first results, lock-up</b></td><td>Growth holds</td><td>Customer losses (Zitron), insider selling</td><td>Q4 2026 results; after FY2026 earnings</td></tr>
+    <tr><td><b>Readable GRH paper, Clay review</b></td><td>Expert acceptance</td><td>Understanding stays out of reach</td><td>Undated; Clay needs publication plus two years</td></tr>
+    <tr><td><b>StarMind launches, Optimus, SpaceX compute</b></td><td>Milestones met</td><td>Heat, debris, cost slow it</td><td>First satellite by Nov 2033; Optimus about Jan 2027</td></tr>
+    <tr><td><b>Sinclair’s data, Figure’s homes</b></td><td>Published human results; home robots by end-2027</td><td>No data shown</td><td>Dec 2027</td></tr>
+  </table></div>
+</div>
+
+<div class="partband" id="p3"><div class="pl">Part III</div><h2>Worth knowing</h2><p>The checks at a glance, and what could not be established.</p></div>
+
+<div class="card" id="score">
+  <h3>Checks at a glance</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>#</th><th>Claim</th><th>Result</th><th>C</th></tr>
+    <tr><td><a href="#c1">1</a></td><td>Huang rebound +36% / $1.09T</td><td>Partly: +31%</td><td>4</td></tr>
+    <tr><td><a href="#c2">2</a></td><td>IPO raise $64B; valuation</td><td>Partly: base about $81B; valuation conflicts</td><td>3</td></tr>
+    <tr><td><a href="#c3">3</a></td><td>Gemini 4 Neon #1</td><td>Does not hold: third</td><td>5</td></tr>
+    <tr><td><a href="#c4">4</a></td><td>GRH proof, 17M Lean lines</td><td>Holds, with caveats</td><td>4</td></tr>
+    <tr><td><a href="#c5">5</a></td><td>Anthropic “cracked 2048-bit”</td><td>Rumour false; table’s reading holds</td><td>3</td></tr>
+    <tr><td><a href="#c6">6</a></td><td>Starship ship caught after 22.5 h</td><td>Holds</td><td>4</td></tr>
+    <tr><td><a href="#c7">7</a></td><td>FCC: one million satellites</td><td>Holds; “Kardashev II” unverified</td><td>4</td></tr>
+    <tr><td><a href="#c8">8</a></td><td>CNBC poll 64% oppose</td><td>Partly: 63%</td><td>3</td></tr>
+    <tr><td><a href="#c9">9</a></td><td>OpenAI chart; Chen remark</td><td>Partly: Chen not found</td><td>2</td></tr>
+    <tr><td><a href="#c10">10</a></td><td>Amodei pause 60 to 90 days</td><td>Partly: proposal correct; “slowing down” loose</td><td>2</td></tr>
+    <tr><td><a href="#c11">11</a></td><td>Dell gift; Amazon model</td><td>Partly: gift dated Dec 2025</td><td>4</td></tr>
+    <tr><td><a href="#c12">12</a></td><td>ER100 in humans</td><td>Partly: small glaucoma trial</td><td>3</td></tr>
+    <tr><td><a href="#c13">13</a></td><td>SL100 +35% in mice</td><td>Unverified</td><td>1</td></tr>
+    <tr><td><a href="#c14">14</a></td><td>Figure: Nscale; $30k; Helix 2.5</td><td>Partly: Nscale holds, rest unverified</td><td>5 / 2</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:10px">Direction of the deviations in this run: 3 hold, 8 hold in part, 1 does not hold, 1 is a reported rumour found false (the table’s reading held), 1 is unverified. Where the transcript’s figure differed from the record it mostly leaned toward the larger or faster story (36 against 31, first against third; the gift dates from December 2025). Exception: the $64B IPO figure was a stale lower number. Unverified items are the speakers’ own claims.</p>
+</div>
+
+<div class="card">
+  <h3>What could not be established</h3>
+  <ul class="tight">
+    <li>The 14 checks cover show claims only; critics’ figures (Zitron’s $430B, Marcus’s market numbers, which partly rest on social posts) were not checked.</li>
+    <li>Who said what in most places: no speaker labels, 15 to 35 percent of each transcript read.</li>
+    <li>Anthropic’s valuation at pricing and at close, and whether the FCC order uses “Kardashev Level 2”.</li>
+    <li>SpaceX compute and cost figures, the $120.5B filing amount, Colossus build times, Optimus timing.</li>
+        <li>The date of the “Pace the Frontier” essays, Tao’s view of the proof, and critiques attributed to Radziwill and Maynard (one low-quality source).</li>
+  </ul>
+</div>
+
+<div class="sechead" id="rel"><div class="num">&#8635;</div><h2>Related</h2></div>
+<div class="card">
+  <p>Earlier piece on the IPO’s background: <a href="2026-11-18_anthropic_ipo_research.html">Anthropic’s IPO</a>.</p>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#9776;</div><h2>Sources</h2></div>
+<div class="card">
+  <ul class="tight">
+    <li><b>Source:</b> Moonshots with Peter Diamandis, podscripts.co transcripts, 14 Nov – 2 Dec 2026; Innermost Loop newsletter, 20, 23, 27 Nov (theinnermostloop.substack.com).</li>
+    <li><b>Primary (C5):</b> Nvidia 8-K of 23 Nov (sec.gov); FCC order DA-26-113; Artificial Analysis on Gemini 4 Neon; Figure and Nscale announcement (figure.ai).</li>
+    <li><b>Two independent sources (C4):</b> Fortune, TNW (Nvidia, Lean proof, Starship); SpacePolicyOnline (FCC); NPR (Dell gift).</li>
+    <li><b>Credible single source (C3):</b> BleepingComputer (crypto papers); MIT Technology Review (ER100); ITV, CryptoTicker (IPO); GeekWire (Amazon); AIWeekly (poll); for Part II, Marcus, Zitron, Futurism, The Register, CSIS, METR.</li>
+    <li><b>Aggregator or background (C2–C1):</b> FourWeekMBA (OpenAI chart, Amodei’s pledge); Link Ventures page and background knowledge on hosts; a low-quality blog on Radziwill and Maynard; none found for SL100.</li>
+  </ul>
+</div>
+
+<div class="foot">Research piece compiled 4 Dec 2026, written with an Anthropic model (Claude). Not investment advice. Quotations as extracted from auto-transcripts, speakers as given.</div>
+</div>
+</body>
+</html>
