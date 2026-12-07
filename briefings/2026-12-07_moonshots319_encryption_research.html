@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonshots #319: Is AI Ending Encryption?</title>
+<meta name="description" content="Moonshots #319 read four Anthropic papers and a government warning as a post-encryption era. What was published, which of the panel’s 20 claims hold, and what cryptographers say about the same events.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#e65100">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Moonshots with Peter Diamandis · Episode #319 · 5 Dec 2026 · Short read: explainer, checks, perspectives</div>
+  <h1>Moonshots #319: Is AI Ending Encryption?</h1>
+  <p>A podcast panel took four Anthropic papers and a government warning as the start of a “post-encryption era”. What was actually published, what the panel added, which of its claims hold, and what cryptographers and officials say about the same events.</p>
+  <div class="meta"><span>Podcast, about 131 min</span><span>English, auto-captioned</span><span>As of 7 Dec 2026</span></div>
+</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: Moonshots with Peter Diamandis, episode #319, “AI vs. Encryption: Are We Entering the Post-Encryption Era?”, 5 Dec 2026, about 131 minutes. Present: hosts Peter Diamandis, Salim Ismail, Dave Blundin and Alexander Wissner-Gross; guests David Friedberg (All-In co-host, CEO of Ohalo) and Emad Mostaque. Read in full from an auto-generated transcript with no speaker labels: we attribute a statement only where the speaker names himself, is addressed by name, or the turn is clear (“by turn”); otherwise it is “a host” or “speaker unclear”. <b>Quote fidelity:</b> as transcribed (auto-captions); the few quotations are copied unchanged from the transcript, recognition errors included (the transcript spells Qwen 4 as “Quen4”). <b>Checks:</b> 20 claims were checked against primary documents and press reports; 12 check boxes carry the results, each with a source-quality score: C5 primary source, C4 two independent sources, C3 one credible source, C2 aggregator only. A box covering several claims carries the lowest score. <b>Not verified:</b> Wissner-Gross’s claim that Anthropic used Claude to reverse-engineer an elliptic-curve constant, Amodei’s “infeasible and undesirable” as read on the show, the Berkshire returns, Mostaque’s training-cost estimate, the Sandbox AQ work, the Qwen 4 size claim, the Altman, OpenAI-blog and Amodei statements as read by Peter, and other asides marked “not checked”. <b>Compiler disclosure:</b> written with an Anthropic model (Claude). Anthropic is a central subject here, as author of the four papers and co-signer of the joint statement, so read the checks with that conflict in mind. <b>Not investment advice.</b> Bitcoin and markets appear in the episode; nothing here is a recommendation. <b>Structure:</b> Part I, the conversation with inline checks, is about two thirds of the text.</div>
+
+<div class="navchips">
+  <a href="#kt">Key takeaways</a><a href="#p1">I · The conversation</a><a href="#p2">II · Other perspectives</a><a href="#bp">The big picture</a><a href="#sig">Signposts</a><a href="#p3">III · Checks at a glance</a><a href="#rel">Related</a><a href="#src">Sources</a>
+</div>
+
+<div class="sechead" id="kt"><div class="num">&#9889;</div><h2>Key takeaways</h2></div>
+<div class="card">
+  <ul class="tight">
+    <li><b>The claim.</b> Anthropic published four papers describing a quantum attack on the lattice mathematics behind the new post-quantum standards. The NSA and the White House cyber office then told national-security systems to start moving. The episode is titled around a “post-encryption era”; Friedberg adopts the phrase with a hedge (“maybe”), crediting Wissner-Gross. The record we checked is narrower: the attack is theoretical and needs a quantum computer, and Anthropic and OpenAI (a self-assessment by the disclosing labs), NIST and a 21-member cryptographers’ review group say the standards stand. Scott Aaronson calls the result major but not imminent, says he is deeply uncomfortable with security that rests on constant factors, and criticises how the disclosure was handled.</li>
+    <li><b>Where the table went past the evidence.</b> Mostaque says the threat is not here yet and urges upgrading; Wissner-Gross says most cryptosystems are uncertain; neither asserts a break. His “something undisclosed” is partly corroborated by the 5 Dec joint statement, which reports weaknesses in “some” internet cryptography without naming it. “Post-encryption” is a hedged forecast that no named expert supports. Friedberg relays an unnamed person’s belief that quantum computing needs no quantum computers; it is unverified and a different claim from the papers, whose algorithm needs a quantum computer.</li>
+    <li><b>Three rumours stayed rumours.</b> That RSA and elliptic-curve cryptography are also broken, that the NSA asked labs to sit on exploits, and that OpenAI proved “P=BQP” (Martin Shkreli’s claim). None is confirmed; the panel mostly flagged them as rumour, and Wissner-Gross said the last would not surprise him.</li>
+    <li><b>The facts around the edges are mostly right, with corrections.</b> The government statements are dated 2 Dec (the host’s “Wednesday” is correct), eight firms backed the guidance rather than seven, Buffett died on 1 Dec (the host’s “Tuesday”), Amazon’s model has 1.1 trillion parameters not 1.2, Musk’s plan is called “Crystal Sun”, and Bitcoin funds lost money on the crash day.</li>
+    <li><b>Who is talking.</b> The show carries sponsors; whether hosts hold stakes in what they discuss is unverified. Anthropic, the compiler’s maker, is a subject.</li>
+  </ul>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>The conversation</h2><p>What the panel said, grouped by theme, with the encryption segment first and fullest. A check box follows wherever a factual claim carries the argument.</p></div>
+
+<div class="sechead"><div class="num">1</div><h2>Encryption: the story behind the story <span class="yr">41:00–1:08</span></h2></div>
+<div class="card">
+  <h3>What encryption rests on, and what was announced</h3>
+  <div class="explainer"><span class="tag">Background · the cryptography in plain words</span>Most secure connections today use <b>RSA</b> and <b>elliptic-curve cryptography</b> (ECC) to agree keys and sign data. Both rest on maths problems that ordinary computers cannot solve at useful sizes. A large <b>quantum computer</b> running Shor’s algorithm could solve them, so the US standards body <b>NIST</b> standardised <b>post-quantum cryptography</b> (PQC), built on <b>lattice</b> problems; ML-KEM (key exchange) and ML-DSA (signatures) use “module” lattices. The <b>NSA</b> is the US signals-intelligence agency, the <b>ONCD</b> the White House cyber office, <b>CISA</b> the civilian cyber agency. <b>Hybrids</b> pair an old and a new scheme so the pair holds if either survives.</div>
+  <p>Peter opens with the facts as he has them. Anthropic published four papers the week before on new attacks against next-generation encryption. On Wednesday a statement from the NSA and the White House cyber office told national-security systems to speed up their move to PQC while saying the advances are not an immediate and widespread threat. Peter’s list names seven firms; and Cloudflare’s chief executive Matthew Prince added a warning.</p>
+  <div class="quote">“do not ignore this. Do not underestimate it.” <b>— Matthew Prince, as read out by Peter; as transcribed (auto-captions)</b></div>
+  <div class="explainer" id="c1"><span class="tag">Check 1 · The papers and the joint statement · C4/5</span><b>Holds.</b> Anthropic’s four lattice papers exist. The core is a quasi-polynomial quantum algorithm against module lattices, the family behind ML-KEM and ML-DSA, with proofs checked in the Lean 4 proof assistant; it needs a quantum computer and is no practical attack. A 21-member review group (CIRG), acting in personal capacity, puts the cost at “galactic”. Anthropic and OpenAI also issued a joint statement on 5 Dec, which the panel does not discuss: both labs found weaknesses in “some” internet cryptography; NIST’s post-quantum standards are unaffected; it is not an immediate public threat; it is unrelated to the lattice papers; both will migrate their own systems by the first half of 2027. It does not say which cryptography is weak. The statement is C5; the paper details rest on two outlets (C4).</div>
+  <div class="explainer" id="c2"><span class="tag">Check 2 · The government statement, the firms, Prince · C3/5</span><b>Holds, with corrections.</b> Peter’s “Wednesday” is 2 Dec, which is correct. His summary merges two documents: the NSA’s own release urges owners of national-security systems to move now and calls the threat significant, while “no immediate and widespread threat” comes from a separate ONCD, NSA and CISA statement, also 2 Dec. His list names seven; eight backed it, as Oracle is missing. Prince did warn after a briefing; Fortune reports he called it worse than breaking RSA-2048, but his exact words are unconfirmed. The NSA release is C5; the joint statement and Prince rest on one secondary report each (C3).</div>
+
+  <h3>Mostaque: clearly something undisclosed</h3>
+  <p>Mostaque, asked first, calls it the story of the week. He says there is clearly something undisclosed that endangers un-upgraded systems, and guesses at it: a more efficient way to do quantum-style computation on ordinary computers (citing Sandbox AQ’s work and a new Scott Aaronson post), or a leak from an “NSA hack” last month. He admits it cannot be pinned down; the path is to upgrade. His one firm line is a prediction.</p>
+  <div class="quote">“we can assume that anything that can be attacked will be attacked in the next year” <b>— Mostaque (by turn); as transcribed (auto-captions)</b></div>
+
+  <h3>Wissner-Gross: hardness assumptions look less safe</h3>
+  <p>Wissner-Gross separates an official story (move to PQC) from an unofficial one: that RSA and ECC are also vulnerable, a classical break. He says he is incredibly suspicious of the story, noting Anthropic one day, a NIST move the next and rumours the third, and cites public reports that the NSA told labs to sit on any RSA or ECC exploit. He concludes that most cryptosystems, post-quantum ones included, are now uncertain, and that it is not a great time to bet on any maths problem staying hard. He expects breakthroughs to be published to the extent the NSA allows. He hedges: he says “hypothetically” about RSA and ECC, calls it a rumour, and is not sure even the NSA knows where this ends.</p>
+  <div class="quote">“I think most cryptosystems are in a state of uncertainty at this point” <b>— Wissner-Gross (by turn); as transcribed (auto-captions)</b></div>
+  <div class="explainer" id="c3"><span class="tag">Check 3 · The RSA/ECC rumour and the “pause” reports · C2/5</span><b>Unverified.</b> The RSA and ECC rumour was amplified by Musk; MIT’s Vinod Vaikuntanathan called some claims “flat out wrong”, the German BSI says it is reviewing, and no evidence of a break has appeared (C3). Reports that the NSA asked labs to pause and that OpenAI barred codebreaking mathematics are single-source: The Information on an OpenAI memo, and an aggregator on the NSA (C2). Wissner-Gross’s day count does not map on the dated record: the NSA and ONCD statements are 2 Dec, NIST’s reaffirmation is 3 Dec.</div>
+
+  <h3>Friedberg: a “post-encryption society”</h3>
+  <p>Friedberg says he was stunned the night before Thanksgiving. He first thought of a fast-factoring breakthrough, then decided it was probably more complex: several systems with emergent codebreaking ability, not one algorithm. He adds, relaying someone he will not name, that quantum computing is now possible without quantum computers. He then turns to society: secrets and information asymmetry fade, which he sees as potentially positive and abundant.</p>
+  <div class="quote">“maybe transition to a post-encryption society underway” <b>— Friedberg (by turn); as transcribed (auto-captions)</b></div>
+  <div class="quote">“we can do quantum computing without quantum computers” <b>— Friedberg (by turn), relaying an unnamed person; as transcribed (auto-captions)</b></div>
+  <div class="explainer" id="c4"><span class="tag">Check 4 · The “post-encryption” framing · C3/5</span><b>Not supported by any named expert (a hedged forecast, not a checkable fact).</b> Anthropic says (self-assessment by the disclosing labs) ML-KEM and ML-DSA remain two of the strongest schemes and nothing changes for today’s systems. The review group says “galactic” cost and advises continued migration, hybrids and more than one standard. NIST said on 3 Dec it “remains confident” in its standards, while announcing a more aggressive deprecation timeline for quantum-vulnerable algorithms. No named cryptographer uses “post-encryption”; it is the episode’s title, and Friedberg adopts it with “maybe”. The score is C3 because this is a finding of absence from one search pass: statements by Schneier, Matthew Green and Daniel Bernstein were not found.</div>
+  <div class="explainer" id="c5"><span class="tag">Check 5 · “Quantum computing without quantum computers” · C4/5</span><b>Unverified, and not what the papers show.</b> The published result is a quantum algorithm, so it needs a quantum computer; it is a theory result with no practical attack. Friedberg relays an unnamed person’s belief, unverified; it is a different claim from the papers, whose algorithm needs a quantum computer. The paper description has two independent sources (C4); the unnamed claim has none.</div>
+
+  <h3>P=BQP, and a shock from private labs</h3>
+  <div class="explainer"><span class="tag">Background · what “P=BQP” would mean</span><b>P</b> is the class of problems an ordinary computer solves efficiently; <b>BQP</b> is the class a quantum computer solves efficiently. If they were equal, every efficient quantum speed-up, including for factoring, would in principle have an efficient classical counterpart; whether it would be practical would depend on its constants. No proof is known.</div>
+  <p>A speaker (unclear) relays that Martin Shkreli claims OpenAI told the NSA it has a proof of P=BQP, and notes the “galactic” compute estimate. Wissner-Gross says it would not surprise him: in his view quantum computing has been one disappointment after another, and he expects it to prove useless next to classical AI. Another voice adds that the constants might be huge.</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 · Shkreli and P=BQP · C3/5</span><b>Partly holds.</b> Shkreli made the claim, together with one of a practical P-256 break. A denial attributed to an OpenAI scientist is reported, but the compiler could not open the article, and no proof or paper exists. That Shkreli claimed it holds; that OpenAI proved it is unverified.</div>
+  <p>Wissner-Gross also says the surprise is not coming from the NSA or a rival state but from private labs.</p>
+  <div class="quote">“It's coming from inside the house” <b>— Wissner-Gross (by turn); as transcribed (auto-captions)</b></div>
+  <p><b>Disagreement at the table.</b> The panel does not argue the cryptography itself; the sharpest contrast is the Michael Saylor clip played in section 5, which says no one has cracked cryptography or built a quantum computer. The three main speakers differ in emphasis: Mostaque says the threat is not here yet and urges upgrading, Wissner-Gross says hardness is uncertain; neither asserts a break, Friedberg sees a social change more than a security event.</p>
+</div>
+
+<div class="sechead"><div class="num">2</div><h2>Huang’s hearings <span class="yr">0:00–14:00</span></h2></div>
+<div class="card">
+  <p>The episode opens on Nvidia chief executive Jensen Huang’s congressional appearances, as stated 11 hours closed-door before two House committees and 3 hours at Senate Banking (not checked). Friedberg (by turn) says a chip maker selling to equipment makers cannot be expected to police use through data centres, and that no government report was presented, only a newspaper article. Wissner-Gross (by turn) says Huang became the punching bag for fears about jobs, China and superintelligence. Mostaque (by turn) says chips can report home.</p>
+</div>
+
+<div class="sechead"><div class="num">3</div><h2>Musk’s meeting and the deficit <span class="yr">14:00–31:00</span></h2></div>
+<div class="card">
+  <p>Peter relays Tesla’s annual meeting: Project Crystal Palace (as he names it), 15 million square feet and 100 gigawatts of solar manufacturing, a Cybercab every 10 seconds, Optimus at 80 percent and Cybercab at 15 percent of future revenue, and a SpaceX–Tesla merger he says is scheduled before Christmas. A clip has Musk saying that a two-trillion-dollar yearly deficit can only be escaped with super-intelligent software and robotics.</p>
+  <div class="explainer" id="c7"><span class="tag">Check 7 · Musk’s meeting · C3/5</span><b>Holds, with a correction; the merger is unverified.</b> The meeting was on 3 Dec at Giga Texas. The plan is called “Crystal Sun”, not Crystal Palace; the rest matches the coverage, and a deficit of about $2 trillion was cited. A merger before Christmas is unverified: Bloomberg Government reports that Musk did not address a SpaceX deal.</div>
+  <p>Friedberg (by turn) says Musk is right in principle but governments will tax and spend rather than let deflation run, citing a Bill Gates piece on taxing automation and about $20–30 trillion of unfunded obligations by his own sum; he calls himself pessimistic about a free-market outcome. Wissner-Gross (by turn) expects each nation to try its own route out of debt. Ismail (by turn) says the technology is deflationary, linear fixes will fail, and a new basis for taxation is needed. Mostaque (by turn) expects collective ownership of the means of production and debt jubilees within five to ten years. A speaker (unclear) predicts data centres as national utilities and a token tax by next year, and adds he is not advocating it. The Gates piece and Friedberg’s other figures were not checked.</p>
+</div>
+
+<div class="sechead"><div class="num">4</div><h2>Buffett <span class="yr">31:00–38:30</span></h2></div>
+<div class="card">
+  <p>Peter reads that Warren Buffett died on Tuesday aged 96, with Berkshire up 5,500,000 percent over 1964–2024 against 39,000 percent for the S&amp;P 500. Wissner-Gross (by turn) asks whether another Buffett is possible in an algorithmic market; Friedberg (by turn) praises his focus; Blundin (by turn) retells the “eight billion marbles” speech.</p>
+  <div class="explainer" id="c8"><span class="tag">Check 8 · Buffett’s death · C4/5</span><b>Holds.</b> Buffett died on Tuesday 1 Dec, aged 96, so the host’s weekday is right. The Berkshire return figures were not checked.</div>
+</div>
+
+<div class="sechead"><div class="num">5</div><h2>Bitcoin <span class="yr">1:08–1:15</span></h2></div>
+<div class="card">
+  <p>Peter says Bitcoin fell 12 percent in a day to about $50,000 with over $2 billion in liquidations, while BlackRock’s fund took in $200 million. A Michael Saylor clip says no one has cracked cryptography and the panic comes from social attacks, such as hacks unrelated to cryptography. Friedberg (by turn) calls Bitcoin a social phenomenon, like multi-level marketing. A speaker (unclear) calls proof-of-work Bitcoin a bet that AI will not advance applied mathematics; another host disagrees. Blundin (by turn) relays an intern’s account of Bitcoin payments in an Iranian bazaar. Earlier, a speaker (unclear) called Bitcoin a buying opportunity, labelled not investment advice.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 · Bitcoin and the ETF · C4/5</span><b>Partly holds.</b> On 4 Dec Bitcoin fell by more than 10 percent to under $49,000, the first time since February 2024, with over $2 billion liquidated. On that day US spot Bitcoin funds lost $715.6 million and BlackRock’s IBIT lost $420.4 million; the $200 million inflow came the day before. The hacks list and the Iran anecdote were not checked.</div>
+</div>
+
+<div class="sechead"><div class="num">6</div><h2>Sanders and the superintelligence ban <span class="yr">1:16–1:32</span></h2></div>
+<div class="card">
+  <p>Peter plays Senator Bernie Sanders calling AI a national emergency, says he wants a pause and a ban on superintelligence, and cites polls of 68 percent support (63 percent among Republicans). He reads statements he attributes to Sam Altman (limits on how smart superintelligence can get), an OpenAI blog, and Dario Amodei (a 60 to 90 day wait before a model builds its successor; stopping AI is infeasible).</p>
+  <div class="explainer" id="c10"><span class="tag">Check 10 · Sanders and the polls · C3/5</span><b>Holds, with one gap.</b> Sanders spoke on the Senate floor on 2 Dec, for the Ban Artificial Superintelligence Act introduced in September. A poll headline with 68 percent exists; the 63 percent figure for Republicans was not confirmed. The Altman, OpenAI-blog and Amodei statements were not checked, and Amodei’s “pace the frontier” post was not read.</div>
+  <p>Friedberg (by turn) expects a veto, and says that is an opinion, not an informed view. Enforcing a ban would, he argues, mean walling off the internet and nationalising data centres, while China keeps going. A speaker (unclear) would limit applications and access, not intelligence. Mostaque (by turn) says researchers regard stopping recursive self-improvement (AI that improves itself) as impossible; a speaker (unclear) agrees that chips reporting what they run is the only workable control. Wissner-Gross (by turn) says self-improvement may end in an equation that fits on a T-shirt, so export controls buy a month or two, and calls this not improbable. A host relays, from an unnamed lab head, that Altman and Amodei had a tiff the night before a planned joint paper; that is hearsay.</p>
+</div>
+
+<div class="sechead"><div class="num">7</div><h2>Ergo, OpenAI–SpaceX, AWS, space and water <span class="yr">1:37–2:09</span></h2></div>
+<div class="card">
+  <p>Peter reads the specifications of Amazon’s open-weights model Ergo: 1.2 trillion parameters, 55 billion active, a one-million-token context, $1 and $3 per million tokens, 400 tokens a second, number two on Artificial Analysis behind Kimi K3.1 Pro. Mostaque (by turn) says it cost about $40 million to train (his estimate, not checked) and expects token prices to fall a hundredfold in 12 to 18 months; a speaker (unclear) calls it unimpressive. Friedberg (by turn) wants many open-weight options and expects stratification: in-house models for proprietary data, frontier models for the hardest work. Wissner-Gross (by turn) doubts Amazon reaches the frontier before the race ends, and is not convinced the race lasts beyond two or three years.</p>
+  <p>Two deals follow: OpenAI models stay in GrokBuild, formerly Cursor, bought by SpaceX; AWS will run Anthropic and OpenAI models inside customers’ data centres. Wissner-Gross (by turn) reads both as OpenAI’s desperation for enterprise revenue before a listing. A speaker (unclear) calls on-premises weights an exfiltration risk; another says AWS still manages the control plane. A speaker (unclear) adds that OpenAI failed to raise $20 billion and revenue is flat.</p>
+  <p>On infrastructure, Peter reports Amazon’s order of 120 New Glenn launches and Samsung Heavy’s 100-megawatt floating data centre in Texas. Wissner-Gross (by turn) expects every hyperscaler to want its own launch and orbital compute, and reads the river barge as a bridge to data centres in international waters; he states he owns no direct shares in SpaceX or Amazon. Friedberg (by turn) says Amazon does badly when second to market, but allows that Musk may face regulatory pressure.</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 · Ergo, deals, launches, barges · C3/5</span><b>Holds, with corrections.</b> Ergo has 1.1 trillion parameters, not 1.2; the other figures match, and the Artificial Analysis “#2” was not found (it is the top US open model on Amazon’s tests but trails Kimi K3.1 Pro on public ones; C4). OpenAI’s GrokBuild deal of 2 Dec ended a standoff of about three months (C4). AWS announced AWS-operated “AI Factories” on 2 Dec; one outlet covers Claude only, others add OpenAI (C3). Amazon’s order is 120 New Glenn launches from 2029 for 5,000 satellites (C5). The Samsung plan is two 50-megawatt units, basic design nearly done, with an unnamed hyperscaler and no order (C3). Lowest score: C3.</div>
+  <div class="explainer" id="c12"><span class="tag">Check 12 · OpenAI’s funding round · C2/5</span><b>Partly: FT reports OpenAI struggling to close; “failed” and “flat revenue” unconfirmed (C2).</b> The Financial Times is reported to say OpenAI is struggling to close a $20 billion round; one aggregator says $11 billion has been drawn. “Revenue flat at $50 billion” could not be confirmed. Only aggregators carry it.</div>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other perspectives</h2><p>What named experts and officials say about the same events. No direct response to this episode was found.</p></div>
+
+<div class="card">
+  <h3>The map</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Camp</th><th>Core view</th><th>Who</th><th>Distance from the panel</th></tr>
+    <tr><td><b>A · Standards hold</b></td><td>Post-quantum schemes are unaffected in practice; keep migrating</td><td>Anthropic and OpenAI, the 21-member review group, NIST</td><td>Large on “post-encryption”</td></tr>
+    <tr><td><b>B · Cryptographers on disclosure</b></td><td>Important, not imminent; criticise the release</td><td>Aaronson, Vaikuntanathan, El Kaafarani (PQShield)</td><td>Large on the rumours</td></tr>
+    <tr><td><b>C · Urgency</b></td><td>Move now, because migration takes years</td><td>Prince, the NSA, eight firms</td><td>Partial</td></tr>
+    <tr><td><b>D · The table’s maximal reading</b></td><td>Cryptography broadly is unstable</td><td>Mostaque, Wissner-Gross, Friedberg</td><td>This is the panel</td></tr>
+    <tr><td><b>E · Ban or pace</b></td><td>Stop superintelligence, or pace the frontier</td><td>Sanders, Ocasio-Cortez; Amodei</td><td>Panel leans against a ban</td></tr>
+  </table></div>
+
+  <div class="camp">
+    <h3>A · “The standards hold” <span class="gtag">primary texts · C4–5/5</span></h3>
+    <p class="who">Anthropic and OpenAI (joint statement); CIRG; NIST (3 Dec)</p>
+    <p>Anthropic says (self-assessment by the disclosing labs) ML-KEM and ML-DSA remain two of the strongest schemes, with no effect on today’s systems. The review group says “galactic” cost and advises migrating, hybrids and diversified standards. NIST “remains confident” yet will publish a more aggressive deprecation timeline.</p>
+    <p class="diff"><b>Difference from the panel:</b> the record describes migration, not a break.</p>
+  </div>
+
+  <div class="camp">
+    <h3>B · Cryptographers on the disclosure <span class="gtag">blog and press · C3–4/5</span></h3>
+    <p class="who">Scott Aaronson (30 Nov); Vinod Vaikuntanathan (MIT); Ali El Kaafarani (PQShield)</p>
+    <p>Aaronson calls the result major but “not an imminent danger”, is “deeply uncomfortable” with security resting on constant factors, asks why NIST chose structured lattices, and says labs should publish at once or restrict knowledge to a tiny group, not let rumours spread. Vaikuntanathan called some rumoured claims “flat out wrong”. El Kaafarani calls the result theoretical and says the larger present risk is RSA and ECC. A headline such as The Block’s “a complete nothingburger” (1 Dec) is press framing, not an expert statement.</p>
+    <p class="diff"><b>Difference from the panel:</b> Aaronson’s worry is the lattice choice and the secrecy, not a collapse.</p>
+  </div>
+
+  <div class="camp">
+    <h3>C · Urgency voices <span class="gtag">press · C3–5/5</span></h3>
+    <p class="who">Matthew Prince (Cloudflare); the NSA; the eight firms</p>
+    <p>The NSA urges national-security system owners to move now, and the eight firms back a faster shift. Prince, after a briefing, called it serious.</p>
+    <p class="diff"><b>Difference from the panel:</b> agrees on urgency, not on a break; the ONCD, NSA and CISA text says no immediate and widespread threat.</p>
+  </div>
+
+  <div class="camp">
+    <h3>D · The table’s maximal reading <span class="gtag">this episode · speakers’ own words</span></h3>
+    <p class="who">Mostaque, Wissner-Gross, Friedberg</p>
+    <p>Each goes beyond any named cryptographer, each with hedges: Mostaque cannot say what happened, Wissner-Gross labels rumours as rumours, Friedberg relays an unnamed source.</p>
+    <p class="diff"><b>Difference from the others:</b> uncertainty is read as a sign of a break; the others read it as a reason to migrate and to publish.</p>
+  </div>
+
+  <div class="camp">
+    <h3>E · Ban or pace <span class="gtag">press · C3/5</span></h3>
+    <p class="who">Sanders (“increasingly terrified”) and Ocasio-Cortez on a data-centre moratorium; Amodei on pacing</p>
+    <p>No named opponent of the ban was found. Amodei’s pacing post, as the panel describes it, favours a wait short of a ban; we have not read it.</p>
+    <p class="diff"><b>Difference from the panel:</b> the panel expects a veto, calls a ban unenforceable without nationalised data centres, and favours chip-level logging.</p>
+  </div>
+
+  <h3>Where they really disagree</h3>
+  <ul class="tight">
+    <li><b>1 · Is anything broken today?</b> The labs, NIST and the review group say no; the table assumes something undisclosed; the NSA release stresses a significant threat while the joint ONCD text says no immediate threat.</li>
+    <li><b>2 · Which standard is weak?</b> Aaronson doubts the lattice choice and NIST reaffirms it; the table’s RSA and ECC rumour is the opposite worry, which Vaikuntanathan rejects.</li>
+        <li><b>3 · Ban, pace or neither.</b> Sanders wants a ban, Amodei a wait, the table says self-improvement cannot be stopped and only chips can be watched.</li>
+  </ul>
+
+  <h3>Who is speaking, with what stake</h3>
+  <p><b>The hosts.</b> The show reads sponsors on air (Blitzy, Google for Startups, Fountain Life, the Abundant Summit, Link Ventures), and Peter says he co-founded and is a client of Fountain Life. Friedberg runs Ohalo and is introduced as a member of the President’s science council. Whether hosts or guests hold stakes in what they discuss, such as Bitcoin or compute companies, is unverified (C2). <b>Anthropic</b> wrote the papers and co-signed the statement, so its own documents are the main primary source for the central claim. <b>Cloudflare</b> sells security products and <b>PQShield</b> is a post-quantum security vendor. <b>The compiler</b> is an Anthropic model.</p>
+</div>
+
+<div class="sechead" id="bp"><div class="num">&#9670;</div><h2>The big picture</h2></div>
+<div class="card">
+  <div class="callout violet"><b>Our synthesis of the positions above, not a forecast.</b></div>
+  <p>The episode merges three things. One is documented: a theoretical quantum attack on lattice cryptography and a coordinated push to migrate sooner. One is rumour: a break of RSA and ECC, a government gag on labs, a proof of P=BQP. One is the panel’s own extrapolation: that mathematics itself is now unreliable and a post-encryption era has begun. The first has primary sources, the second has none, and the third has no named expert behind it. The documented part is enough to explain the activity of governments and firms. Officials asking for migration while saying no break exists is consistent with both a precaution and an undisclosed finding, and the record cannot separate the two; the secrecy itself is what Aaronson criticises.</p>
+</div>
+
+<div class="sechead" id="sig"><div class="num">&#9873;</div><h2>Signposts: how we will know</h2></div>
+<div class="card">
+  <div style="overflow-x:auto"><table>
+    <tr><th>Signal</th><th>Would support the table’s alarm</th><th>Would support “standards hold”</th><th>When</th></tr>
+    <tr><td><b>Independent work on the lattice papers</b></td><td>A cheaper or practical attack</td><td>Cost stays “galactic”</td><td>Ongoing</td></tr>
+    <tr><td><b>NIST’s deprecation timeline</b></td><td>Dates pulled sharply forward, naming lattice schemes</td><td>Dates concern RSA and ECC only</td><td>Announced, undated</td></tr>
+    <tr><td><b>A named RSA or ECC attack</b></td><td>A verified result or an official confirmation</td><td>Labs and agencies state none exists</td><td>Open</td></tr>
+    <tr><td><b>P=BQP</b></td><td>A paper or proof appears</td><td>The reported OpenAI denial stands</td><td>Open</td></tr>
+    <tr><td><b>Lab migrations</b></td><td>Deadline slips or scope widens</td><td>Completed as announced</td><td>First half of 2027</td></tr>
+  </table></div>
+</div>
+
+<div class="partband" id="p3"><div class="pl">Part III</div><h2>Checks at a glance</h2><p>Results in plain words, and what could not be established.</p></div>
+
+<div class="card" id="score">
+  <h3>Checks at a glance</h3>
+  <div style="overflow-x:auto"><table>
+    <tr><th>#</th><th>Claim</th><th>Result</th><th>C</th></tr>
+    <tr><td><a href="#c1">1</a></td><td>Four papers, review group, joint statement</td><td>Holds</td><td>4</td></tr>
+    <tr><td><a href="#c2">2</a></td><td>Government statement, seven firms, Prince</td><td>Holds with corrections: 2 Dec, eight firms, wording unconfirmed</td><td>3</td></tr>
+    <tr><td><a href="#c3">3</a></td><td>RSA and ECC broken; NSA pause</td><td>Unverified</td><td>2</td></tr>
+    <tr><td><a href="#c4">4</a></td><td>“Post-encryption” era</td><td>Not supported by any named expert (hedged forecast)</td><td>3</td></tr>
+    <tr><td><a href="#c5">5</a></td><td>Quantum computing without quantum computers</td><td>Unverified; not what the papers show</td><td>4</td></tr>
+    <tr><td><a href="#c6">6</a></td><td>Shkreli: OpenAI proved P=BQP</td><td>Partly: claim made, proof unverified</td><td>3</td></tr>
+    <tr><td><a href="#c7">7</a></td><td>Musk meeting; merger by Christmas</td><td>Holds with correction (“Crystal Sun”); merger unverified</td><td>3</td></tr>
+    <tr><td><a href="#c8">8</a></td><td>Buffett died Tuesday, 96</td><td>Holds (1 Dec)</td><td>4</td></tr>
+    <tr><td><a href="#c9">9</a></td><td>Bitcoin down 12 percent; $200M ETF inflow</td><td>Partly: funds had outflows on the crash day</td><td>4</td></tr>
+    <tr><td><a href="#c10">10</a></td><td>Sanders; 68 and 63 percent polls</td><td>Holds; 63 percent unconfirmed</td><td>3</td></tr>
+    <tr><td><a href="#c11">11</a></td><td>Ergo; OpenAI in GrokBuild; AWS; New Glenn; Samsung</td><td>Holds with corrections (1.1T, no “#2” found)</td><td>3</td></tr>
+    <tr><td><a href="#c12">12</a></td><td>OpenAI $20B round not closed; flat revenue</td><td>Partly: FT reports struggle; “failed” and “flat” unconfirmed</td><td>2</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:10px"><b>Direction.</b> The factual slips are small and run both ways: one firm missing, a parameter count off by 0.1 trillion, a project name, fund flows from the wrong day. The larger deviation is interpretive and runs toward alarm: “post-encryption” exceeds what named experts say, while the NSA’s own release is more alarmed than the line Peter quoted. One episode is no base rate.</p>
+</div>
+
+<div class="card">
+  <h3>What could not be established</h3>
+  <ul class="tight">
+    <li>What the undisclosed weaknesses in “some” internet cryptography are, and whether any concern RSA or ECC.</li>
+    <li>Whether the NSA asked labs to pause, or OpenAI barred codebreaking mathematics.</li>
+    <li>Whether OpenAI has any P=BQP result, and the exact wording of its denial.</li>
+    <li>Statements on the disclosures by Schneier, Green, Bernstein or the BSI beyond “reviewing”.</li>
+    <li>Prince’s exact words; Amodei’s pacing post; the hosts’ and guests’ financial stakes (C2, unverified); the items marked not checked.</li>
+  </ul>
+</div>
+
+<div class="sechead" id="rel"><div class="num">&#8635;</div><h2>Related</h2></div>
+<div class="card">
+  <p>Earlier Moonshots research piece (4 Dec 2026): <a href="2026-12-04_moonshots_three_weeks_research.html">Moonshots, three weeks of episodes, checked</a>.</p>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#9776;</div><h2>Sources</h2></div>
+<div class="card">
+  <ul class="tight">
+    <li><b>Source:</b> Moonshots with Peter Diamandis, #319, 5 Dec 2026; auto-generated transcript (podscripts.co copy).</li>
+    <li><b>Primary (C5):</b> Anthropic and OpenAI, joint statement on cryptography (anthropic.com/news/joint-statement-cryptography, 5 Dec); NSA press release on the immediate transition to post-quantum cryptography (nsa.gov, 2 Dec); Amazon Leo and Blue Origin launch agreement (aboutamazon.com); NIST statement of 3 Dec (nist.gov/node/1924576); Scott Aaronson’s blog post of 30 Nov (scottaaronson.blog/?p=10405).</li>
+    <li><b>Two outlets (C4):</b> The Hacker News and MIT Technology Review (papers, review group); The Block (ETF flows); azfamily and SCMP (Buffett); VKTR and TechPowerUp (Ergo); The New Stack (GrokBuild); The Quantum Insider and AI Weekly (eight firms).</li>
+    <li><b>One credible outlet (C3):</b> Fortune (Prince); OfficeChai (Shkreli); BleepingComputer (RSA rumour); Teslanorth (Tesla meeting); Bloomberg Government (merger); Newsweek and Gadget Review (Sanders, poll); GeekWire (AWS); AI Weekly (Samsung).</li>
+    <li><b>Aggregator only (C2):</b> The Information via an aggregator on the NSA pause and the OpenAI memo; Let’s Data Science on OpenAI’s funding round; the hosts’ business interests.</li>
+  </ul>
+</div>
+
+<div class="foot">Research piece compiled 7 Dec 2026, written with an Anthropic model (Claude). Quotations as transcribed (auto-captions). Not investment advice.</div>
+</div>
+</body>
+</html>
