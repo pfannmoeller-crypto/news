@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, quantum and the cracks in internet encryption: what actually happened</title>
+<meta name="description" content="In one week, Anthropic published a theoretical attack on post-quantum standards, the NSA told agencies to &quot;immediately accelerate&quot; their migration and Chrome set a date to distrust P-256 certificate authorities. What is confirmed, what is rumour, and what you can actually do.">
+<meta name="wz-icon" content="bolt">
+<meta name="wz-color" content="#37474f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#4527a0; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#37474f 0%,#263238 55%,#11181c 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:11px 16px;margin-bottom:12px;font-size:13px;color:var(--grey-600);
+             line-height:1.55}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .inbox{border-radius:10px;padding:11px 15px;margin:10px 0;font-size:13.8px;line-height:1.55;
+         color:var(--grey-700)}
+  .inbox .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;
+              letter-spacing:.6px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .inbox.check{background:#fffdf5;border:1px solid #f0e0b0}
+  .inbox.check .tag{color:#a56100}
+  .inbox.views{background:#f6f9ff;border:1px solid #d3e0f5}
+  .inbox.views .tag{color:#174ea6}
+  .inbox b{color:var(--grey-900);font-weight:500}
+  .weight{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 0}
+
+  .pill{display:inline-block;padding:1px 9px;border-radius:11px;font-size:11px;
+        font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;
+        font-family:'Google Sans',sans-serif;vertical-align:middle}
+  .p-true{background:#e6f4ea;color:#137333}
+  .p-most{background:#e8f0fe;color:#174ea6}
+  .p-mis{background:#fef7e0;color:#a56100}
+  .p-false{background:#fce8e6;color:#a50e0e}
+  .p-unv{background:#f1f3f4;color:#5f6368}
+  .p-open{background:#ede7f6;color:#4527a0}
+  .cs{font-family:'Roboto Mono',monospace;font-size:11.5px;color:var(--grey-600);white-space:nowrap}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.red{background:#fce8e6;border-left-color:var(--red);color:#7d1512}
+  .callout.blue{background:#e8f0fe;border-left-color:var(--blue);color:#174ea6}
+  .callout.violet{background:#ede7f6;border-left-color:var(--accent);color:#311b92}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Landscape · Cryptography · Short read · Format v2</div>
+  <h1>AI, quantum and the cracks in internet encryption: what happened in one week</h1>
+  <p>Between 30 November and 3 December 2026, an AI lab, two US agencies, nine technology firms and the Chrome team all said something about the cryptography that protects the internet. This page lays out what each of them actually said, what the internet made of it, and what an ordinary person or small company can do.</p>
+  <div class="meta"><span>30 Nov – 3 Dec 2026</span><span>18 claims checked</span><span>Compiled 7 Dec 2026</span></div>
+</div>
+<div class="epistemic"><b>How this was checked:</b> a landscape piece with no single author; headings are the compiler's. Claims were checked against the official pages and press reports in the research notes. 18 claims are scored: 5 at source strength 5/5 (primary), 4 at 4/5 (two independent sources), 5 at 3/5 (single credible source), 2 at 2/5 (aggregator only) and 2 at 1/5 (unverifiable). <b>Quote fidelity:</b> paraphrase, plus short exact quotes copied from the notes, not re-checked against the originals. <b>Not verified:</b> Anthropic's own post (X and GitHub copies not opened); Microsoft Edge's position (not found); any German BSI statement after the events (not found); the report that the NSA asked the labs to pause (unconfirmed). <b>Compiler disclosure:</b> written with Claude, an Anthropic model, and Anthropic is a principal party here: it published the lattice papers and co-signed the 2 December industry statement. As of 7 December 2026. Not security advice for any specific system.</div>
+<div class="navchips"><a href="#mech">The mechanism</a><a href="#week">The week</a><a href="#voices">Who says what</a><a href="#hype">Internet hype-check</a><a href="#do">What you can do</a><a href="#back">Stepping back</a><a href="#score">Scorecard</a></div>
+
+<div class="sechead" id="mech"><div class="num">1</div><h2>Start here: the mechanism</h2></div>
+<div class="card">
+  <h3>What public-key cryptography does for you</h3>
+  <p>Whenever your browser shows a padlock (HTTPS), it does two jobs. It agrees a secret key with the website, and it checks a certificate to be sure the site is who it claims to be. Certificates are digital signatures issued by a certificate authority (CA), an organisation your browser has been told to trust. The same ideas protect messengers, bank apps and software updates. All of it rests on maths problems that are easy to do one way and, as far as anyone knows, impractical to undo.</p>
+  <h3>Three families of that maths</h3>
+  <ul class="tight">
+    <li><b>RSA</b> (the oldest) relies on how hard it is to factor huge numbers.</li>
+    <li><b>Elliptic curves</b> (P-256, X25519, Ed25519) do the same job with shorter keys and are everywhere today. P-256 is a curve standardised by the US National Institute of Standards and Technology (NIST).</li>
+    <li><b>Post-quantum cryptography</b> (PQC) is the new family, built to survive quantum computers. The two main standards, ML-KEM (key exchange) and ML-DSA (signatures), rest on "structured lattices", a different kind of maths problem.</li>
+  </ul>
+  <h3>Two separate threats</h3>
+  <p><b>1. Quantum computers.</b> A large enough quantum machine running Shor's algorithm would break RSA and elliptic curves. None that large exists. The worry is "harvest now, decrypt later": someone records encrypted traffic today and reads it once such a machine exists. That is why long-lived secrets matter most.</p>
+  <p><b>2. A classical mathematical weakness.</b> Someone finds a shortcut that works on ordinary computers, with no quantum machine at all. This would be far more urgent, because it needs no new hardware.</p>
+</div>
+
+<div class="sechead" id="week"><div class="num">2</div><h2>The week of 30 Nov – 3 Dec, in order</h2></div>
+<div class="card">
+  <p class="sub">Scale: 5/5 primary · 4/5 two independent sources · 3/5 single credible source · 2/5 aggregator · 1/5 unverifiable.</p>
+  <h3>Anthropic publishes four lattice papers <span class="yr">30 Nov</span></h3>
+  <div class="quote">"do not have practical, real-world consequences for today's security systems"</div>
+  <p>Anthropic released four papers on a theoretical quantum algorithm against the maths under ML-KEM and ML-DSA, found with unreleased Claude models. It called the result "only a limited signal of possible future flaws in structured lattices". A pre-release review group of 21 experts (CIRG) called the cost "galactic" but expect improvements. Anthropic lowered its own long-term confidence in structured lattices. No statement on P-256 or RSA was found in press coverage (primary not reached).</p>
+  <div class="inbox check" id="c1"><span class="tag">Check</span><span class="pill p-most">Confirmed, primary not reached</span> <span class="cs">C 4/5</span> — seen through BetaNews, TweakTown and Al Jazeera; The X and GitHub posts could not be opened and anthropic.com/research (to 2 Dec) lists no such post.</div>
+  <div class="inbox check" id="c2"><span class="tag">Check</span><span class="pill p-most">Mostly true, thin</span> <span class="cs">C 2/5</span> — a related Anthropic result reportedly traced the P-256 seed constant to old random-number output and timestamps, not a hash. Aggregator only; Bitsight says "solving the puzzle didn't weaken P-256".</div>
+  <h3>NSA advisory <span class="yr">1–2 Dec</span></h3>
+  <p>The US National Security Agency (NSA) told owners and vendors of national security systems to "immediately accelerate" their move to post-quantum cryptography. The advisory PDF path is dated 1 December, the joint statement page 2 December, press reports 2–3 December. It asks organisations to inventory and flag elliptic curves other than P-384 and P-521, and sets no new deadline: the existing CNSA 2.0 (Commercial National Security Algorithm Suite) target of 2035 stands. <b>Not said:</b> that P-256 is broken. factcheck found no named AI company in the advisory; a secondary summary says it cites undisclosed "Frontier SI" discoveries; the 2 Dec joint statement refers to US labs. Which lab or finding is behind the advisory is not public.</p>
+  <div class="inbox check" id="c4"><span class="tag">Check</span><span class="pill p-most">Mostly true</span> <span class="cs">C 4/5</span> — NSA press release and joint statement read directly; the advisory text was seen only via CSO Online; the curve inventory wording is the only part that hints at a specific concern.</div>
+  <h3>ONCD / NSA / CISA joint statement <span class="yr">2 Dec</span></h3>
+  <div class="quote">"do not present an immediate and widespread threat"</div>
+  <p>The White House Office of the National Cyber Director (ONCD), NSA and the Cybersecurity and Infrastructure Security Agency (CISA) said US labs "have disclosed discoveries that impact the security of some cryptography currently in use". <b>Not said:</b> which algorithms, or which lab or labs.</p>
+  <h3>Industry statement <span class="yr">2 Dec</span></h3>
+  <p>OpenAI's own page lists <b>nine</b> signatories: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. Secondary reports list <b>eight</b>, without Meta; the primary is used. It says "We strongly support the guidance issued" by the US government, names no algorithm and gives no timeline. <b>No joint OpenAI and Anthropic disclosure of undisclosed weaknesses was found.</b> The widely repeated framing is therefore misleading.</p>
+  <div class="inbox check" id="c3"><span class="tag">Check</span><span class="pill p-mis">Misleading</span> <span class="cs">C 5/5</span> — the nearest real documents are this statement and the ONCD/NSA/CISA statement above; neither matches the viral description.</div>
+  <p><b>Reported NSA request.</b> The New York Times is reported, via an aggregator, to say the NSA asked both labs to pause. Unconfirmed on the record.</p>
+  <div class="inbox check" id="c18"><span class="tag">Check</span><span class="pill p-unv">Unconfirmed</span> <span class="cs">C 2/5</span> — aggregator only.</div>
+  <h3>Chrome distrusts P-256 certificate authority keys <span class="yr">3 Dec</span></h3>
+  <div class="quote">"intends to stop trusting Certification Authority (CA) keys using ECDSA P-256"</div>
+  <p>From 15 March 2027, sites whose certificate chain goes through a P-256 CA will show a full-page warning in Chrome. The scope is CA keys (ECDSA is the signature scheme), not ordinary website keys,. Google cites "increased urgency" and gives no reason. <b>Not found:</b> any Microsoft Edge statement.</p>
+  <div class="inbox check" id="c5"><span class="tag">Check</span><span class="pill p-true">Confirmed</span> <span class="cs">C 5/5</span> — Google security blog, 3 Dec.</div>
+  <h3>Other regulators and projects <span class="yr">1–3 Dec</span></h3>
+  <p><b>NCSC UK</b> (1 Dec): the research is no threat to ML-KEM or ML-DSA, guidance is unchanged and priority systems should migrate by 2031.</p>
+  <div class="inbox check" id="c12"><span class="tag">Check</span><span class="pill p-true">True (statement made)</span> <span class="cs">C 5/5</span> — primary PDF; the check is that the organisation said it.</div>
+  <p><b>Let's Encrypt</b> (3 Dec): its own roots and intermediates are already P-384; it recommends that ACME clients default to ECDSA-384 or RSA-3072.</p>
+  <div class="inbox check" id="c13"><span class="tag">Check</span><span class="pill p-true">True (statement made)</span> <span class="cs">C 5/5</span> — via a summary, not the primary page.</div>
+  <p><b>NIST</b> (3 Dec): it "remains confident" in its post-quantum standards and will "soon" publish a "more aggressive deprecation timeline". HQC was chosen as a fifth algorithm in March 2025; FIPS 203, 204 and 205 status was not re-verified.</p>
+  <div class="inbox check" id="c14"><span class="tag">Check</span><span class="pill p-true">True (statement made)</span> <span class="cs">C 5/5</span> — via a summary.</div><div class="inbox check" id="c10"><span class="tag">Check</span><span class="pill p-unv">Partly checked</span> <span class="cs">C 3/5</span> — HQC selection confirmed on nist.gov; Bitsight reports an SP 800-52 revision; no NIST change after 30 Nov found beyond the 3 Dec statement.</div>
+  <p><b>BSI</b> (the German federal cybersecurity agency): an October guideline says prepare by end-2026, sensitive uses by 2030, hybrid (not checked at source). No post-event position was found.</p>
+  <div class="inbox check" id="c11"><span class="tag">Check</span><span class="pill p-unv">Unverifiable</span> <span class="cs">C 1/5</span> — BSI pages exist; none opened.</div>
+  <h3>Context that predates the week</h3>
+  <p><b>US executive order, June 2026.</b> The ONCD/NSA/CISA statement calls it EO 14412, "Securing the Nation Against Advanced Cryptographic Attacks"; other sources say EO 14409. Per Federal News Network: lead officials in 30 days, Office of Management and Budget guidance in 90, a NIST pilot in 180, post-quantum keys for high-value systems by 31 December 2030 and post-quantum signatures by end 2031 (previously 2035).</p>
+  <div class="inbox check" id="c8"><span class="tag">Check</span><span class="pill p-most">Mostly true, number conflict</span> <span class="cs">C 4/5</span> — 14412 versus 14409 shown as found.</div>
+  <p><b>EU warning.</b> Often credited to "the EU" or the Commission. It is the joint committee of the three European supervisory authorities (EBA, EIOPA, ESMA), autumn 2026 risk update, posted 23 Sep. Per Decrypt, the threat could come "earlier than any viable commercial application".</p>
+  <div class="inbox check" id="c9"><span class="tag">Check</span><span class="pill p-most">Mostly true, misattributed</span> <span class="cs">C 3/5</span> — right content, wrong institution.</div>
+</div>
+
+<div class="sechead" id="voices"><div class="num">3</div><h2>Who says what</h2></div>
+<div class="card">
+  <div class="inbox views"><span class="tag">Act now</span><b>Filippo Valsorda</b> (blog, 2–3 Dec) reads the NSA's curve list as signalling that 256-bit curves (P-256, X25519, Ed25519) are "likely broken or significantly weaker", via a classical attack. He is explicit that this is inference, not a leak. <b>Bruce Schneier</b> (3 Dec) added that an unnamed "reliable source" told him P-256 was broken, with no details and his own caveat that "broken" may mean weaker; I only saw this through secondary reports. <b>Mozilla</b> reportedly cites "a substantial advance in classical cryptanalysis" but has not seen details (via Bitsight). The institutional case: agencies and Chrome act on non-public information, and migration was due anyway.</div>
+  <div class="inbox views"><span class="tag">Do not panic</span>NCSC UK, ONCD/NSA/CISA and NIST all say no immediate and widespread threat; NCSC's guidance is unchanged, NIST remains confident in its standards but will tighten its deprecation timeline. <b>Adam Back, Jonas Nick and Nadim Kobeissi</b> say the NSA's P-384 preference is years old and no new break has been shown; Kobeissi earlier said the result "does not concern RSA". <b>Keegan Ryan</b>: ML-KEM and ML-DSA not broken "yet", do nothing now. <b>John Schanck</b>: not a "first crack" (via an aggregator, C 3/5). The CIRG reviewers say even 2^1000 quantum operations fall short at the smallest parameters.</div>
+  <div class="inbox views"><span class="tag">Disclosure critique</span><b>Vitalik Buterin</b> (X, 2 Dec): vague disclosure harms the field; name the algorithms. <b>Matthew Prince</b> (Cloudflare) posted that people should "assume RSA and elliptic curve" were affected, then softened it, and a reply on RSA-2048 was deleted. The lattice papers were published openly; the discoveries officials mention are not identified, nor is the lab behind them.</div>
+  <p class="sub">Pre-event context: <b>Daniel Bernstein</b> (30 Jun, before these events) argues for elliptic curve plus post-quantum hybrids over ML-KEM alone.</p>
+  <h3>Interests</h3>
+  <p>Anthropic is both the source of the lattice results and a principal in the story, and the maker of the model that helped write this page. Cloudflare sells post-quantum services. Agencies act on information the public cannot see.</p>
+</div>
+
+<div class="sechead" id="hype"><div class="num">4</div><h2>What the internet says: a hype-check</h2></div>
+<div class="card">
+  <table><tr><th style="width:30%">Claim going round</th><th>Verdict</th></tr>
+  <tr><td><b>"P-256 is broken"</b></td><td><span class="pill p-open">Rumour</span> <span class="cs">C 3/5</span></td></tr>
+  <tr><td><b>"99 days to fix"</b></td><td><span class="pill p-unv">Unverifiable</span> <span class="cs">C 1/5</span></td></tr>
+  <tr><td><b>"AI broke RSA"</b></td><td><span class="pill p-unv">No evidence</span> <span class="cs">C 3/5</span></td></tr>
+  <tr><td><b>"Post-quantum is broken"</b></td><td><span class="pill p-false">False as stated</span> <span class="cs">C 4/5</span></td></tr>
+  <tr><td><b>Bitcoin</b></td><td><span class="pill p-unv">No public evidence</span> <span class="cs">C 3/5</span></td></tr></table>
+  <div class="inbox check" id="c7"><span class="tag">Check</span><span class="pill p-open">Rumour</span> <span class="cs">C 3/5</span> — "P-256 is broken". Origin: Valsorda inference and Schneier's unnamed source, then Chrome's P-256 move. No public break; agencies deny an immediate widespread threat; NIST SP 800-186 still specifies P-256; the NSA P-384 rule predates. Weakening is a live hypothesis.</div><div class="inbox check" id="c6"><span class="tag">Check</span><span class="pill p-unv">Unverifiable</span> <span class="cs">C 1/5</span> — no source for "99 days". 102 days from the 3 Dec post to 15 Mar; 99 from 6 Dec (the other note rates it C2, misframed), so probably a countdown to Chrome's date. Applies only to CA-chain certificates.</div><div class="inbox check" id="c15"><span class="tag">Check</span><span class="pill p-unv">No evidence</span> <span class="cs">C 3/5</span> — speculation from a security executive plus the deleted Prince reply. Kobeissi: not RSA.</div><div class="inbox check" id="c16"><span class="tag">Check</span><span class="pill p-false">False as stated</span> <span class="cs">C 4/5</span> — the papers are theoretical, quantum and far above feasible cost; NCSC and NIST agree; so do the pre-release reviewers (CIRG, C3, part of Anthropic's own review process; its members include Matthew Green). "Less certain in the long run" is fair, as Anthropic said itself.</div><div class="inbox check" id="c17"><span class="tag">Check</span><span class="pill p-unv">No public evidence</span> <span class="cs">C 3/5</span> — Bitcoin uses secp256k1, not P-256.</div>
+</div>
+
+<div class="sechead" id="do"><div class="num">5</div><h2>Can you do anything?</h2></div>
+<div class="card">
+  <p class="sub">Yes, mostly boring things: inventory, hybrid key exchange, automated certificates, long-lived secrets first.</p>
+  <h3>(a) Individuals</h3>
+  <ul class="tight"><li>Update operating system, browser, phone and messengers.</li><li>Use a password manager, passkeys and multi-factor authentication (compiler's judgement).</li><li>Do not rotate everything or move money over rumours (compiler's judgement).</li></ul>
+  <h3>(b) Small companies and founders</h3>
+  <ul class="tight">
+    <li><b>Inventory</b> TLS (Transport Layer Security) certificates, SSH host keys, VPN, code signing, SaaS and backups, with owner, algorithm, purpose and upgrade path.</li>
+    <li><b>Check your certificate chain</b> for a P-256 CA key; replace before 15 Mar 2027. Move server keys to ECDSA-384 or RSA-3072 (Let's Encrypt/Chrome advice) and automate issuance via ACME (Let's Encrypt).</li>
+    <li><b>Use TLS 1.3 with hybrid X25519MLKEM768</b> (Google/Chrome; X25519 is among the curves Valsorda suspects, but the hybrid pairs it with ML-KEM, so it does not rest on X25519 alone), never post-quantum alone (Anthropic and Bernstein agree; BSI per search snippet only).</li>
+    <li><b>Ask vendors</b> for their post-quantum roadmap, crypto-agility, curves and RSA sizes, and rotation process.</li>
+    <li><b>Long-lived confidential data</b> (health, IP, legal, 10+ years): encrypt at rest with symmetric AES-256 and shorten retention, (compiler's judgement).</li>
+  </ul>
+  <h3>(c) What you cannot fix yourself</h3>
+  <p>Browser and CA trust stores, TLS libraries, hardware security modules and IoT firmware, bank and government systems, messenger protocols and blockchain protocols.</p>
+  <h3>Timeline <span class="yr">compiler's synthesis</span></h3>
+  <table><tr><th style="width:22%">When</th><th>What</th></tr>
+  <tr><td>Weeks</td><td>Inventory, vendor questions, certificate chain check.</td></tr>
+  <tr><td>By 15 Mar 2027</td><td>Fix any P-256 CA chain; Let's Encrypt around Feb 2027.</td></tr>
+  <tr><td>2027–2029</td><td>Post-quantum signature rollout.</td></tr>
+  <tr><td>2030–2031</td><td>US executive order and BSI/NCSC priority deadlines.</td></tr>
+  <tr><td>2035</td><td>CNSA 2.0 target.</td></tr></table>
+  <p class="weight">Does it touch you? Your next company: yes, through any SaaS or health data provider. Your capital: indirectly. Your body: no.</p>
+</div>
+
+<div class="sechead" id="back"><div class="num">6</div><h2>Stepping back</h2></div>
+<div class="card">
+  <div class="callout violet"><b>Error direction in this run.</b> Headlines overstated the official record: a "joint disclosure" not found, a "99-day deadline" with no source, "P-256 is broken" against officials' "no immediate and widespread threat". Reported by several outlets (Anthropic's own post, X and GitHub copies not opened): the papers are theoretical; the NSA and Chrome actions are real, and NCSC UK, ONCD/NSA/CISA and NIST all say no immediate and widespread threat; NCSC's guidance is unchanged, NIST remains confident in its standards but will tighten its deprecation timeline. What may rest on non-public information: why the NSA and Chrome moved when they did.</div>
+  <h3>Interests, stated as stakes</h3>
+  <table><tr><th style="width:34%">Position</th><th>Stake</th></tr>
+  <tr><td><b>Anthropic, OpenAI</b></td><td>Reputation and commercial standing of its models; chose what to publish and when.</td></tr>
+  <tr><td><b>Agencies (NSA, NIST, CISA)</b></td><td>May act on non-public information; credibility if they under- or over-warn.</td></tr>
+  <tr><td><b>PQC vendors, Cloudflare</b></td><td>Demand for migration products.</td></tr>
+  <tr><td><b>Media and commentators</b></td><td>Attention rewards alarming framings.</td></tr>
+  <tr><td><b>The compiler (Claude, an Anthropic model)</b></td><td>Made by a principal party; may under-weight criticism of it.</td></tr></table>
+</div>
+
+<div class="sechead" id="score"><div class="num">7</div><h2>Scorecard &amp; takeaways</h2></div>
+<div class="card">
+  <table><tr><th style="width:56%">Claim</th><th>Verdict</th><th>C</th></tr>
+  <tr><td><a href="#c1">Anthropic, 30 Nov: four theoretical lattice papers, "no practical, real-world consequences"</a></td><td><span class="pill p-most">Confirmed, primary not reached</span></td><td class="cs">4/5</td></tr>
+  <tr><td><a href="#c2">Claude traced the P-256 seed constant (it is not a hash)</a></td><td><span class="pill p-most">Mostly true, thin</span></td><td class="cs">2/5</td></tr>
+  <tr><td><a href="#c3">A joint OpenAI/Anthropic disclosure of undisclosed weaknesses exists</a></td><td><span class="pill p-mis">Misleading</span></td><td class="cs">5/5</td></tr>
+  <tr><td><a href="#c4">NSA told national security system owners to "immediately accelerate" the move to post-quantum cryptography</a></td><td><span class="pill p-most">Mostly true</span></td><td class="cs">4/5</td></tr>
+  <tr><td><a href="#c5">Chrome intends to distrust P-256 certificate authority keys from 15 Mar 2027</a></td><td><span class="pill p-true">Confirmed</span></td><td class="cs">5/5</td></tr>
+  <tr><td><a href="#c6">"99 days" is a deadline set by the labs</a></td><td><span class="pill p-unv">Unverifiable</span></td><td class="cs">1/5</td></tr>
+  <tr><td><a href="#c7">"P-256 is broken"</a></td><td><span class="pill p-open">Rumour</span></td><td class="cs">3/5</td></tr>
+  <tr><td><a href="#c8">US executive order of June 2026 sets post-quantum deadlines</a></td><td><span class="pill p-most">Mostly true, number conflict</span></td><td class="cs">4/5</td></tr>
+  <tr><td><a href="#c9">EU warning that the threat could come before commercial quantum computers</a></td><td><span class="pill p-most">Mostly true, misattributed</span></td><td class="cs">3/5</td></tr>
+  <tr><td><a href="#c10">NIST post-quantum standards status and any change after 30 Nov</a></td><td><span class="pill p-unv">Partly checked</span></td><td class="cs">3/5</td></tr>
+  <tr><td><a href="#c11">BSI (Germany) position after the events</a></td><td><span class="pill p-unv">Unverifiable</span></td><td class="cs">1/5</td></tr>
+  <tr><td><a href="#c12">NCSC UK: no threat to ML-KEM/ML-DSA, guidance unchanged</a></td><td><span class="pill p-true">True (statement made)</span></td><td class="cs">5/5</td></tr>
+  <tr><td><a href="#c13">Let's Encrypt: own roots already P-384; ECDSA-384 / RSA-3072 default advice</a></td><td><span class="pill p-true">True (statement made)</span></td><td class="cs">5/5</td></tr>
+  <tr><td><a href="#c14">NIST 3 Dec: "remains confident", stricter deprecation timeline soon</a></td><td><span class="pill p-true">True (statement made)</span></td><td class="cs">5/5</td></tr>
+  <tr><td><a href="#c15">"AI broke RSA"</a></td><td><span class="pill p-unv">No evidence</span></td><td class="cs">3/5</td></tr>
+  <tr><td><a href="#c16">"Post-quantum cryptography is broken"</a></td><td><span class="pill p-false">False as stated</span></td><td class="cs">4/5</td></tr>
+  <tr><td><a href="#c17">Bitcoin is exposed through P-256</a></td><td><span class="pill p-unv">No public evidence</span></td><td class="cs">3/5</td></tr>
+  <tr><td><a href="#c18">NSA asked the labs to pause</a></td><td><span class="pill p-unv">Unconfirmed</span></td><td class="cs">2/5</td></tr>
+  </table>
+  <h3>What survives</h3>
+  <ul class="tight"><li>Anthropic's papers are reported by several outlets (primary not opened) and, by Anthropic's and its pre-release reviewers' account, no practical threat today.</li><li>NSA, Chrome and NIST acted or spoke as described; 15 Mar 2027 is Chrome's announced date.</li><li>The sourced guidance (inventory, hybrid, automated certificates) holds either way.</li></ul>
+  <h3>What to discount</h3>
+  <ul class="tight"><li>"Joint OpenAI/Anthropic disclosure", "99 days", "AI broke RSA", "post-quantum is broken".</li><li>"P-256 is broken" is unproven, but also not refuted: No P-256-specific statement from Anthropic, OpenAI or NIST was found; the NSA advisory does not say P-256 is broken.</li><li>Anthropic's own account, and this page (its model).</li></ul>
+  <h3>Sources</h3>
+  <p class="sub">openai.com; nsa.gov; blog.google; bitsight.com; nist.gov; Federal News Network; Decrypt; CSO Online; BetaNews; Al Jazeera; Intercept; Valsorda; NCSC UK.</p>
+  <p class="sub"><b>Single-source flags:</b> the Anthropic papers (press only); the NSA advisory text (CSO Online only); the P-256 seed result (one aggregator); Mozilla's wording (Bitsight); Schneier's update (secondary reports); the NYT pause report (aggregator).</p>
+</div>
+
+<div class="foot">Compiled 7 Dec 2026 · 18 claims checked · compiled with Claude, an Anthropic model<br>A reading of events, not an endorsement of any view — and not security advice.</div>
+</div>
+</body>
+</html>
