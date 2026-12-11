@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altman on the singularity, AI limits and cryptography</title>
+<meta name="description" content="Sam Altman tells a16z that AI is on the eve of the singularity, argues for shared limits on AI capability, and expects new math models to stress current encryption.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#2e7d32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Interview</div>
+  <h1>Altman on the singularity, AI limits and cryptography</h1>
+  <p>OpenAI&rsquo;s chief executive tells two a16z hosts why he thinks the singularity has begun, why he wants shared limits on AI capability and automated AI research, and what he expects for encryption, work and prices.</p>
+  <div class="meta"><span>The a16z Show, &ldquo;OpenAI CEO on Where AI Takes Us Next&rdquo;, 6 Dec 2026</span><span>Sam Altman (guest); Ben Horowitz and Erik Torenberg (hosts)</span><span>About 46 min</span><span>As of 11 Dec 2026</span></div>
+</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the episode&rsquo;s English YouTube auto-captions (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g">video</a>), read in full; the page headline of the video is &ldquo;We are on the eve of the singularity&rdquo;. <b>Quote fidelity:</b> as extracted &mdash; English YouTube auto-captions, no speaker labels, so attribution is by context and &ldquo;host&rdquo; is used where unsure; captions can mis-hear words and a few are flagged below. <b>Checks:</b> 12 claims checked on 11 Dec 2026 against public sources (see Checks at a glance); opinions and forecasts are marked Open, not scored. <b>Not verified:</b> private conversations the speakers recount, and anything beyond the captions. <b>Compiler conflict:</b> written with an Anthropic model (Claude). Anthropic is a direct competitor of OpenAI, the guest&rsquo;s company, and is named in the episode and in the joint statement discussed below. <b>Structure:</b> Part I, the speakers&rsquo; case, is about two thirds of the text, with checks as small notes inside it; other views follow in Part II.</div>
+
+<div class="navchips">
+  <a href="#p1">I &middot; What they argue</a><a href="#s1">1 Encryption</a><a href="#s2">2 Limits</a><a href="#s3">3 Control</a><a href="#s4">4 Work and prices</a><a href="#s5">5 Swarms and compute</a><a href="#s6">6 Robots and mood</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What they argue</h2><p>Sam Altman&rsquo;s case at full strength, in the order of the conversation, with each term explained. His hedges are kept.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>Math-capable AI will pressure today&rsquo;s encryption <span class="yr">0:00&ndash;20:00</span></h2></div>
+<div class="card">
+  <h3>The claim: models that are good at maths will find flaws in cryptography</h3>
+  <p>Asked why now, Altman starts with security. He says AI systems have been improving at mathematics very fast: &ldquo;clearly the models have been getting better at math very rapidly and I expect that to continue&rdquo; (1:31). From that he draws a specific forecast: &ldquo;I expect models that are very good at math to find serious flaws in current cryptographic systems&rdquo; (1:39). In the same breath he limits the claim: &ldquo;I don&rsquo;t know of an impending immediate crisis&rdquo; (1:49).</p>
+  <div class="explainer"><span class="tag">Background &middot; Cryptography and post-quantum encryption</span><b>Cryptography</b> is the maths that protects payments, messages and software updates; most of it rests on problems believed to be extremely hard to undo. <b>Post-quantum cryptography</b> means newer schemes built to withstand future quantum computers. <b>NIST</b>, the US National Institute of Standards and Technology, publishes the standards. The episode concerns a different pressure: AI that is good at finding mathematical shortcuts.</div>
+  <p>One host notes that maths has been the surprise of 2026. On why this matters, he says, by context, that &ldquo;currently encryption is based on like the limits of human intelligence&rdquo; and that &ldquo;we didn&rsquo;t prove these work. We just haven&rsquo;t figured out how to crack them&rdquo; (11:47). In the compiler&rsquo;s plain gloss: such schemes are trusted because skilled people have not broken them so far.</p>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; Altman expects maths models to find serious flaws in current cryptography &middot; C3/5</span><b>Open (forecast/opinion).</b> This is a forecast and cannot be scored. Al Jazeera (7 Dec 2026) reports that OpenAI and Anthropic said researchers separately found weaknesses in cryptography standards and reported them to the US government. That is the companies&rsquo; own statement, not independently verified, and details are not public. <a href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity">Al Jazeera</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Who should decide the migration</h3>
+  <p>On who decides, Altman says this is &ldquo;the kind of decision that the government correctly has decided they get to make&rdquo; (3:39). One host opens the episode by saying OpenAI had &ldquo;just joined seven other companies&rdquo; in calling for a faster move to post-quantum encryption (1:17).</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; &ldquo;OpenAI just joined seven other companies&rdquo; (host) &middot; C4/5</span><b>Wrong figure.</b> The joint statement of 2 Dec 2026 lists nine signatories: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle, so OpenAI joined eight others, not seven. It backs US government guidance to adopt the NIST post-quantum standards faster. <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">OpenAI</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Secure first, or study cracking first?</h3>
+  <p>A host suggests the order could be reversed: secure systems first, research cracking later. Altman, by context, disagrees in part. &ldquo;To make something really secure you also need to know what breaks&rdquo; (16:51), he says. The first speaker grants the point but adds &ldquo;not all of it&rdquo; and says &ldquo;it&rsquo;s not a perfect overlap&rdquo; (17:07 to 17:15; by context the same host). Altman&rsquo;s wider remark is that &ldquo;our intuitions about what is possible or not possible for these models to do is just kind of wrong&rdquo; (17:46). He adds that a year ago he would have ruled out a computer proving a scheme cannot be cracked, and now &ldquo;on all these things I&rsquo;m sort of agnostic&rdquo; (18:01).</p>
+  <p>Late in this stretch one host says &ldquo;no human was going to write a 250,000 page proof&rdquo; and that machines now produce &ldquo;10 plus million lines of lean formal verifications&rdquo; in hours (18:46 to 19:03).</p>
+  <div class="explainer"><span class="tag">Background &middot; Lean and formal verification</span><b>Lean</b> is a language in which a proof is written so strictly that a computer can check every step; that check is <b>formal verification</b>.</div>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; 250,000-page proof and 10 million+ lines of Lean in hours (hosts) &middot; C2/5</span><b>Unverifiable.</b> No 250,000-page AI proof or 10-million-line Lean output was found. The closest located result is Math, Inc.&rsquo;s Gauss system turning an existing human sphere-packing proof into Lean at over 200,000 lines in about two weeks (reported 2 Mar 2026). The hosts may refer to a different result that was not located. <a href="https://spectrum.ieee.org/ai-proof-verification">IEEE Spectrum</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Time has compressed, and AI may need a limit <span class="yr">4:00&ndash;17:40</span></h2></div>
+<div class="card">
+  <h3>The singularity as lived experience</h3>
+  <p>Altman uses the word singularity as a description of the present. His most concrete observation is subjective: &ldquo;the strangest experiential part so far of living through the singularity is how weird time has gotten&rdquo; (5:46). On prediction he hedges: &ldquo;the trend seems certain at this point&rdquo; (5:04). The clip opening the video, in which he recalls shipping ChatGPT as a &ldquo;low-key research preview&rdquo; &ldquo;about a year ago&rdquo; (0:12), fits the same theme.</p>
+  <div class="explainer"><span class="tag">Background &middot; The singularity</span>The <b>singularity</b> is the point at which machine intelligence improves so fast that the future becomes hard to forecast; it is a loose idea, not a measured event.</div>
+  <div class="explainer" id="c10"><span class="tag">Check 10 &middot; &ldquo;About a year ago, November 30th, we shipped ChatGPT&rdquo; (teaser at 0:12) &middot; C3/5</span><b>Wrong date.</b> ChatGPT&rsquo;s research preview launched on 30 Nov 2022, about four years before this 6 Dec 2026 release, so &ldquo;about a year ago&rdquo; cannot belong to this conversation; the teaser clip appears to come from an earlier recording. Launch date from general knowledge, not re-fetched this session. <a href="https://openai.com/index/chatgpt/">OpenAI</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>A limit on how smart AI gets relative to people</h3>
+  <p>The central proposal of the episode follows. Altman says: &ldquo;I think we will want a limit for society about how smart models can be relative to people&rdquo; (6:49). His reason is about comprehension and control: the limit exists &ldquo;so that we can still understand what&rsquo;s happening and make good predictions&rdquo;, and &ldquo;things that we can&rsquo;t fully understand may also be harder for us to control&rdquo; (7:06). He adds two hedges in the same passage: &ldquo;I don&rsquo;t think this has to be a forever limit&rdquo; and &ldquo;it&rsquo;s not a fixed cap forever&rdquo; (7:30). The limit is meant to move as understanding improves.</p>
+  <p>He describes his position with reluctance. &ldquo;I am a natural-born tech accelerationist&rdquo; (9:44), he says, and reaching the opposite conclusion is &ldquo;a regretful conclusion for me&rdquo; (9:59). He adds: &ldquo;I&rsquo;m open-minded here to a better idea&rdquo; (10:31).</p>
+  <h3>Automated AI research, or &ldquo;RSI&rdquo;</h3>
+  <p>The sharper concern is recursive self-improvement, abbreviated RSI: AI systems doing the research that makes the next AI systems better. Altman puts his worry in probabilistic terms: his confidence that nothing goes wrong for people if &ldquo;we push the button on full RSI&rdquo; is &ldquo;not super high&rdquo; (10:14). His answer is shared rules: &ldquo;we are going to need common limits about how fast and how far that is allowed to go&rdquo; (10:23). Later he adds that &ldquo;pushing intelligence way way further&rdquo; before current problems are solved &ldquo;does increasingly seems a little worrisome to me&rdquo; (13:47).</p>
+  <div class="explainer"><span class="tag">Background &middot; Recursive self-improvement</span><b>Recursive self-improvement</b> is the loop in which an AI helps design a better successor, which helps design a better one, and so on.</div>
+  <h3>The disagreement over a transparency rule</h3>
+  <p>A host raises a specific proposal from the podcaster Dwarkesh Patel: that labs should release their models to the public before training on them for RSI (9:03). Altman is cautious about the mechanism. &ldquo;I&rsquo;m not sure about this method. I certainly agree with the goal&rdquo; (9:18). He does allow that &ldquo;having people use the models and kind of test them and see what they&rsquo;re capable of would help&rdquo; (9:35). He puts broad limits first, and says common limits on pace and extent matter more to him than &ldquo;everybody gets to use the models before we use them for automated research&rdquo; (10:23).</p>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; Dwarkesh &ldquo;just released a proposal yesterday&rdquo; (host) &middot; C4/5</span><b>Mostly true.</b> Dwarkesh Patel posted on 2 Dec 2026 an amendment to Dario Amodei&rsquo;s pacing idea: no model should be used to build its successor until it has been public for at least 90 days, with the labs&rsquo; 14-day clock starting only at external release. &ldquo;Yesterday&rdquo; implies a recording on about 3 Dec; the exact recording date is not stated. <a href="https://www.dwarkesh.com/no-internal-external-gap">Dwarkesh Patel</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Can one lab stop alone?</h3>
+  <p>A host objects that a unilateral pause cannot work: &ldquo;you can&rsquo;t just stop&rdquo;; it would have to be OpenAI, Anthropic and &ldquo;all labs all around the world&rdquo; (14:02). Altman says OpenAI is talking to other labs: &ldquo;I am reasonably optimistic that we can get get to agreement&rdquo; (15:08), while conceding that &ldquo;this won&rsquo;t be the only thing that works&rdquo; (14:54).</p>
+  <p>Altman also recounts, as he tells it, a conversation with Demis of Google DeepMind about whether to pursue that path now (12:56 to 13:18).</p>
+  <div class="explainer" id="c12"><span class="tag">Check 12 &middot; Demis Hassabis told Altman DeepMind &ldquo;invented that idea and then we backed off of it&rdquo; (Altman, 13:03) &middot; C none</span><b>Unverifiable.</b> This is a private conversation, and no primary statement from Hassabis was found. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>Pluralism, control and &ldquo;boring&rdquo; risks <span class="yr">7:45&ndash;16:10</span></h2></div>
+<div class="card">
+  <h3>Two principles</h3>
+  <p>Altman states what he wants a good outcome to look like in two parts: &ldquo;people stay in control of the future firmly&rdquo; and power does not get &ldquo;too concentrated in in a single model or company or person&rdquo; (8:02). In practice this &ldquo;looks like multiple frontier companies&rdquo;, and &ldquo;open source is a part of that&rdquo; (8:33).</p>
+  <div class="explainer"><span class="tag">Background &middot; Frontier companies and open source</span><b>Frontier companies</b> are the handful of labs building the most capable AI systems, such as OpenAI, Anthropic and Google DeepMind. <b>Open source</b> here means models whose internals are released for anyone to run and modify.</div>
+  <h3>What OpenAI says it has done</h3>
+  <p>&ldquo;We shared our perplexity metrics and we talked about why that&rsquo;s good&rdquo; (14:22), he says, and adds that earlier that week OpenAI put out a perplexity-based cap, gated on safety concerns (14:29 to 14:39).</p>
+  <div class="explainer"><span class="tag">Background &middot; Perplexity</span><b>Perplexity</b> is a standard measure of how well a language model predicts text; in the proposal it is one candidate way to express how capable a model is, so a limit can be written down.</div>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; OpenAI and Altman &ldquo;shared our perplexity metrics&rdquo; and put out a capability limit earlier that week (14:22&ndash;14:39) &middot; C4/5</span><b>Mostly true.</b> Altman and Brockman posted on Monday 30 Nov 2026 proposing shared, evolving limits on superintelligence relative to people, gated on safeguards, with perplexity as a candidate metric and monitorability as the first limit. The post names no number for the limit and no enforcer, so &ldquo;perplexity cap&rdquo; overstates it. Whether actual perplexity figures were published could not be confirmed. <a href="https://thenextweb.com/news/openai-superintelligence-limits-human-control-altman-brockman">The Next Web</a>; <a href="https://technews.tw/2026/12/01/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">TechNews</a>; <a href="https://decrypt.co/384375/openai-wants-limit-how-much-smarter-ai-than-humans">Decrypt</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Misuse needs no machine will</h3>
+  <p>A host notes the danger needs no rogue machine: &ldquo;the AI doesn&rsquo;t have to have a will of its own&rdquo; for &ldquo;some person take the super intelligent thing and have it do something really stupid&rdquo; (15:31). &ldquo;The public discourse has mostly been too sci-fi and not enough boring&rdquo; (15:50), Altman says; a host answers that &ldquo;the boring stuff is actually much more real&rdquo; (16:02).</p>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>A Renaissance, deflation and what work becomes <span class="yr">20:00&ndash;30:20</span></h2></div>
+<div class="card">
+  <h3>Science first</h3>
+  <p>Altman expects large progress in biology and science generally, and relays a colleague&rsquo;s view: &ldquo;the laws of physics might be much more expensive than we thought&rdquo; (21:16). On timing he says only &ldquo;so we&rsquo;ll see&rdquo; (20:32). A host frames the outcome with a condition, &ldquo;provided we all survive&rdquo; (22:24).</p>
+  <h3>Renaissance, not Industrial Revolution</h3>
+  <p>Altman&rsquo;s analogy: &ldquo;this is going to feel more like the Renaissance than the industrial revolution&rdquo; (22:32). A speaker, likely a host, objects that the Renaissance was &ldquo;more a reorganizing of society than than a technological breakthroughs&rdquo;. Altman replies: &ldquo;There was a lot of science&rdquo; (22:54). A host illustrates upheaval with the banker J. P. Morgan&rsquo;s first wife (22:09).</p>
+  <div class="explainer" id="c8"><span class="tag">Check 8 &middot; J. P. Morgan&rsquo;s first wife was prescribed dark beer and then died (host, 22:09) &middot; C3/5</span><b>Mostly true.</b> Amelia Sturges married J. Pierpont Morgan in 1861 and died about four months later of tuberculosis (Morgan Library). The &ldquo;dark beer&rdquo; prescription was not confirmed. <a href="https://www.themorgan.org/exhibitions/online/guide/stop-2-introducing-j-pierpont-morgan">Morgan Library</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>Altman adds that the technology should be easier to pick up than its predecessors: &ldquo;easier for people to learn how to use and get value out of&rdquo; than &ldquo;any earlier technology&rdquo; (25:19). Answering a host&rsquo;s farm comparison, he says &ldquo;I don&rsquo;t think life is meant to be easy&rdquo; (24:21).</p>
+  <h3>Deflation, GDP and jobs</h3>
+  <p>On the economy he is direct: &ldquo;AI is massively deflationary so society is going to get way feel way richer&rdquo; (26:12). He follows with a caveat about measurement: &ldquo;GDP may go down and GDP may be a terrible metric&rdquo; (26:19).</p>
+  <div class="explainer"><span class="tag">Background &middot; Deflation and GDP</span><b>Deflation</b> is a general fall in prices; Altman means goods become much cheaper to produce, so the same income buys more. <b>GDP</b>, gross domestic product, is the money value of what an economy produces; if prices fall faster than quantities rise, measured GDP can fall while people are better off.</div>
+  <p>Jobs are the sensitive part. He says &ldquo;most people don&rsquo;t love their jobs&rdquo; (27:46), but a host replies that &ldquo;even if you don&rsquo;t like your job, you like having a job better than not having a job&rdquo; (27:59), and Altman agrees &ldquo;for sure&rdquo;. He is wary of prescribing outcomes: &ldquo;I believe in not being too prescriptive here&rdquo; (28:52). His one clear hope is that real roles remain for people. &ldquo;I don&rsquo;t think the world wants to watch AI influencers for example&rdquo; (29:23), and a future in which the only jobs are those &ldquo;where we care about it being a person for care and companionship or entertainment&rdquo; &ldquo;would be sad to me&rdquo; (29:40). He frames the hope as &ldquo;somewhat of a question&rdquo; (29:48).</p>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>Swarms, compute and why nobody can see three years ahead <span class="yr">30:20&ndash;39:30</span></h2></div>
+<div class="card">
+  <h3>A collapsing forecast horizon</h3>
+  <p>Altman contrasts the past with the present. &ldquo;It felt like in 2000 you could predicted 2020 very accurately&rdquo; (30:41), but &ldquo;now I I don&rsquo;t feel like I can make a super confident prediction about 2029&rdquo; (30:49). He hedges: &ldquo;I&rsquo;ve been wrong about many things in my life but I think so&rdquo; (31:17).</p>
+  <h3>Agent swarms as a new axis of scaling</h3>
+  <p>The technical theme is a new way to make AI more capable. Altman calls swarms a &ldquo;fundamental new and additional vector of scaling laws&rdquo; (32:19) and describes &ldquo;a fleet of 10,000 agents coordinated, working together&rdquo; (33:09).</p>
+  <div class="explainer"><span class="tag">Background &middot; Scaling laws, agents and tokens</span><b>Scaling laws</b> are the observed pattern that models improve predictably with more computing power and data. An <b>agent</b> is an AI system that carries out multi-step tasks on its own; a <b>swarm</b> is many agents on one problem. A <b>token</b> is the unit of text a model reads or writes, so token spending is a proxy for AI use.</div>
+  <p>The host side puts rough numbers on adoption: Stripe spends about 1% on tokens, the average corporation about 0.1%, and the labs double digits (33:51 to 34:06).</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 &middot; Stripe spends &ldquo;like 1%&rdquo; on tokens, the average corporation &ldquo;like 0.1%&rdquo; (host) &middot; C none</span><b>Unverifiable.</b> No source was found; the speaker hedges with &ldquo;I think&rdquo;. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Compute demand</h3>
+  <p>If such swarms were pointed at science, the demand would be very large. Altman says the aim of &ldquo;thousand years of science or 100 years of science in a year&rdquo; &ldquo;is going to require a huge amount of compute I think&rdquo; (34:48). He is open about how little he knows of the shape: &ldquo;we still are not being that creative in the scale of our ambition&rdquo;, and, as captioned, &ldquo;hard to know how power loss shaped it&rsquo;s going to be&rdquo; (34:39). He means how steeply compute demand will rise; he calls compute use &ldquo;power lawish&rdquo;. The caption wording is uncertain. On the hardware side he also hedges: &ldquo;maybe existing chips are more valuable or maybe they&rsquo;re less valuable&rdquo; (36:02).</p>
+  <div class="explainer"><span class="tag">Background &middot; Power law and compute</span>A <b>power law</b> describes growth where demand does not rise in a straight line with effort. <b>Compute</b> is the chip capacity needed to train and run AI.</div>
+  <h3>&ldquo;Eve of the singularity&rdquo;, and a refusal to over-predict</h3>
+  <p>The line that gives the page its headline comes here: &ldquo;I think the SF crowd is right that we are on the eve of the singularity&rdquo; (35:39). &ldquo;SF&rdquo; is San Francisco. Altman separates himself from those who combine certainty about the technology with certainty about its effects. He says he has the hardest time with people who hold &ldquo;a very strong prediction that super intelligence arrives next year&rdquo; and can also &ldquo;tell me exactly what&rsquo;s going to happen with the economy&rdquo; (36:16).</p>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>Robots, staying sane and why Americans are wary <span class="yr">39:30&ndash;46:10</span></h2></div>
+<div class="card">
+  <h3>Robotics and a deal</h3>
+  <p>Altman says a recent robotics result surprised him: in the captions, &ldquo;the Astro Robotics capability was a surprise. The next model will be another surprise&rdquo; (40:19). The model name is uncertain in the auto-captions. A host mentions in passing that the 3D-world start-up World Labs &ldquo;ended up you know selling to AMD&rdquo; (39:53).</p>
+  <div class="explainer"><span class="tag">Background &middot; World Labs and AMD</span><b>World Labs</b> builds AI models of three-dimensional space; <b>AMD</b> is a US chip maker.</div>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; World Labs &ldquo;ended up you know selling to AMD&rdquo; (host, 39:53) &middot; C4/5</span><b>True.</b> AMD announced on 29 Sep 2026 an all-stock purchase of World Labs for about $8.2 billion; Techzine (17 Nov 2026) reports the acquisition completed. <a href="https://the-decoder.com/amd-buys-ai-world-model-startup-world-labs-for-8-2-billion/">The Decoder</a>; <a href="https://www.techzine.eu/news/applications/145860/amd-completes-acquisition-of-world-labs-to-bolster-its-spatial-intelligence/">Techzine</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Advice: do not go to extremes</h3>
+  <p>Asked how people should cope, Altman says &ldquo;if you are on any of the extremes here, it&rsquo;s easy to go crazy&rdquo; (41:27). He recounts advice from someone close to him: &ldquo;the thing you need to succeed is you just need to not go crazy&rdquo; (41:46).</p>
+  <h3>Why Americans are down on AI</h3>
+  <p>The closing theme is public mood. A host says the US is &ldquo;uniquely low on AI sentiment relative to China some and other countries&rdquo; (43:03). Altman&rsquo;s explanation is that &ldquo;people in the US feel like they have a lot to lose to AI&rdquo; (44:03), and he cites a chart linking wealth and individualism to how much a country likes AI, with the hedges &ldquo;I haven&rsquo;t verified that it&rsquo;s true at all&rdquo; and &ldquo;It was not a perfect correlation&rdquo; (43:16&ndash;43:52).</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; US &ldquo;uniquely low&rdquo; on AI sentiment; Altman&rsquo;s wealth/individualism chart (43:03&ndash;43:16) &middot; C4/5</span><b>Mostly true (US part); chart Unverifiable.</b> Ipsos AI Monitor 2026 (5 Jun 2026): Americans were the most likely among 32 countries to say AI will make their economy worse; 35% say AI&rsquo;s societal impact so far is negative against 10% positive. Pew Research Center (survey 12 to 18 Oct 2026, published 9 Dec 2026): 72% of US adults say AI is advancing too quickly. A comparison with China and the wealth/individualism chart were not found. <a href="https://www.ipsos.com/en-us/node/1077096">Ipsos</a>; <a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/">Pew</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>A speaker, by context a host, says Mexico spends &ldquo;2.5% of GDP on healthcare&rdquo; with a GDP &ldquo;a quarter of ours&rdquo; (44:22 to 44:36); just before, the point made is that people in poorer countries have &ldquo;much more to gain&rdquo; (44:04).</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 &middot; Mexico spends 2.5% of GDP on healthcare; GDP a quarter of the US (host) &middot; C2/5</span><b>Unverifiable.</b> Not confirmed this session: the OECD and World Bank pages fetched returned no figures. Reported OECD-type totals for Mexico are generally higher than 2.5% of GDP, so the figure may be public-only spending or wrong; treat as unconfirmed. <a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/mexico_f3342ed6-en.html">OECD</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The deal the industry offers</h3>
+  <p>Altman ends on the choice he thinks the industry must avoid. The pitch to avoid: &ldquo;we will give you material wealth in exchange for your freedom and agency and ability to author the future&rdquo; (45:01). The alternative is to show &ldquo;a world where people will be able to use all the AI they need&rdquo; to contribute and create value and &ldquo;live in a positive sum society&rdquo; (45:46).</p>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>No named reaction to this episode itself was found. Al Jazeera and The Next Web (both 7 Dec 2026) relay Altman&rsquo;s remarks without quoting a critic, and one Medium critique could not be fetched. The views below concern the same positions and mostly predate or sit beside the episode.</p></div>
+<div class="card">
+  <h3>Shared limits and pacing of frontier AI</h3>
+  <p><b>For:</b> Dario Amodei (Anthropic) urged companies and governments to &ldquo;pace the frontier&rdquo; and called for international cooperation, per NPR; Altman said he agreed and that OpenAI would follow (NPR, date not given, late 2026). Dwarkesh Patel (2 Dec 2026) backs pacing but wants a model to be public for at least 90 days before it builds its successor.</p>
+  <p><b>Against or sceptical (about OpenAI and pacing generally, not this episode):</b> Daniel Kokotajlo (AI Futures Project) called OpenAI&rsquo;s response to a recent agent incident &ldquo;a very small token gesture&rdquo;, and the researcher Jacob Coxon said both companies are &ldquo;gambling with our lives&rdquo; (both NPR, dates not given). Anton Leicht (Carnegie Endowment), on OpenAI&rsquo;s earlier policy paper, 6 Apr 2026: &ldquo;comms work to provide cover for regulatory nihilism&rdquo;. Commentary on the 30 Nov proposal itself (The Next Web, TechNews) is unnamed and notes it gives no threshold, no verifier and no enforcement. Critics were also split on OpenAI&rsquo;s April policy paper: Nathan Calvin (Encode AI) called it a real improvement and praised its audit and incident-reporting ideas, and Lucia Velasco (Inter-American Development Bank) called it a useful agenda-setter while noting OpenAI &ldquo;is the most interested party&rdquo; (Fortune, 6 Apr 2026). The critics found concern OpenAI; no named critic of Anthropic&rsquo;s own pacing call was found, and the search was limited.</p>
+  <h3>Cryptography migration</h3>
+  <p><b>For:</b> a US NSA advisory in the week before 7 Dec 2026 said organisations &ldquo;must prioritise the transition&rdquo; to quantum-resistant encryption (Al Jazeera); the nine-company statement backs faster NIST migration. <b>Against:</b> none found. Both concern post-quantum migration, adjacent to Altman&rsquo;s forecast.</p>
+  <h3>Abundance, the Renaissance, deflation</h3>
+  <p>No named economist or thinker for or against the &ldquo;deflationary, GDP may go down&rdquo; claim was found in this search budget.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card">
+  <p><b>What holds.</b> The checkable facts tied to Altman&rsquo;s proposals largely hold: the 30 Nov limits post exists (Mostly true), Dwarkesh&rsquo;s proposal appeared on 2 Dec (Mostly true), the nine-company statement exists, and the AMD purchase of World Labs is confirmed (True). The post names no number for the limit and no enforcer; that is a property of the post, not an error in the episode.</p>
+  <p><b>Error direction.</b> Of 12 checks, one is True, four Mostly true, one Wrong figure, one Wrong date, one Open and four Unverifiable. Both outright errors sit in a host&rsquo;s line or a teaser clip, not in Altman&rsquo;s substantive claims: &ldquo;seven other companies&rdquo; was eight, and the &ldquo;year ago&rdquo; ChatGPT line comes from an earlier recording. The Unverifiable items are mostly passing statistics or anecdotes, so this run cannot say whether they are right. A dozen checks is not a base rate.</p>
+  <p><b>Messenger and stakes.</b> The central claims are forecasts and preferences, which no check can settle. The guest is the chief executive of OpenAI, whose proposals are the subject of several checks. The hosts are with a16z, whose channel carries the show; sponsors were not checked. The compiler is an Anthropic model: Anthropic competes with OpenAI, is named by speakers, and signed the joint statement in section 1.</p>
+</div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>OpenAI/Altman &ldquo;shared our perplexity metrics&rdquo; and put out a safety-gated capability limit earlier that week</td><td>Mostly true</td><td>4/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>&ldquo;OpenAI just joined seven other companies&rdquo; on post-quantum encryption (host)</td><td>Wrong figure</td><td>4/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Dwarkesh &ldquo;just released a proposal yesterday&rdquo; (host)</td><td>Mostly true</td><td>4/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Maths models will find serious flaws in current cryptography (Altman)</td><td>Open (forecast/opinion)</td><td>3/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>250,000-page proof; 10+ million lines of Lean in hours (hosts)</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>US uniquely low on AI sentiment; wealth/individualism chart</td><td>Mostly true (US part); chart Unverifiable</td><td>4/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>World Labs sold to AMD (host)</td><td>True</td><td>4/5</td></tr>
+<tr><td><a href="#c8">8</a></td><td>J. P. Morgan&rsquo;s first wife prescribed dark beer, then died (host)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c9">9</a></td><td>Mexico spends 2.5% of GDP on healthcare, GDP a quarter of US (host)</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c10">10</a></td><td>&ldquo;About a year ago, November 30th, we shipped ChatGPT&rdquo; (teaser)</td><td>Wrong date</td><td>3/5</td></tr>
+<tr><td><a href="#c11">11</a></td><td>Stripe spends ~1% on tokens, average corporation ~0.1%, labs double digit (host)</td><td>Unverifiable</td><td>none</td></tr>
+<tr><td><a href="#c12">12</a></td><td>Hassabis told Altman DeepMind &ldquo;invented that idea and then we backed off of it&rdquo;</td><td>Unverifiable</td><td>none</td></tr>
+</table>
+<p class="hedge">C scale: 5 primary, 4 two independent sources, 3 one credible, 2 aggregator only. Checked 11 Dec 2026.</p>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li>The a16z Show, &ldquo;OpenAI CEO on Where AI Takes Us Next&rdquo;, 6 Dec 2026, YouTube auto-captions: <a href="https://www.youtube.com/watch?v=oXqDllZfe5g">youtube.com/watch?v=oXqDllZfe5g</a>. Single source for all quotes.</li>
+<li>Limits post: <a href="https://thenextweb.com/news/openai-superintelligence-limits-human-control-altman-brockman">The Next Web</a>, 30 Nov 2026; corroborated by <a href="https://technews.tw/2026/12/01/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/">TechNews</a> and <a href="https://decrypt.co/384375/openai-wants-limit-how-much-smarter-ai-than-humans">Decrypt</a>.</li>
+<li>Primary: <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">joint statement</a>, 2 Dec 2026; <a href="https://www.dwarkesh.com/no-internal-external-gap">Dwarkesh Patel</a>, 2 Dec 2026.</li>
+<li>Single sources: <a href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity">Al Jazeera</a>, 7 Dec 2026 (company statement, NSA advisory); <a href="https://spectrum.ieee.org/ai-proof-verification">IEEE Spectrum</a> (closest match only); <a href="https://www.themorgan.org/exhibitions/online/guide/stop-2-introducing-j-pierpont-morgan">Morgan Library</a> (beer detail unconfirmed); <a href="https://www.npr.org/nx-s1-5950588">NPR</a> (named critics, date not given).</li>
+<li>Polls and deals: <a href="https://www.ipsos.com/en-us/node/1077096">Ipsos</a>, 5 Jun 2026; <a href="https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/">Pew</a>, 9 Dec 2026; <a href="https://the-decoder.com/amd-buys-ai-world-model-startup-world-labs-for-8-2-billion/">The Decoder</a>, 29 Sep 2026; <a href="https://www.techzine.eu/news/applications/145860/amd-completes-acquisition-of-world-labs-to-bolster-its-spatial-intelligence/">Techzine</a>, 17 Nov 2026.</li>
+<li>No figures retrieved: <a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/mexico_f3342ed6-en.html">OECD</a>. ChatGPT launch: <a href="https://openai.com/index/chatgpt/">OpenAI</a>, general knowledge.</li>
+<li>Checks 11 and 12 have no source; they stand on the speakers&rsquo; own words only.</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude); Anthropic is a competitor of OpenAI, the guest&rsquo;s company. As of 11 Dec 2026.</div>
+</div>
+</body>
+</html>

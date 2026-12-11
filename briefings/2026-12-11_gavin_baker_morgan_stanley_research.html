@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gavin Baker on AI, constraints and decision-making</title>
+<meta name="description" content="Atreides CIO Gavin Baker argues that shortages make an AI valuation bubble less likely and that the open questions are returns to superintelligence and diffusion.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#1565c0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Interview</div>
+  <h1>Gavin Baker on AI, constraints and decision-making</h1>
+  <p>Gavin Baker, who runs the investment firm Atreides Management, argues that shortages of chips, power and money make an AI valuation bubble less likely, and that the open questions are what superintelligence will earn and how fast it spreads. He also explains how he makes decisions.</p>
+  <div class="meta"><span>Break the Playbook (Morgan Stanley Derivatives), published 8 Dec 2026, recorded about Oct/Nov 2026</span><span>Gavin Baker and host Iliana Bouzali &middot; about 41 minutes</span><span>As of 11 Dec 2026</span></div>
+</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the episode on <a href="https://www.youtube.com/watch?v=fdZFcKp4fpA">YouTube</a>, read as a transcript. <b>Checks:</b> 12 claims, listed in Checks at a glance; several rest on a single web page. <b>Quote fidelity:</b> as extracted &mdash; English YouTube auto-captions, no speaker labels. <b>Not verified:</b> everything else, including the shortages he lists, his portfolio decisions and his forecasts. <b>Compiler conflict:</b> written with an Anthropic model (Claude); Anthropic builds AI, the subject of the episode. <b>As of:</b> 11 Dec 2026. <b>Structure:</b> Part I, Baker&rsquo;s case, is about two thirds of the text; checks sit as small notes inside it, other views follow in Part II.</div>
+
+<div class="navchips">
+  <a href="#p1">I &middot; What Baker argues</a><a href="#s1">1 Constraints</a><a href="#s2">2 Public trust</a><a href="#s3">3 Bear case</a><a href="#s4">4 Futures</a><a href="#s5">5 Decisions</a><a href="#s6">6 Fragility</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What Baker argues</h2><p>His case in the order he made it, in plain words, with the background a non-specialist needs.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>Slower AI is safer AI <span class="yr">0:09&ndash;2:13</span></h2></div>
+<div class="card">
+  <h3>Shortages as a safeguard</h3>
+  <p>The host asks what would change if the US ten-year interest rate went to 6%. Baker says that would be &ldquo;awesome&rdquo;: &ldquo;Anything that slows AI down is good.&rdquo; What he wants to avoid is &ldquo;a real bubble&rdquo;, which he defines as a build-out with no constraints. He lists today&rsquo;s constraints: a shortage of wafers from Taiwan, a shortage of electrical power (&ldquo;watts&rdquo;), a regulatory moratorium in Texas, and higher real yields and wider spreads, which make capital scarcer. He sets a limit: &ldquo;if you stop AI in its tracks, that&rsquo;d be bad&rdquo;, and there is a rate level where that would happen. The host sums it up as &ldquo;slower for longer.&rdquo;</p>
+  <div class="explainer"><span class="tag">Background &middot; wafers, watts, spreads</span><b>Wafers</b> are the silicon discs chips are cut from; Taiwan Semiconductor (TSMC) is a major chip manufacturer. <b>Watts</b> stands for electricity supply to data centres. A <b>spread</b> is the extra yield a borrower pays over government debt. His point: when all of these are tight, spending cannot run far ahead of demand.</div>
+  <h3>Valuation versus investment</h3>
+  <p>On valuation he says Nvidia trades at &ldquo;a fraction, call it 10 to 20% of Cisco&rsquo;s multiple&rdquo;, so &ldquo;We do not have a valuation bubble.&rdquo; He grants that someone may see a bubble in capital spending, but argues a true bubble needs the constraints to be absent: then &ldquo;you would get an over build&rdquo; and that &ldquo;would be terrible&rdquo;. &ldquo;It is not our world.&rdquo;</p>
+  <div class="explainer"><span class="tag">Background &middot; Cisco and the multiple</span>Cisco, a networking-equipment maker, is the comparison Baker uses for the 2000 internet peak (its P/E was above 200 then, per Check 1). A <b>multiple</b> here is share price divided by earnings (P/E); <b>trailing</b> uses the last twelve months, <b>forward</b> uses forecasts.</div>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; Nvidia at &ldquo;10 to 20% of Cisco&rsquo;s multiple&rdquo; &middot; C3/5</span><b>Mostly true.</b> Cisco&rsquo;s P/E was above 200 at its 2000 peak; one undated article puts Nvidia at about 37x. 247wallst (22 Nov 2026) has Nvidia at about 13x trailing and 8x FY2028 consensus, Cisco at 25x trailing and 18x forward today. Our arithmetic: 37/200 is about 18%, 13/200 about 6.5%, 13/25 about 52%. The range fits some pairings and not others, and he did not say which Cisco figure he meant. Sources: <a href="https://www.webull.com/news/15889916331344896">Webull (FT)</a>, <a href="https://247wallst.com/investing/2026/11/22/is-nvidia-the-next-cisco-what-the-dot-com-crash-says-about-the-ai-sell-off/">247wallst</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; &ldquo;a 5%, ten year&rdquo; &middot; C3/5</span><b>True.</b> The ten-year Treasury yield closed at 5.01% on 4 Dec 2026, after the recording; this says nothing about the level in October. Source: <a href="https://www.advisorperspectives.com/dshort/updates/Treasury-Yield-Snapshot.php">Advisor Perspectives</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Public trust, and shares for children <span class="yr">2:13&ndash;4:25</span></h2></div>
+<div class="card">
+  <h3>The perception gap</h3>
+  <p>Baker says that in China &ldquo;something like 85% of the population has a very positive view of AI&rdquo; and that &ldquo;That is not the case here.&rdquo; He argues the AI industry &ldquo;needs to do a better job telling its truth&rdquo; about how AI can help ordinary Americans, and a better job explaining why free markets have worked and the alternatives have not.</p>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; 85% positive view in China &middot; C2/5</span><b>Mostly true.</b> The widely cited figure is 83% in China against 39% in the US saying AI&rsquo;s benefits outweigh drawbacks (Stanford AI Index, Ipsos data). An Ipsos 2026 survey of 32 countries exists, but its China and US figures were not confirmed on the page that could be opened. Sources: <a href="https://www.kucoin.com/news/flash/stanford-report-reveals-global-ai-optimism-divide-83-in-china-vs-39-in-u-s">KuCoin summary</a>, <a href="https://www.ipsos.com/en/global-attitudes-ai-2026-wonder-vs-worry-divide-deepens">Ipsos</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Equity for every child</h3>
+  <p>His proposed remedy is &ldquo;giving kids skin in the game&rdquo;, as Michael Dell and a second donor (captions read &ldquo;Gerstner&rdquo;, later &ldquo;Brad&rdquo;; we did not check who) did with &ldquo;Trump accounts&rdquo;, children&rsquo;s investment accounts. He calls it &ldquo;the single most important public policy of my life&rdquo;, says every kid will get &ldquo;a share of SpaceX&rdquo;, and that Dell and his wife &ldquo;gave over $6 billion to kids and they&rsquo;re going to see that compound&rdquo;.</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; Dell &ldquo;gave over $6 billion&rdquo; &middot; C4/5</span><b>True.</b> A $6.25bn pledge announced 2 Dec 2025: $250 into each of 25 million children&rsquo;s Trump accounts. It is a pledge, and &ldquo;they&rsquo;re going to see that compound&rdquo; is a forecast. Sources: <a href="https://www.npr.org/2025/12/02/nx-s1-5628412/michael-susan-dell-trump-account-children-investment-saving">NPR</a>, <a href="https://www.bloomberg.com/news/articles/2025-12-02/michael-dell-gives-6-25-billion-to-launch-trump-accounts-for-25-million-kids">Bloomberg</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; &ldquo;every kid is going to get a share of SpaceX&rdquo; &middot; C2/5</span><b>Unverifiable.</b> Not checked in this run; no source found. It may refer to a Trump-accounts pledge; not confirmed. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>He then goes further, as a wish: as a shareholder he would like a company to accept &ldquo;0.1% dilution to give every kid in America a share of our company&rdquo;. Dilution means issuing new shares so existing holders own slightly less. He calls this &ldquo;maybe the antidote&rdquo; to the negative public mood.</p>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>The bear case he states <span class="yr">4:25&ndash;9:44</span></h2></div>
+<div class="card">
+  <h3>Returns to superintelligence</h3>
+  <p>Asked for the case a smart bear would make, he names the assumption underneath the AI trade: that the economic returns to superintelligence, models &ldquo;dramatically smarter than the ones we have now&rdquo;, will be very high. &ldquo;We definitionally do not know what those economic returns are going to be&rdquo;, he says, since there has never been one; he calls it &ldquo;unknowable&rdquo;, and uses IQ figures he does not vouch for (&ldquo;I forget their IQ. Maybe it was like 230.&rdquo;). The bull reading is that a system focusing on one problem for months or years could cure cancer, in which case the returns &ldquo;are going to be very high&rdquo;. He cites &ldquo;early evidence&rdquo; of models solving real scientific problems and admits &ldquo;I don&rsquo;t know why Navier-Stokes is so important.&rdquo;</p>
+  <div class="explainer"><span class="tag">Background &middot; Navier-Stokes</span>The <b>Navier-Stokes</b> equations describe fluid flow; their mathematical properties are a famous open problem. Baker names it, quantum field theory and the exponential time hypothesis (a computer-science conjecture) as examples without explaining them.</div>
+  <h3>Diffusion, small models and policy</h3>
+  <p>Next is <b>diffusion</b>, how fast a technology spreads through the economy, which he equates with demand: a mismatch with supply is &ldquo;a temporary bear case&rdquo;. Then whether a model of about 160 IQ is &ldquo;good enough&rdquo;, since &ldquo;eventually you will be able to run 160 IQ model locally on your phone&rdquo;; he lists this as another bear case. Last is policy: &ldquo;we could easily screw this up by making the wrong regulatory choices&rdquo;. He compares now with the US decisions after 8 Dec 1941, which he says set the conditions for an &ldquo;80 year, 90 year run&rdquo;, and says the risk rises towards 2028 amid a &ldquo;really negative narrative in America about AI&rdquo;.</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; Decisions after 8 Dec 1941 set up a long run &middot; C3/5</span><b>Mostly true.</b> The US declared war on Japan on 8 Dec 1941, the day after Pearl Harbor. Not searched in this run; the date is well documented, &ldquo;run&rdquo; is his interpretation. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>Optimistic futures, a two-year test, and religion <span class="yr">9:44&ndash;15:17</span></h2></div>
+<div class="card">
+  <h3>The Culture and abundance</h3>
+  <p>He hopes for &ldquo;the future described in The Culture series by Iain Banks&rdquo;; asked if &ldquo;hope&rdquo; means he thinks so, he says &ldquo;I think, I think.&rdquo; He sees reasonable odds of longer lives, more rare diseases cured, progress on cancer and faster productivity growth, and adds &ldquo;I get made fun of sometimes for being too optimistic.&rdquo;</p>
+  <div class="explainer"><span class="tag">Background &middot; The Culture</span>Iain Banks&rsquo;s <b>Culture</b> novels depict a post-scarcity society run largely by very capable AI minds. Baker calls it the most techno-optimist future of abundance.</div>
+  <h3>&ldquo;Next two years&rdquo; and humanoid robots</h3>
+  <p>His test is timing: &ldquo;we&rsquo;re kind of going to know in the next two years&rdquo;, because AI will either happen &ldquo;in a very clearly visible way or it is not&rdquo;. The host recalls self-driving cars, which took &ldquo;about 15 years longer than the optimists told us&rdquo;. Baker: &ldquo;It doesn&rsquo;t feel overhyped to me.&rdquo; Humanoids can be deployed first in industry, and advances in self-driving and language models carry over. His forecast: within 18 months, which he dates as April 2028, &ldquo;there will be tangible economic value being created by humanoids&rdquo;.</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 &middot; Humanoid value by April 2028 &middot; C2/5</span><b>Open (forecast/opinion).</b> A forecast. Arithmetic note: 18 months from November 2026 is May 2028; he says April. The caption &ldquo;Tensor G2&rdquo; at 13:15 is probably a transcription error. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c12"><span class="tag">Check 12 &middot; The two-year test; concentration in $20&ndash;60 trillion companies &middot; C2/5</span><b>Open (forecast/opinion).</b> Both the two-year test (11:54) and his view that a few AI companies reaching $20 to $60 trillion would be bad (32:05, section 6) are forecast or opinion. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Religion</h3>
+  <p>Asked for a heretical view, he says he is &ldquo;not religious&rdquo; and has &ldquo;literally never voluntarily gone to a house of worship&rdquo;, yet &ldquo;religion is Lindy&rdquo;. Fragmented politics, he suggests, reflect a wish &ldquo;to believe in something&rdquo;, and &ldquo;a little more religion might go a long way&rdquo;. <b>Lindy</b> refers to the idea that the longer something non-perishable has lasted, the longer it can be expected to last.</p>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>How he decides <span class="yr">15:17&ndash;36:30</span></h2></div>
+<div class="card">
+  <h3>Edge and error</h3>
+  <p>His edge is &ldquo;being curious and open minded&rdquo;. What cost him most is valuation sensitivity: &ldquo;my most systematic mistake is selling too early because of valuation concerns&rdquo;, and sometimes being &ldquo;a little too patient&rdquo;. He illustrates with Tesla: &ldquo;a fund I ran in 2012 owned 10% of Tesla&rdquo;.</p>
+  <div class="explainer" id="c8"><span class="tag">Check 8 &middot; A fund he ran in 2012 owned 10% of Tesla &middot; C2/5</span><b>Unverifiable.</b> Only 2016 was found: Fidelity funds combined held about 11% of Tesla, and Baker&rsquo;s OTC Portfolio held 3.14m shares at end May 2016 (Fortune, 28 Jul 2016). Nothing found for 2012; Baker left Fidelity in 2017. Source: <a href="https://fortune.com/2016/07/28/tesla-solarcity-fidelity">Fortune</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Discipline and being told he is wrong</h3>
+  <p>&ldquo;It would surprise you how disciplined I am&rdquo;, he says, describing routines he &ldquo;used to have&rdquo;, daily to quarterly, with examples such as (&ldquo;maybe&rdquo;) a clean-sheet review every nine months and a Thursday check of insider trades, because investing is partly about getting the right information to you at the right time. He values criticism on X from anonymous analysts: &ldquo;I&rsquo;m not on X to be right. I&rsquo;m on X to learn&rdquo;; the key skill is to &ldquo;recognize that I am wrong before I lose money&rdquo;.</p>
+  <h3>Energy, sleep and play</h3>
+  <p>Citing a talk by Josh Waitzkin, he says high performers who run at six or seven out of ten cannot reach ten without deep relaxation, so he builds in downtime (reading, skiing, sport on television, video games). Naming the most important problem before sleep often brings insight: &ldquo;It really, really works.&rdquo; Complex video games, he says, train focusing 80% of attention on one thing and 20% across fifteen others.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 &middot; Scientific American cover story: exceptional surgeons all played video games &middot; C3/5</span><b>Mostly true.</b> A study exists (Rosser et al., <i>Archives of Surgery</i>, 2007: gaming surgeons scored better on laparoscopic skills). Scientific American ran a podcast item; &ldquo;cover story&rdquo; and &ldquo;all played&rdquo; were not confirmed. Baker prefaced the recollection with &ldquo;I think it was&rdquo;. Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/17309970/">PubMed</a>, <a href="https://www.scientificamerican.com/podcast/episode/dc165a97-e7f2-99df-3fde06034c7ef84b/">Scientific American</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Positions: small steps and Bayesian updating</h3>
+  <p>He runs big positions and the risk is attachment, so he wants &ldquo;strong opinions, lightly held&rdquo; and trims in small steps: cutting a 12% position untouched for two years is a big decision, starting with 25 basis points is not. He calls this a Bayesian approach: hold a range of expected outcomes and, when something falls outside it, revise the range and act. He keeps a technical analyst, since &ldquo;price is not a fundamental fact&rdquo;, and tries to make it safe for analysts to change their minds.</p>
+  <div class="explainer"><span class="tag">Background &middot; basis points, technical analyst</span>A <b>basis point</b> is a hundredth of a percentage point, so 25 bps is a quarter of one percent of the portfolio. A <b>technical analyst</b> studies price and trading patterns, not company fundamentals.</div>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>Fragility, concentration, and fill-in-the-blanks <span class="yr">30:41&ndash;39:00</span></h2></div>
+<div class="card">
+  <h3>What he changed his mind about</h3>
+  <p>Civilisation is &ldquo;more fragile than we think&rdquo;, he says, especially in the US after an uninterrupted run. He cites the historian Ibn Khaldun&rsquo;s cycle, hedged with &ldquo;we phrase it for modern times&rdquo;: hard people make good times, good times make weak people, weak people make hard times.</p>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; Ibn Khaldun &ldquo;observed&rdquo; the hard-people cycle &middot; C3/5</span><b>Misleading.</b> The formula comes from G. Michael Hopf&rsquo;s 2016 novel <i>Those Who Remain</i>; Hopf says it traces to Ibn Khaldun and Plato but gives no source passage. Earlier forms exist (Walter Williams, 1932: &ldquo;Hard times make strong men&rdquo;). Ibn Khaldun wrote about dynastic cycles, not in these words; his hedge flags a paraphrase. Source: <a href="https://barrypopik.com/blog/hard_times_create_strong_men">Barry Popik</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>He applies it to AI: he does not think it good if &ldquo;just a few AI companies or AI leaders run away with this&rdquo; and become companies worth 20 to 60 trillion dollars, while competition at the model layer is healthy. On being wrong: &ldquo;I was very wrong about the metaverse&rdquo;, though &ldquo;It&rsquo;s not over yet.&rdquo;</p>
+  <h3>Fill in the blanks</h3>
+  <p>If the bull case is wrong, he is most likely wrong about the returns to superintelligence and the rate of diffusion, the same two items as his bear case. His mentor, Jennifer Uhrig, who worked with Fidelity, says &ldquo;You either have to panic early or double down late&rdquo;, never both; &ldquo;I tend to be a double down late investor.&rdquo; The most underappreciated AI numbers are the revenue of the open-weight ecosystem (models whose parameters are published for anyone to run) and how much more compute it uses per dollar of revenue. The skill that will matter is &ldquo;Charisma and social skills&rdquo;; the risk he takes most seriously is &ldquo;Cyber and bio.&rdquo;</p>
+  <div class="explainer" id="c10"><span class="tag">Check 10 &middot; Uhrig &ldquo;ran more money than any woman in history&rdquo;; his wife may catch her &middot; C2/5</span><b>Unverifiable.</b> A private, superlative claim; no source found. He prefaces the first part with &ldquo;I believe&rdquo;. The remark about his wife concerns a private person. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>No reactions to this episode were found: one Baker-specific search turned up coverage of his other appearances, and none covered social media reactions to the video. Coverage is thin (about five searches).</p></div>
+<div class="card">
+  <h3>No valuation bubble; constraints as protection</h3>
+  <p><b>For:</b> Lance Roberts (8 Sep 2026) wrote that bears are &ldquo;right about the excess&rdquo; but possibly wrong on the trade, as the build-out is mostly cash-funded, unlike 2000 (<a href="https://www.advisorperspectives.com/commentaries/2026/09/08/ai-bears-right-excess-may-wrong-trade">Advisor Perspectives</a>). Baker himself (17 Jun 2026) said the AI trade was shifting from bottleneck plays to lasting-moat companies (<a href="https://hedgeweek.com/news/ai-investment-playbook-shifts-from-bottleneck-trades-to-long-term-winners-says-atreides-cio">Hedgeweek</a>); that is his own view, not independent support. <b>Against:</b> Michael Burry was reported in Feb 2026 as shorting Nvidia over slow chip depreciation; Howard Marks warns of circular deals between AI players; Jeff Currie (Carlyle) likens AI spending to shale (<a href="https://www.institutionalinvestor.com/article/now-top-investors-are-doubting-ai-revolution">Institutional Investor</a>). Fred Hickey calls the build-out a &ldquo;more dire situation than the great fiber-optic capacity overbuilds&rdquo;; David Cahn (Sequoia) puts the annual gap between spending and revenue near $600bn (both via Advisor Perspectives). <b>Split:</b> the critics name different mechanisms (depreciation, circular financing, capital intensity); Roberts agrees on excess but disputes the 2000 comparison.</p>
+  <h3>Returns to superintelligence and diffusion</h3>
+  <p><b>For the diffusion concern:</b> Torsten Slok (Apollo, 6 Feb 2026) cited Census data showing AI adoption flattening since May 2025 and falling at large firms. Steve Eisman still owns Nvidia, Microsoft and Meta but is nervous, citing Gary Marcus on diminishing returns from scaling (same Institutional Investor article). <b>Split:</b> Eisman remains a holder while Burry is reported short. <b>Not found:</b> named reactions to the equity-for-kids idea, the religion remark or the Ibn Khaldun attribution.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card"><p><b>What holds.</b> Most figures that could be checked were approximately right: the Dell pledge is documented, the ten-year yield is near 5%, the China figure is close to the cited 83%. <b>Error direction.</b> Of 12 checks, 2 came back True, 4 Mostly true, 1 Misleading, 3 Unverifiable and 2 Open. The Misleading one is a quotation attribution he hedged as a paraphrase; the Nvidia-Cisco ratio is below his range against Cisco&rsquo;s peak on trailing figures and above it against Cisco today, so it does not tilt one way. Twelve checks, several on one page and some not searched, are not a base rate for his reliability. The three Unverifiable items (the SpaceX shares, the Tesla holding, Uhrig&rsquo;s record) are asides, not part of his AI argument.</p>
+<p><b>Messenger and stakes.</b> Baker runs Atreides Management and argues an AI bull case alongside a bear case; this piece does not list his fund&rsquo;s holdings. The episode is published by Morgan Stanley and the host is from Morgan Stanley Derivatives; we did not check the series&rsquo; sponsors or how guests are chosen. The compiler, an Anthropic model, comes from a company that builds AI. Each is a party whose position could bear on how AI is described; that is a reason to read with care, not evidence that any statement is wrong.</p></div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>Baker [1:07]: Nvidia trades at &ldquo;10 to 20% of Cisco&rsquo;s multiple&rdquo; (forward or trailing).</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>Baker [3:36]: Michael Dell and his wife &ldquo;gave over $6 billion to kids&rdquo;.</td><td>True</td><td>4/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Baker [3:27]: &ldquo;every kid is going to get a share of SpaceX&rdquo;.</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Baker [2:13]: in China about 85% have a very positive view of AI; not so in the US.</td><td>Mostly true</td><td>2/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>Baker [1:32]: context of &ldquo;a 5%, ten year&rdquo;.</td><td>True</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>Baker [8:06]: the five years from 8 Dec 1941 set conditions for an 80&ndash;90 year run.</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>Baker [31:24&ndash;31:52]: Ibn Khaldun observed &ldquo;Hard people make good times&hellip;&rdquo;.</td><td>Misleading</td><td>3/5</td></tr>
+<tr><td><a href="#c8">8</a></td><td>Baker [15:56]: &ldquo;a fund I ran in 2012 owned 10% of Tesla&rdquo;.</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c9">9</a></td><td>Baker [29:59]: Scientific American cover story found exceptional surgeons all played video games as kids.</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c10">10</a></td><td>Baker [37:31]: Jennifer Uhrig &ldquo;ran more money than any woman in history&rdquo;; [37:40] his wife may catch her.</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c11">11</a></td><td>Baker [13:37]: tangible economic value from humanoids by April 2028.</td><td>Open (forecast/opinion)</td><td>2/5</td></tr>
+<tr><td><a href="#c12">12</a></td><td>Baker [11:54]: &ldquo;know in the next two years&rdquo;; [32:05] concentration in a few $20&ndash;60 trillion AI companies would be bad.</td><td>Open (forecast/opinion)</td><td>2/5</td></tr>
+</table>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li><b>Primary:</b> <a href="https://www.youtube.com/watch?v=fdZFcKp4fpA">Break the Playbook with Gavin Baker</a>, Morgan Stanley, 8 Dec 2026. Single source for all quotations; auto-captions.</li>
+<li>Checks 1&ndash;2: Webull (FT, undated), 247wallst (22 Nov 2026); NPR and Bloomberg (2 Dec 2025). Check 4: KuCoin summary, Ipsos (figures not confirmed there).</li>
+<li>Single-page checks: 5 (Advisor Perspectives, 4 Dec 2026), 7 (Barry Popik), 8 (Fortune, 28 Jul 2016, not covering 2012). Check 9: PubMed, Scientific American podcast. Checks 3, 6, 10, 11, 12: no source.</li>
+<li>Part II: Hedgeweek (17 Jun 2026); Advisor Perspectives (8 Sep 2026); Institutional Investor (6 Feb 2026), a single secondary account of Burry, Marks, Currie, Slok, Eisman and Marcus.</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude). As of 11 Dec 2026. Quotes are from English auto-captions and may contain caption errors.</div>
+</div>
+</body>
+</html>
