@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jassy on AWS, open models and the NYC delivery bill</title>
+<meta name="description" content="Amazon CEO Andy Jassy on the All-In podcast: a $1 trillion AWS thesis, $220 billion of capex, open-weight models, data centers and New York City&rsquo;s delivery bill, with 12 claims checked.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#ef6c00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Podcast</div>
+  <h1>Jassy on AWS, open models and the NYC delivery bill</h1>
+  <p>Andy Jassy, CEO of Amazon, was interviewed on the All-In podcast about Amazon&rsquo;s AI buildout, the future size of Amazon Web Services (AWS), open-weight AI models, data-center opposition and a New York City bill on delivery drivers. This piece explains his argument first, then checks 12 of his claims.</p>
+  <div class="meta"><span>All-In Podcast, &ldquo;Andy Jassy: Amazon&rsquo;s AI Buildout, $1T AWS, Open Source, NYC vs Amazon &amp; the Data Center Fight&rdquo;, 16 Dec 2026</span><span>Guest: Andy Jassy; host: David Friedberg &middot; 1 h 6 min</span><span>As of 17 Dec 2026</span></div>
+</div>
+
+<div class="callout" id="summary"><b>In short</b> Andy Jassy, Amazon&rsquo;s CEO, spoke with All-In host David Friedberg in a 66-minute interview published on 16 December 2026 about Amazon&rsquo;s AI buildout, AWS, open models and New York City&rsquo;s delivery bill.
+<ul class="tight">
+<li><b>AWS growth:</b> AWS&rsquo;s AI revenue is above a $25 billion annual run rate, which he calls &ldquo;about 440 times faster&rdquo; than early AWS; he expects AWS to exceed $1 trillion a year in 10 to 20 years (a forecast) and cites a backlog of about $580 billion.</li>
+<li><b>Software engineering:</b> the job will &ldquo;meaningfully change&rdquo; but not go away; a team of five or six built a new engine in about 65 days, and most applications must be rebuilt to work with AI agents.</li>
+<li><b>Strategy and capex:</b> Amazon wants every layer of the stack, including its own frontier model for cost control; capex is about $220 billion this year and &ldquo;meaningfully more&rdquo; next, with five-year deals that break even in two to three years but weigh on free cash flow.</li>
+<li><b>Power and data centers:</b> power is scarce but available; he expects AWS to grow 40% in both 2027 and 2028; he cites 13,000 gallons of water a day per data center and over $3 billion of taxes in one Indiana county, admits not all builders have been responsible, and argues the US must not cede the lead to China.</li>
+<li><b>AI risk and open models:</b> cyber attacks are the concrete near-term risk, useful quantum computing is &ldquo;a few years out&rdquo;, power concentrated in a couple of companies is &ldquo;very dangerous&rdquo;, and legislating out open models would be a mistake; he wants a small group to vet models.</li>
+<li><b>NYC and bets:</b> the Delivery Protection Act would end Amazon&rsquo;s contractor-driver model; he says drivers earn at least $24 an hour and Amazon would &ldquo;almost surely&rdquo; move delivery out of the city; he lists four tests for big bets and concedes failures.</li>
+<li><b>What the checks found:</b> 12 checks: 2 true, 4 mostly true, 1 misleading, 1 wrong figure, 3 unverifiable, 1 open. Corrections: the host&rsquo;s 20 to 25% Anthropic stake is 14.7% after its IPO (23.8% if notes convert); the &ldquo;just contributed&rdquo; $1 billion is a more-than-$1 billion pledge over five years.</li>
+<li><b>Other views:</b> Anthropic CEO Dario Amodei says he has never advocated a ban on open weights but wants mandatory testing; the sponsors of the TRACE Act want platforms to know who uses Chinese models. No reactions to this episode itself were found.</li>
+</ul>
+<b>Bottom line:</b> Amazon&rsquo;s headline financial figures match its own releases, while the community, open-model and New York claims rest mostly on Amazon&rsquo;s own numbers and framing.</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the full English YouTube auto-caption transcript of the episode, read end to end. <b>Quote fidelity:</b> as extracted &mdash; English YouTube auto-captions, no speaker labels; speakers are attributed by context, and caption errors (for example &ldquo;Daario&rdquo;) are corrected only in our own wording. <b>Checks:</b> 12 claims checked against Amazon&rsquo;s press releases, Amazon web pages, TechCrunch, Yahoo Finance, NBC New York and secondary coverage; the row count equals the table below. <b>Not verified:</b> the host&rsquo;s figures on jobless claims and AI spending as a share of GDP, a Pennsylvania bill, a trade-union rumour, and the 60% third-party unit share. <b>Compiler conflict:</b> written with an Anthropic model (Claude); Amazon is a major investor in Anthropic, which is discussed in the interview and in the stakes note below. <b>As of:</b> 17 December 2026. <b>Structure:</b> Part I, Jassy&rsquo;s case, is most of the text; checks sit as small notes inside it, other views follow in Part II.</div>
+
+<div class="navchips">
+  <a href="#summary">In short</a><a href="#p1">I &middot; What Jassy argues</a><a href="#s1">AWS growth</a><a href="#s2">Software work</a><a href="#s3">Full stack and capex</a><a href="#s4">Power and data centers</a><a href="#s5">Risk and open models</a><a href="#s6">NYC and bets</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What Jassy argues</h2><p>His case in his own order, in plain words, with the background a non-specialist needs and his hedges kept.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>AWS is growing fast enough to reach $1 trillion <span class="yr">0:32 to 8:54</span></h2></div>
+<div class="card">
+  <h3>The AI revenue claim</h3>
+  <p>Jassy opens with the size of Amazon&rsquo;s AI business inside Amazon Web Services (AWS), the cloud-computing arm that rents servers, storage and software to companies. In the first three years of the generative-AI wave, he says, AWS&rsquo;s AI revenue is &ldquo;over $25 billion in annual revenue run rate&rdquo;. A <b>run rate</b> annualises the latest period&rsquo;s revenue; it is not revenue already booked over a year. He compares this with AWS&rsquo;s own first three years, when the run rate was about $57 million, and calls the new pace &ldquo;about 440 times faster&rdquo; than what Amazon then &ldquo;thought was a pretty fast start&rdquo;.</p>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; $25B AI run rate, 440 times &middot; C3/5</span><b>Mostly true.</b> Amazon said in Q2 2026 (August) that its AI business passed a $25 billion run rate, and $25 billion divided by $57 million is about 439. The comparison sets a figure for the first three years of the generative-AI wave against early AWS, &ldquo;AI revenue&rdquo; is Amazon&rsquo;s own definition rather than an audited accounting line, and the figure is two quarters old. Source: Motley Fool, 19 Aug 2026. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The $1 trillion thesis</h3>
+  <p>He then says &ldquo;the AWS business in the next 10 to 20 years is going to end up being over a trillion dollars in annual revenue&rdquo;. This is a forecast and cannot be checked; coverage of the Q3 results had mentioned a shorter horizon of 5 to 10 years, while the episode says 10 to 20.</p>
+  <h3>Who buys: the &ldquo;barbell&rdquo;</h3>
+  <p>Adoption, he says, has been &ldquo;pretty barbell&rdquo;. On one end are the AI labs, such as Anthropic and OpenAI, which consume very large amounts of computing capacity; on the other are enterprises and start-ups building AI features. In the middle, most production applications have not yet been moved to AI. He argues Amazon&rsquo;s demand is broad: other providers&rsquo; backlogs, he says, are mostly a couple of companies, &ldquo;not the case for us&rdquo; with about $580 billion of backlog. <b>Backlog</b> here means contracted but not yet recognised revenue. He adds that &ldquo;there is no one tool to rule the world&rdquo;, meaning customers will mix several models and chips.</p>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; $580B backlog, diversified &middot; C3/5</span><b>Mostly true.</b> AWS backlog was $578 billion at the end of Q3 2026, up from $496 billion a quarter earlier, per secondary coverage of Amazon&rsquo;s Q3 release. &ldquo;Diversified&rdquo; is Jassy&rsquo;s characterisation; he himself mentions multi-gigawatt commitments from Anthropic and OpenAI, which we could not quantify. Source: BigGo Finance. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Software engineering changes but does not end <span class="yr">8:54 to 13:17</span></h2></div>
+<div class="card">
+  <p>The host asks whether software engineering as a profession is finished. Jassy rejects the strong form: &ldquo;I think it&rsquo;ll meaningfully change but I don&rsquo;t think it goes away.&rdquo; His evidence is internal speed. Amazon took five or six of its &ldquo;AI forward engineers&rdquo; and, he says, they &ldquo;built the new engine in about 65 days&rdquo;, and a word-processing, spreadsheet and presentation capability took &ldquo;three or four people in two weeks&rdquo;. These are single examples from Amazon, not measurements across projects.</p>
+  <div class="explainer"><span class="tag">Background &middot; agentic applications</span>An <b>AI agent</b> is a program that uses an AI model to carry out multi-step tasks, such as calling other software, on a user&rsquo;s behalf. Jassy says almost every existing application &ldquo;is going to have to get rebuilt and rearchitected to be agentically capable&rdquo;, which in his reading creates work rather than removing it.</div>
+  <p>His limit on automation is judgment: &ldquo;You still need people to have judgment about what customers care about.&rdquo; He makes the same point later, in the AI-risk discussion, with the hedge &ldquo;I don&rsquo;t think we&rsquo;re at a time where you don&rsquo;t need people&rdquo;. He also says of the idea that models can already do far more, &ldquo;the models aren&rsquo;t quite there yet&rdquo;.</p>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>Every layer of the stack, paid for up front <span class="yr">13:17 to 22:28</span></h2></div>
+<div class="card">
+  <h3>Why Amazon wants its own model</h3>
+  <p>Amazon is a large investor in Anthropic and works with other model providers, yet Jassy says Amazon is also &ldquo;convicted about having our own first party frontier model&rdquo;. A <b>frontier model</b> is one at or near the state of the art. He concedes Amazon could have a &ldquo;very successful wildly successful business&rdquo; without one, but says owning one &ldquo;gives us more control over cost&rdquo;. The strategy: &ldquo;we will be at every layer of the stack&rdquo;, meaning chips, data centers, models and applications.</p>
+  <h3>The capex logic</h3>
+  <p><b>Capex</b> (capital expenditure) is spending on long-lived equipment such as servers and buildings. Jassy says &ldquo;this year, we said we&rsquo;d spend about $220 billion&rdquo; and that next year will be &ldquo;meaningfully more&rdquo;. His defence is that the largest capacity deals &ldquo;tend to be five-year deals, and we break even in two to three years on that gear&rdquo;, so customers&rsquo; contracts cover the equipment. He concedes this &ldquo;has headwinds with respect to free cash flow&rdquo;, and that spreading the spending over 20 or 25 years &ldquo;would be more convenient, but that&rsquo;s just not the world we live in&rdquo;. On the federal tax bill, he calls it helpful but &ldquo;not the big mover&rdquo;. The break-even claim is Amazon&rsquo;s own and was not checked.</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; $77B quarterly capex, about $220B for 2026 &middot; C5/5</span><b>True.</b> Amazon&rsquo;s Q3 2026 release shows purchases of property and equipment of $77.3 billion gross ($75.9 billion net of proceeds); full-year 2026 cash capex guidance is about $220 billion, and trailing twelve-month gross capex is $215.2 billion. Source: Amazon Q3 2026 results release. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>Power, data-center backlash and the race with China <span class="yr">22:28 to 33:15</span></h2></div>
+<div class="card">
+  <h3>Growth is capped by supply</h3>
+  <p>Jassy says &ldquo;there is not as much power as we all want, but there is a lot of power&rdquo;, and that Amazon could grow faster &ldquo;if there weren&rsquo;t constraints on power and memory and chips to some extent&rdquo;. He gives a forecast of AWS growing &ldquo;40% year-over-year on the revenue side in both 27 and in 28&rdquo;.</p>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; $185B AWS run rate, 40% growth in 2027 and 2028 &middot; C5/5</span><b>True.</b> Amazon&rsquo;s release gives an AWS annualised run rate of $184 billion, with Q3 AWS sales of $46.0 billion, up 39% year over year. The 2027 and 2028 growth figures are a forecast, so only the stated guidance is checkable. Source: Amazon Q3 2026 results release. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Local opposition and Amazon&rsquo;s answers</h3>
+  <p>Communities in several US states have resisted data centers over water, power prices and land use. Jassy answers with figures. On water: &ldquo;Our average data center consumes 13,000 gallons of water a day versus 5 million gallons a day&rdquo;, the latter being a figure he says circulates in the debate. On taxes, one Indiana county, he says, will receive &ldquo;over $3 billion in taxes&rdquo; against about a million dollars from the prior landowners. On community spending, he says Amazon&rsquo;s &ldquo;Built Together&rdquo; programme &ldquo;just contributed another billion dollars&rdquo;.</p>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; 13,000 gallons a day versus 5 million &middot; C3/5</span><b>Mostly true (company figure, self-reported).</b> Amazon&rsquo;s own page gives under 13,000 gallons a day for its average data center and says US golf courses use about 200 times more than all Amazon data centers; the generator claim (about 10 hours of running a year) also matches. The &ldquo;5 million&rdquo; comparator is a myth figure Jassy chose; Amazon&rsquo;s page cites about 170,000 gallons for a typical data center. No independent check found. Source: aboutamazon.com. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; $3B taxes in St. Joseph County, Indiana &middot; C3/5</span><b>Mostly true (company estimate).</b> Amazon&rsquo;s page estimates county taxes above $3 billion, versus $1.2 million under prior land use over the same term. Both are Amazon estimates. Source: aboutamazon.com. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; &ldquo;just contributed another billion dollars&rdquo; &middot; C3/5</span><b>Misleading.</b> Amazon&rsquo;s page describes more than $1 billion added over five years to existing community work, not a single payment already made; October 2026 press coverage calls it a $1 billion-plus pledge. Source: aboutamazon.com. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>He does not claim the industry has behaved well throughout: &ldquo;I wouldn&rsquo;t say that all the data center builders have been comparably responsible and transparent&rdquo; in working with communities. On electricity prices he says that in some communities rates have gone up and in others down, and that rates &ldquo;may go down&rdquo; over time, a hedged forecast.</p>
+  <h3>The China argument</h3>
+  <p>His main national argument is about leadership. &ldquo;I cannot fathom a world right now where we don&rsquo;t build data centers in this country&rdquo; and give up the lead, and the setting of norms, to China. The host adds that AI spending is about 6% of US GDP and mentions a trade-union rumour; Jassy confirms neither, and we did not check either figure. On whether artificial general intelligence (AGI) or a singularity is near, he says he finds both terms hard to define.</p>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>AI risk, and why open models should stay legal <span class="yr">33:15 to 47:16</span></h2></div>
+<div class="card">
+  <h3>Cyber and quantum</h3>
+  <p>The risk he finds &ldquo;really disconcerting&rdquo; is cyber: &ldquo;that risk is not a theoretical risk&rdquo;. His reasoning is that most companies &ldquo;deploy in weeks&rdquo; and in big companies often in &ldquo;months&rdquo; when they patch software, so AI-assisted attackers can move faster than defenders. He is less alarmed about quantum computing, which could one day break current encryption: &ldquo;I don&rsquo;t think it&rsquo;s a year away&rdquo; and it is &ldquo;a few years out before it&rsquo;s solving even meaningful minority use cases&rdquo;. Of the general mood he says &ldquo;I don&rsquo;t think it&rsquo;s a red-hot panic, but I do think it&rsquo;s concerning.&rdquo; The host also floats a rumour about a mathematical breakthrough that he himself describes as false.</p>
+  <h3>Concentration and open weights</h3>
+  <p><b>Open-weight models</b> are AI models whose trained parameters are published, so anyone can download and run them; <b>closed models</b> are reachable only through the owner&rsquo;s service. Jassy says &ldquo;having all that power invested in just a couple companies is very dangerous&rdquo;, and &ldquo;the world desperately wants western open models and we will be making a huge mistake as a country if we fall prey to legislating out open models.&rdquo; He says Amazon has just launched its own open model, which in the captions is spelled &ldquo;Argo&rdquo; and which coverage identifies as Ergo, and claims it has the best performance of any open-weight model and is in the ballpark of leading closed ones, at lower cost.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 &middot; Ergo as the best open-weight model &middot; C2/5</span><b>Unverifiable.</b> Ergo launched at re:Invent on 1 December 2026 on Amazon&rsquo;s Bedrock service at $1 and $3 per million tokens. The benchmarks are Amazon&rsquo;s own (Jassy cites roughly 3.5 times faster than Opus 5.5 at about a tenth of the cost), and coverage says to take them with a grain of salt; no independent benchmark was found. Source: Yahoo Finance, 3 Dec 2026. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The Anthropic question</h3>
+  <p>The host asks about Amazon&rsquo;s stake in Anthropic, which makes closed models, and whether Anthropic&rsquo;s CEO Dario Amodei backs open alternatives. Jassy answers indirectly: he thinks Amodei &ldquo;actually believes there should be open weights models&rdquo;, and adds &ldquo;I don&rsquo;t actually believe that he thinks there shouldn&rsquo;t be&rdquo;, which is an inference, not a quotation. He then pivots to a shared need: &ldquo;a way for there to be a small group of people that can vet those models.&rdquo;</p>
+  <div class="explainer" id="c8"><span class="tag">Check 8 &middot; host: Amazon owns 20 to 25% of Anthropic &middot; C4/5</span><b>Wrong figure.</b> TechCrunch (17 Nov 2026) reports Amazon will own 14.7% of Anthropic after its IPO, or 23.8% if all its convertible notes converted; Amazon&rsquo;s Q3 10-Q put the stake&rsquo;s value at about $238.7 billion. The 20 to 25% range fits only the as-converted figure. The claim is the host&rsquo;s, not Jassy&rsquo;s. Source: TechCrunch. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c10"><span class="tag">Check 10 &middot; Amodei believes there should be open-weight models &middot; C2/5</span><b>Unverifiable (private claim).</b> This is Jassy&rsquo;s report of a private view. A public post by Amodei of 27 July 2026, as summarised by a secondary source, says Anthropic &ldquo;has never advocated for a ban&rdquo; and calls open-weight models without dangerous capabilities a public good, while also arguing they are harder to keep safe and calling for mandatory testing of sufficiently capable models. That is consistent with Jassy&rsquo;s gist but does not confirm the conversation. Source: AcadeResearch. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>The New York delivery bill and how Amazon picks bets <span class="yr">47:16 to 1:06</span></h2></div>
+<div class="card">
+  <h3>What the bill does</h3>
+  <p>New York City&rsquo;s Delivery Protection Act (Intro 518-A) would bar the subcontracting model Amazon uses for last-mile delivery and require delivery facilities to be licensed by the city&rsquo;s Department of Consumer and Worker Protection; a council vote was slated for 17 December 2026. <b>DSPs</b> (Delivery Service Partners) are small independent companies that employ the drivers and run Amazon-branded vans. Jassy says the bill means Amazon would have no say in what DSPs pay and is &ldquo;not allowed to have any technology in the vehicles&rdquo;, and calls the rules &ldquo;so vague&rdquo;. He says &ldquo;the average driver in our DSPs make at least $24 an hour&rdquo; and that the outcome is &ldquo;almost surely going to end up with us having to move&rdquo; delivery operations out of the city into surrounding areas.</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 &middot; DSP drivers earn at least $24 an hour; 2 million sellers &middot; C3/5</span><b>Unverifiable.</b> Not confirmed in sources we could open; the wage is Amazon&rsquo;s own number and NBC New York gives no wage figures. The bill facts we could confirm are the DSP ban, the licensing requirement and the 17 December vote. Source: NBC New York. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c12"><span class="tag">Check 12 &middot; Amazon cannot influence pay or technology; will leave the city &middot; C3/5</span><b>Open (forecast and opinion).</b> This is Amazon&rsquo;s reading of the bill. NBC New York reports Amazon&rsquo;s claim that using DSPs would mean almost no communication with drivers, and a $5-per-order cost warning from Amazon against a council-cited, Amazon-funded study calling 15 cents &ldquo;most realistic&rdquo;; that study predates amendments. Source: NBC New York. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>The host calls this an attack on capitalism itself. Jassy is narrower: asked how to counter the anti-capitalist narrative, he says &ldquo;I wish I knew the definitive answer&rdquo;, and argues that such laws are written so that they affect &ldquo;one or two companies&rdquo; and so &ldquo;will never be able to sustain&rdquo;. Of the motives behind the bill he says &ldquo;I think people&rsquo;s agendas&rdquo;; that is his view, not a finding.</p>
+  <h3>How Amazon chooses big bets</h3>
+  <p>He gives four questions: could it &ldquo;move the needle at Amazon&rdquo;, is the area well served today, does Amazon have a differentiated approach, and does it have people with expertise. When the host says Amazon has wins and losses as a follower and &ldquo;maybe more losses&rdquo;, Jassy concedes failures in auctions, Zshops and phones (&ldquo;we just stopped doing it&rdquo;). He adds that about 60% of Amazon&rsquo;s units sold come from third-party sellers; we did not check that figure.</p>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>Named positions on the underlying questions. We found coverage of the episode only as summary and relay, with no named supporters or critics of this interview itself.</p></div>
+<div class="card">
+  <h3>Should open-weight models be restricted?</h3>
+  <p><b>For open models:</b> Matt Garman, AWS&rsquo;s CEO, said AWS signed the 24 July 2026 open-weights industry letter (AcadeResearch, secondary); Satya Nadella and Jensen Huang shared the letter on X. An OpenAI spokesperson said on 22 July 2026 that &ldquo;advances in Chinese open-weight models are not an argument against openness&rdquo; (Axios). Suresh Venkatasubramanian, a former White House tech adviser, said he is &ldquo;very worried&rdquo; if access to Chinese models is cut off (Axios). Peter Van Valkenburgh of Coin Center called the TRACE Act&rsquo;s know-your-customer approach &ldquo;constitutionally suspect&rdquo; (Yahoo, 10 Dec 2026). David Sacks warned that scrutiny could be regulatory capture; Sacks is a host of the All-In podcast on which Jassy spoke.</p>
+  <p><b>For restriction or testing:</b> Dario Amodei, in his 27 July 2026 post as summarised, says Anthropic has not advocated a ban but argues open weights cannot be re-guarded once released and wants mandatory testing of capable models. Representatives Josh Gottheimer and John Moolenaar (TRACE Act, H.R. 11301, December 2026) want platforms hosting a Chinese model to know who uses it. US Trade Representative Jamieson Greer calls Chinese distillation intellectual-property theft, and Treasury Secretary Scott Bessent wants Chinese models held to US standards (Axios). Microsoft&rsquo;s Brad Smith called for identity checks on cloud access to AI models (about 8 Dec 2026).</p>
+  <p><b>Split:</b> Axios reports Anthropic and OpenAI as aligned on open-weight risks, while OpenAI says openness is not undermined by Chinese advances and has its own open model. Amodei rejects a ban yet disagrees with the industry letter; Jassy&rsquo;s account of him lands on the same &ldquo;no ban, but testing&rdquo; side.</p>
+  <h3>Amazon&rsquo;s own open model</h3>
+  <p>Yahoo Finance (3 Dec 2026) calls Ergo awkward for Anthropic and notes the benchmarks are Amazon&rsquo;s own. No named independent critique of the benchmarks was found.</p>
+  <h3>Data centers and communities</h3>
+  <p>Amazon&rsquo;s figures are mostly self-reported. The Register (2 Oct 2026) headlined the $1 billion-plus programme as an effort to quash dissent (headline only; article not opened). Andy Masley argues on Substack that data centers do not harm water access anywhere in America, which supports the direction of Jassy&rsquo;s water claim (undated, not opened). No named economist or water researcher responding to Jassy&rsquo;s specific figures was found.</p>
+  <h3>The NYC bill</h3>
+  <p><b>Supporters:</b> Mayor Zohran Mamdani, the Teamsters and lead sponsor Council Member Tiffany Cab&aacute;n back Intro 518-A (NBC New York); no direct quotes were retrieved. <b>Against:</b> Amazon. The result of the 17 December 2026 vote was not found at the time of research.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card"><p><b>What holds.</b> The financial figures that can be matched to Amazon&rsquo;s own Q3 release hold: capex, the AWS run rate and growth, and the backlog (checks 2, 3, 4), as does the $25 billion AI run rate arithmetic (check 1). The data-center water and tax figures match Amazon&rsquo;s own pages but have no independent confirmation (checks 5, 6).</p>
+<p><b>Error direction.</b> Twelve checks are not a base rate. Within them, the two items that fell short of &ldquo;mostly true&rdquo; on a checkable fact were the $1 billion wording, which overstated a pledge as a payment (check 7), and the host&rsquo;s Anthropic stake, which overstated the post-IPO share (check 8). The three unverifiable items and the open one are the ones that depend on Amazon&rsquo;s own benchmarks, a private conversation or a forecast (checks 9 to 12).</p>
+<p><b>Messenger and stakes.</b> Jassy runs the company whose numbers he cites, and the interview is a friendly format in which the host mostly supplies framing. The episode contains sponsor reads (Creative Planning, and Zcash with Vizor), which are not Jassy&rsquo;s statements. A host of the podcast, David Sacks, has publicly argued on open-weight policy, so the hosts are not neutral on that subject. Amazon is a major investor in Anthropic and sells Anthropic and its own models; it has a commercial interest in how open-model rules and data-center permits turn out. The compiler of this piece is an Anthropic model (Claude), and Anthropic is a party to the open-weights debate and an Amazon-backed company, so our reading of checks 8 to 10 should be read with that in mind.</p></div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>Jassy [3:02]: AWS AI revenue over $25B run rate, about 440 times faster than first 3 years of AWS</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>Host [18:05] and Jassy: $77B capex last quarter; about $220B plan for 2026</td><td>True</td><td>5/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Jassy [23:37]: about $185B AWS run rate; about 40% growth in 2027 and 2028</td><td>True</td><td>5/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Jassy [6:39]: roughly $580B backlog, diversified across customers</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>Jassy [25:50]: 13,000 gallons of water a day per data center vs 5 million; golf courses 200 times more</td><td>Mostly true (company figure, self-reported)</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>Jassy [27:34]: St. Joseph County, Indiana, over $3B in taxes vs about $1M from prior landowners</td><td>Mostly true (company estimate)</td><td>3/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>Jassy [31:36]: Built Together &ldquo;just contributed another billion dollars&rdquo;</td><td>Misleading</td><td>3/5</td></tr>
+<tr><td><a href="#c8">8</a></td><td>Host [44:31]: Amazon owns 20 to 25% of Anthropic</td><td>Wrong figure</td><td>4/5</td></tr>
+<tr><td><a href="#c9">9</a></td><td>Jassy [43:59]: Amazon&rsquo;s open model has the best performance of any open-weight model, near leading closed models, cheaper and faster</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c10">10</a></td><td>Jassy [45:14]: Amodei believes there should be open-weight models</td><td>Unverifiable (private claim)</td><td>2/5</td></tr>
+<tr><td><a href="#c11">11</a></td><td>Jassy [50:25, 56:03]: average NYC DSP driver makes at least $24 an hour; 2 million individual sellers</td><td>Unverifiable</td><td>3/5</td></tr>
+<tr><td><a href="#c12">12</a></td><td>Jassy [51:30, 52:44]: bill leaves Amazon no say in DSP pay or vehicle technology; will almost surely leave the city for delivery</td><td>Open (forecast/opinion)</td><td>3/5</td></tr>
+</table>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li>Episode: All-In Podcast, <a href="https://www.youtube.com/watch?v=cvQpGNXe4kw">youtube.com/watch?v=cvQpGNXe4kw</a>, 16 Dec 2026 (auto-captions; single source for everything Jassy and the host said).</li>
+<li>Amazon, Q3 2026 results release, <a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">ir.aboutamazon.com</a> (checks 2, 3; primary).</li>
+<li>BigGo Finance, backlog coverage, <a href="https://finance.biggo.com/news/ef681f0f-ae38-481c-b7cf-649ddcad79b3">finance.biggo.com</a> (check 4; secondary, single source).</li>
+<li>Motley Fool, 19 Aug 2026, <a href="https://www.fool.com/investing/2026/08/19/amazon-s-ai-business-passed-a-usd25-billion-run-rate-where-does-that-put-the-stock-in-5-years/">AI run rate</a> (check 1).</li>
+<li>Amazon, <a href="https://www.aboutamazon.com/news/company-news/amazon-data-centers-built-together">Data centers, Built Together</a> (checks 5, 6, 7; company source, single source, self-reported).</li>
+<li>TechCrunch, 17 Nov 2026, <a href="https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/">Amazon and Google stakes in Anthropic</a> (check 8).</li>
+<li>Yahoo Finance, 3 Dec 2026, <a href="https://finance.yahoo.com/technology/ai/articles/andy-jassy-puts-amazon-open-053236354.html">Jassy and Amazon&rsquo;s open model</a> (check 9; Amazon benchmarks only).</li>
+<li>AcadeResearch, <a href="https://acaderesearch.com/open-weights-debate-amodei-rebuttal-july-27/">open-weights debate, 27 Jul 2026</a> (check 10, Part II; secondary summary, single source).</li>
+<li>NBC New York, Dec 2026, <a href="https://www.nbcnewyork.com/news/local/nyc-to-vote-on-delivery-protection-act-thursday-amazon-threatens-to-leave-city/6585632/">NYC to vote on Delivery Protection Act</a> (checks 11, 12; Part II).</li>
+<li>Axios, 22 Jul 2026, <a href="https://www.axios.com/2026/07/22/openai-anthropic-open-models-trump-china">open models and China</a> (Part II).</li>
+<li>Yahoo News, 10 Dec 2026, <a href="https://www.yahoo.com/news/politics/articles/trace-act-put-kyc-open-140724835.html">TRACE Act and know-your-customer rules</a> (Part II).</li>
+<li>The Register, 2 Oct 2026, <a href="https://www.theregister.com/systems/2026/10/02/shut-up-and-take-our-money-amazon-plows-1b-into-quashing-datacenter-dissent/5300914">headline only</a>; Andy Masley, <a href="https://andymasley.substack.com/p/i-cant-find-any-instances-of-data">Substack</a> (undated, not opened) (Part II).</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude); Amazon, the interview&rsquo;s subject company, is a major investor in Anthropic. As of 17 December 2026.</div>
+</div>
+</body>
+</html>

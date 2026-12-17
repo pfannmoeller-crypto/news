@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Imas on AI, jobs and the economy</title>
+<meta name="description" content="A DeepMind economist outlines three AI-and-jobs scenarios, growth limits and distribution policy; claims checked.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#00838f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Podcast</div>
+  <h1>Alex Imas on AI, jobs and the future of the economy</h1>
+  <p>An economist at Google DeepMind argues that AI&rsquo;s effect on jobs is so far narrow, that three scenarios are all plausible and differ mainly in timing, and that distribution decides how the outcome is felt. Host Hannah Fry probes the growth figures, the funding and the policy choices.</p>
+  <div class="meta"><span>Google DeepMind: The Podcast, &ldquo;AI, jobs and the future of the economy&rdquo;, 3 Dec 2026</span><span>Hannah Fry (host) and Alex Imas (guest) &middot; 50:52</span><span>As of 17 Dec 2026</span></div>
+</div>
+
+<div class="callout" id="summary"><b>In short.</b> In the 3 Dec 2026 episode of Google DeepMind: The Podcast, economist Alex Imas (Chicago Booth; Director of AGI Economics at Google DeepMind) tells host Hannah Fry why AI has not yet changed the economy much and what could follow.
+<ul class="tight">
+<li><b>Slow so far:</b> useful agentic AI is under a year old (he dates it to about December 2025); he expects faster diffusion than past technologies.</li>
+<li><b>Entry-level jobs:</b> hiring in exposed fields has fallen since about 2022, but aggregate entry-level work is &ldquo;completely flat&rdquo; for summer 2026; he says it is too early to tell about new start-ups.</li>
+<li><b>Three scenarios</b> (mild, moderate, transformative): he says the question is timing rather than likelihood and that all three will happen; he claims no forecasting edge and calls negative growth a &ldquo;knife edge&rdquo;.</li>
+<li><b>Growth:</b> 4&ndash;5%, possibly more, but not double digits soon; bottlenecks are not necessarily bad, speed is the worry.</li>
+<li><b>Distribution and policy:</b> capital endowments (a sovereign wealth fund, baby bonds) and a negative income tax, which he prefers to universal basic income in the mild and moderate scenarios; he proposes mixing easy but fragile policies with robust ones, and concedes that funding depends on AI firms becoming profitable.</li>
+<li><b>Scarcity:</b> what stays scarce stays expensive; he conjectures a premium for human-made work and says he has no data on its size.</li>
+<li><b>What the checks found:</b> 12 checks: 1 True, 6 Mostly true, 1 Misleading, 3 Unverifiable, 1 Open. The Starbucks story is supported only as a return to writing names on cups, not as rehiring baristas; the 20&ndash;30% growth with 95% not consuming was not found in his cited post; Stanford data show about 19% lower employment for ages 22&ndash;25 in exposed jobs.</li>
+<li><b>Other views:</b> no reaction to this episode was found; related work (Stanford, Census, NBER, Acemoglu) is broadly consistent on narrow effects and modest growth.</li>
+</ul>
+<b>Bottom line:</b> a hedged, scenario-based case from a DeepMind economist; 7 of 12 checks hold or mostly hold, three found no support (unverifiable, not disproved), and the speaker himself labels the size of the human-made premium as conjecture.</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the full transcript of the episode (YouTube, https://www.youtube.com/watch?v=XIuZWuY_MB0), read end to end. <b>Checks:</b> 12 claims checked against public pages; the verdicts are in the table below. <b>Quote fidelity:</b> as extracted &mdash; English YouTube auto-captions, no speaker labels, so speakers are attributed by context and caption errors (for example &ldquo;Meade&rdquo;, &ldquo;Derek Hamilton&rdquo;) are noted where they matter. <b>Not verified:</b> the full &ldquo;Economic Policy for AGI&rdquo; paper, Imas&rsquo;s art study, and several pages that appeared only as search titles. <b>Compiler conflict:</b> written with an Anthropic model (Claude); Google DeepMind, the guest&rsquo;s employer, is a competitor of Anthropic, which made the compiler; we have tried not to be harsher than the evidence supports. <b>As of</b> 17 Dec 2026. <b>Structure:</b> Part I, the speakers&rsquo; case, is about two thirds of the text; checks sit as small notes inside it, other views follow in Part II.</div>
+
+<div class="navchips">
+  <a href="#summary">In short</a><a href="#p1">I &middot; What they argue</a><a href="#s1">1 Slow so far</a><a href="#s2">2 Entry level</a><a href="#s3">3 Scenarios</a><a href="#s4">4 Growth</a><a href="#s5">5 Policy</a><a href="#s6">6 Scarcity</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What they argue</h2><p>Imas&rsquo;s case at full strength, in plain words, with the terms a non-economist needs. The host mostly probes rather than opposes.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>The effect so far is small because the technology is new <span class="yr">0:16&ndash;5:35</span></h2></div>
+<div class="card">
+  <h3>Chatbots versus agents</h3>
+  <p>The episode opens with the host&rsquo;s observation that, for all the buzz, AI&rsquo;s impact on the economy &ldquo;so far has been surprisingly limited&rdquo;. Imas answers that the early chatbots still left the user doing the work: &ldquo;you actually still kind of have to do everything yourself.&rdquo; The shift came with <b>agentic AI</b>, meaning systems that carry out multi-step tasks on their own rather than only answering a prompt. He dates this to roughly &ldquo;December of 2025&rdquo; if you are early, so &ldquo;less than a year&rdquo; of the technology being productive.</p>
+  <div class="explainer"><span class="tag">Background &middot; diffusion</span><b>Diffusion</b> is the slow spread of a new technology through firms and workers. Imas&rsquo;s point is that gains arrive only after companies adjust their other departments to the new tool.</div>
+  <h3>Why this time could be faster</h3>
+  <p>Imas expects diffusion to be &ldquo;much faster than previous technologies&rdquo;, because AI works through natural language. If two departments adopt it, he says, they &ldquo;are just talking to one another in natural language&rdquo;, which makes them &ldquo;plug and play&rdquo; compared with earlier systems that needed custom integration.</p>
+  <h3>The productivity paradox and the 2% trend</h3>
+  <p>The host raises Solow&rsquo;s paradox (the observation that computers were everywhere but not visible in productivity figures) and places it in the 1970s; Imas adds that US growth has run at about 2% a year for roughly 150 years. He adds that &ldquo;without the disruption we don&rsquo;t have growth.&rdquo; Growth, in his telling, comes with old jobs and firms being displaced, so disruption is not only a cost.</p>
+  <div class="explainer" id="c10"><span class="tag">Check 10 &middot; Solow dating and the 2% trend &middot; C3/5</span><b>Mostly true.</b> Robert Solow&rsquo;s quip about computers and productivity statistics dates from 1987; the productivity slowdown it describes began in the early 1970s, so &ldquo;1970s&rdquo; is a fair shorthand for the phenomenon. The roughly 2% growth trend over 150 years, as Imas states it, was not checked. Source: <a href="https://www.brookings.edu/articles/the-solow-productivity-paradox/">Brookings, The Solow Productivity Paradox</a> (not read in full). <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Entry-level jobs: real evidence, but narrow <span class="yr">5:35&ndash;10:40</span></h2></div>
+<div class="card">
+  <h3>What the data show in exposed fields</h3>
+  <p>&ldquo;If you look at the exposed entry level fields, there&rsquo;s been a decrease in hiring,&rdquo; Imas says. &ldquo;Exposed&rdquo; here is a measure of how much of a job&rsquo;s tasks AI can do; he gives entry-level lawyers and accountants as exposed and plumbers as not. He notes the usual caveat: the studies use a cut-off around 2022, which was also when the pandemic was ending, so interest rates, inflation and remote work are rival explanations. His reading of that literature: &ldquo;there&rsquo;s something going on there.&rdquo; He describes the research as a back-and-forth &ldquo;trying to tease this thing apart&rdquo;.</p>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; hiring drop in exposed fields &middot; C4/5</span><b>True.</b> The Stanford Digital Economy Lab &ldquo;Canaries&rdquo; update (Brynjolfsson, Chandar and Chen, 12 Aug 2026) puts employment of ages 22&ndash;25 in highly AI-exposed occupations about 19% below the counterfactual as of June 2026 (15% in the July 2025 version), mainly through reduced hiring. A Census working paper (CES 26-27, Tucker, April 2026) finds about 12% lower early-career employment in the most-exposed quintile over ten quarters, and discusses remote work and COVID-era trends as alternative explanations. Sources: <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford</a>; <a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-27.html">Census</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>But in aggregate, flat</h3>
+  <p>He then stresses the other side: looking at all entry-level work, &ldquo;if you just look at the aggregate statistic it&rsquo;s flat.&rdquo; He cites a recent paper on &ldquo;this past summer, 2026&rdquo; that finds all entry-level work &ldquo;completely flat&rdquo;. In plain terms, the damage is concentrated in a few exposed fields while other entry-level jobs offset it.</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; aggregate entry-level work flat &middot; C3/5</span><b>Mostly true.</b> The Stanford post states &ldquo;We do not see widespread, economy-wide job displacement associated with AI&rdquo;; the gap sits in exposed jobs. The specific summer-2026 paper Imas mentions was not identified (the Stanford post uses June 2026 data and is not it), and &ldquo;completely flat&rdquo; itself was not verified. Source: <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>New companies, and jobs that change rather than vanish</h3>
+  <p>Imas says there are &ldquo;hints of evidence&rdquo; that many young workers are starting their own companies, and immediately hedges: &ldquo;too early to tell for sure.&rdquo; On job titles he gives the example that &ldquo;prompt engineer&rdquo; did not become a large job category, while the tasks inside &ldquo;software engineer&rdquo; changed. His summary: &ldquo;the jobs are just changing.&rdquo;</p>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>Three scenarios, and the question is timing <span class="yr">11:03&ndash;24:12</span></h2></div>
+<div class="card">
+  <h3>No forecasting edge</h3>
+  <p>Asked to predict, Imas declines to claim an advantage: &ldquo;economists I don&rsquo;t think have an advantage in making predictions,&rdquo; and at the individual level he has no &ldquo;particular ability to make a prediction&rdquo;. The situation, he says, is one of &ldquo;such high epistemic uncertainty&rdquo;. So he and his co-author Julian Jacobs lay out scenarios instead of a single forecast.</p>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; the three-scenario paper &middot; C3/5</span><b>Mostly true.</b> DeepMind lists &ldquo;Economic Policy for AGI&rdquo; by Julian Jacobs and Alex Imas (16 Sep 2026): a spectrum from mild frictional shocks to a post-labour asymptote, 24 interventions assessed, and a phased &ldquo;least regret&rdquo; strategy anchored by a negative income tax plus industrial policy. A secondary headline (fourweekmba) suggests four regimes; we did not read it, so the count of three is unconfirmed. Source: <a href="https://deepmind.google/research/publications/260459/">DeepMind publication page</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Mild: existing tools are enough</h3>
+  <p>In the mild scenario, AI behaves like earlier technologies and displaced workers eventually find new work. The policy answer is the &ldquo;expansion of existing programs&rdquo;, such as <b>unemployment insurance</b> and the <b>EITC</b> (the Earned Income Tax Credit, a US wage top-up for low earners).</p>
+  <h3>Moderate: jobs exist, but worse ones</h3>
+  <p>The moderate scenario resembles the telephone operators, whom he calls a &ldquo;petri dish&rdquo;: &ldquo;a lot of people did find jobs, but they were worse jobs than what they had before.&rdquo; Employment survives; wages and quality fall.</p>
+  <h3>Transformative: labor loses its market value</h3>
+  <p>In the transformative scenario, a worker would say &ldquo;my labor is no longer valued in the market.&rdquo; Imas is open that this is not visible yet: &ldquo;we&rsquo;re not seeing that in the data, but that doesn&rsquo;t mean that&rsquo;s not what&rsquo;s going to happen.&rdquo; He adds that there is precedent in part (&ldquo;it&rsquo;s not like we&rsquo;ve never seen stuff like this before&rdquo;, citing robots in assembly plants) and that AI &ldquo;still needs to be directed&rdquo;.</p>
+  <h3>All three, in sequence</h3>
+  <p>His central framing, when the host asks which scenario is most likely: &ldquo;I don&rsquo;t think it&rsquo;s about likelihood.&rdquo; It is about timing, and &ldquo;I think they&rsquo;re all gonna happen.&rdquo; That is, the scenarios are stages in time and sectors, not rival bets.</p>
+  <h3>Can growth go negative?</h3>
+  <p>The host asks whether he can say confidently that AI will not cause negative growth. Imas answers through the owners of capital: even if most people do not work, the owners still consume, so &ldquo;economic growth can still go like 20, 30%, even though 95% of society is not consuming.&rdquo; Negative growth, he says, is &ldquo;such a knife edge scenario that it&rsquo;s almost not even worth considering.&rdquo; He ties this to distribution: whether the gains are shared is a separate question from whether total output rises.</p>
+  <div class="explainer"><span class="tag">Background &middot; negative growth</span>GDP (gross domestic product) is the total value of goods and services produced. If machines replace workers and workers cannot buy anything, demand could in principle collapse; Imas argues that the spending of those who own the technology keeps the total from shrinking.</div>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; the negative-growth paper &middot; C3/5</span><b>Mostly true.</b> Imas&rsquo;s Substack post on whether advanced AI can lead to negative economic growth is dated 7 Jan 2026, about eleven months before the episode, and the title differs slightly from the one he gives. Its conclusion is hedged: negative growth is probably unlikely, the conditions are described as likely too extreme, and slower growth is plausible. That is weaker than a flat &ldquo;no&rdquo;. Source: <a href="https://aleximas.substack.com/p/will-advanced-ai-lead-to-negative">Imas, Substack</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; 20&ndash;30% growth with 95% not consuming &middot; C3/5</span><b>Unverifiable.</b> The cited post contains neither a 20&ndash;30% growth figure nor a 95% figure. Its worked example (labor share falling from 0.60 to 0.05) makes GDP fall about 48% under its parameters. The numbers may come from another model or be illustrative; they were not found. Source: <a href="https://aleximas.substack.com/p/will-advanced-ai-lead-to-negative">Imas, Substack</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>How fast could growth go, and is slowness bad? <span class="yr">18:06&ndash;29:13</span></h2></div>
+<div class="card">
+  <h3>4&ndash;5%, not double digits</h3>
+  <p>Imas puts the near-term range at &ldquo;4 or 5%&rdquo;, perhaps higher &ldquo;depending on kind of like how diffusion works&rdquo;. The host says 5% is smaller than she expected and notes AI-lab reports of &ldquo;up to 15%&rdquo;. Imas: &ldquo;I don&rsquo;t think it&rsquo;ll be double digits in the sort of near term.&rdquo; Getting there would require AI to be happening all over the economy at the same time with very few bottlenecks. On whether AI could remove those bottlenecks (data, infrastructure, resources, politics) he concedes: &ldquo;Maybe, right. Maybe it will.&rdquo;</p>
+  <div class="explainer" id="c11"><span class="tag">Check 11 &middot; growth of 4&ndash;5% and the 15% forecasts &middot; C3/5</span><b>Open (forecast and opinion).</b> Context only: NBER working paper 35046 (2026) reports a median of 2.5% annual GDP growth in each of five forecaster groups, with a &ldquo;rapid AI&rdquo; scenario around 4% by 2050; Daron Acemoglu (MIT News, 6 Dec 2024) estimated a 1.1&ndash;1.6% GDP gain over ten years. The &ldquo;up to 15%&rdquo; lab figure was not located. Sources: <a href="https://www.nber.org/papers/w35046">NBER</a>; <a href="https://economics.mit.edu/news/daron-acemoglu-what-do-we-know-about-economics-ai">MIT</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Bottlenecks as a brake that helps</h3>
+  <p>The host asks whether bottlenecks might be good. Imas agrees: &ldquo;bottlenecks are not necessarily a bad thing,&rdquo; and the thing he is &ldquo;worried most about is speed&rdquo;, because &ldquo;things going slower allows for things to adjust, right? Things going fast doesn&rsquo;t.&rdquo; The concern is society&rsquo;s time to retrain, redistribute and rebuild institutions.</p>
+  <h3>Measuring what is not priced</h3>
+  <p>He adds a measurement point. GDP &ldquo;has a hard time picking things up&rdquo; when goods are &ldquo;unpriced&rdquo;, such as cheap or free digital services; real welfare gains could be invisible in the statistics. He notes the statistical agencies could adjust their measures, in which case, he says, we are back in an &ldquo;everything&rsquo;s fine&rdquo; world.</p>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>Distribution and policy: endowments, not just insurance <span class="yr">29:13&ndash;39:00</span></h2></div>
+<div class="card">
+  <h3>Utopia or dystopia is distribution</h3>
+  <p>The host quotes Imas&rsquo;s essay: &ldquo;The difference between utopia and dystopia is distribution.&rdquo; He points to a &ldquo;butler economy&rdquo;, which he attributes to Meade (as transcribed): if machines do the productive work, ownership of capital determines who benefits, and non-owners depend on owners. Hence his logic: if labor is no longer a productive endowment, &ldquo;what are we going to be endowed with? It has to be capital.&rdquo;</p>
+  <h3>Sovereign wealth fund and baby bonds</h3>
+  <p>He mentions the 2025 US executive order on a sovereign wealth fund (a state-owned investment fund) and baby bonds, an idea of giving every child a publicly funded asset account. He proposes funding endowments from the growth itself: &ldquo;even moderately increased taxation will generate a lot of windfall, because you&rsquo;re taking a piece from exponential growth.&rdquo;</p>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; sovereign wealth fund order &middot; C3/5</span><b>Mostly true.</b> Executive Order 14196, A Plan for Establishing a United States Sovereign Wealth Fund, was signed 3 Feb 2025 (Federal Register 10 Feb 2025). It orders a plan, not a funded vehicle, which is consistent with &ldquo;hasn&rsquo;t been funded&rdquo;; the funding status as of Dec 2026 was not verified. Source: <a href="https://www.presidency.ucsb.edu/documents/executive-order-14196-plan-for-establishing-united-states-sovereign-wealth-fund">American Presidency Project</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c8"><span class="tag">Check 8 &middot; baby bonds and the legislation &middot; C4/5</span><b>Mostly true.</b> The name is Darrick Hamilton (with William Darity, 2010), not &ldquo;Derek&rdquo;, probably a caption error. The federal bill is the American Opportunity Accounts Act (Booker; reintroduced with Pressley in 2019, 2021 and 2023). Brookings notes no federal baby-bonds programme exists and Connecticut is the only state with statewide legislation (2023). Sources: <a href="https://www.brookings.edu/articles/what-are-trump-accounts-what-are-baby-bonds">Brookings</a>; <a href="https://pressley.house.gov/2025/06/12/in-washington-post-op-ed-pressley-hamilton-reject-trump-accounts-urge-congress-to-embrace-baby-bonds-to-close-wealth-gap/">Pressley</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The funding pushback</h3>
+  <p>Fry presses: where does the money come from, would corporate taxes need to rise &ldquo;massively&rdquo;, and most AI labs are not yet profitable. Imas concedes the conditional: &ldquo;In the case where they continue not making profits, we will not be in the transformative scenario.&rdquo; If profits do arrive, a small share of exponential growth suffices.</p>
+  <h3>Why popular policies are fragile</h3>
+  <p>The host notes the public favours retraining and unemployment insurance. Imas says the paper finds &ldquo;a negative correlation&rdquo; between popular support and robustness to transformation, and asks: &ldquo;What is unemployment insurance going to do when there&rsquo;s no jobs?&rdquo;</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; support and robustness negatively correlated &middot; C2/5</span><b>Unverifiable.</b> The DeepMind publication page gives no detail on this; only the full paper would show whether it is an empirical correlation or an illustrative scoring. Source: <a href="https://deepmind.google/research/publications/260459/">DeepMind publication page</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Negative income tax versus UBI</h3>
+  <p>A <b>negative income tax</b> (NIT) pays money to people whose income falls below a threshold and tapers off as they earn more. Fry suggests it is a version of universal basic income (UBI); Imas says it becomes UBI &ldquo;at the limit when nobody has a job&rdquo; but only pays those in need. He thinks UBI &ldquo;could be worse than the disease&rdquo; in the mild and moderate scenarios, while admitting &ldquo;there&rsquo;s no silver bullet. Every policy has an upside and a downside.&rdquo; His recommendation is to mix easy policies that are not robust with policies that are, and &ldquo;start thinking about those now, not later&rdquo;.</p>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>Abundance, scarcity and a human premium <span class="yr">38:52&ndash;49:51</span></h2></div>
+<div class="card">
+  <h3>Scarcity sets price</h3>
+  <p>If AI makes many things abundant, what stays expensive? Imas: &ldquo;What will be scarce is what will remain expensive.&rdquo; He uses the water-diamond paradox (water is vital but cheap, diamonds are not vital but dear): &ldquo;it&rsquo;s not just value. It needs to be scarcity.&rdquo; Then the pivot: &ldquo;what we know will be scarce is humans, right?&rdquo;</p>
+  <h3>The art study</h3>
+  <p>He describes his own willingness-to-pay experiments on art. One-off AI works are valued far below one-off human works; copies behave differently, and AI output is treated as a commodity even when only one exists. His conclusion: &ldquo;whatever AI creates, doesn&rsquo;t have that premium.&rdquo; He is explicit about the limit: he is &ldquo;conjecturing this, not in the sense that I have data to support&rdquo; for the whole economy, and the share of the economy that carries such a premium is unknown (&ldquo;we don&rsquo;t know because we don&rsquo;t have the data for it&rdquo;).</p>
+  <div class="explainer" id="c12"><span class="tag">Check 12 &middot; the art study and the phone-operator history &middot; C2/5</span><b>Unverifiable.</b> No paper or data for the art study was found; Imas presents it as his own. The phone-operator history (operators phased out between the 1920s and 1950s, with worse jobs for many) was not searched. Imas himself labels the broader human-premium scale as conjecture. Sources: none found. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The Starbucks example</h3>
+  <p>The host raises Starbucks first, as evidence that handwritten names make service feel human. Imas then says Starbucks went toward automating, and the CEO decided customers wanted the human interaction of a name on the cup, so they &ldquo;brought back baristas and decreased the amount of automation&rdquo;.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 &middot; Starbucks reversal &middot; C3/5</span><b>Misleading.</b> What is verified: CEO Brian Niccol told CNBC on 31 Oct 2024 that Starbucks would return to writing names and notes on cups. The cited Fortune article does not mention reversing automation or rehiring baristas. The Ringer&rsquo;s episode description repeats Imas&rsquo;s version, so it is his claim and not independent evidence. Sources: <a href="https://fortune.com/2024/11/01/starbucks-brian-niccol-sharpies-cup/">Fortune</a>; <a href="https://www.theringer.com/podcasts/plain-english-with-derek-thompson/2026/05/12/the-case-against-the-ai-job-apocalypse">The Ringer</a>. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Where it leaves the scenarios</h3>
+  <p>The host argues that if many jobs are valued because a human does them, the transformative scenario would look closer to the moderate one. Imas accepts this, saying a transformative scenario on the level of automation can look moderate, but stresses that the number of such jobs is the open question: &ldquo;I just don&rsquo;t know what those new jobs are and we need to be comfortable being uncertain.&rdquo; He calls it the &ldquo;ultimate question that we want to get data on&rdquo;. The episode description itself calls this one perspective in a wider debate.</p>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>No named reaction to this episode was found in a small search; what follows is related work and voices on the underlying positions, not responses to Imas on this show.</p></div>
+<div class="card">
+  <h3>Narrow effects so far</h3>
+  <p><b>Consistent:</b> Erik Brynjolfsson, Bharat Chandar and Ruyu Chen (Stanford, 12 Aug 2026) find about 19% lower employment for young workers in exposed jobs yet no widespread economy-wide displacement; Lee Tucker (Census, April 2026) finds about 12% lower early-career employment and notes hiring largely recovered by early 2025, partly on a smaller base. <b>Skeptical of an AI cause:</b> no named critic was found; the Census paper lists remote work and education trends as alternatives, and an NPR headline (18 Aug 2026) says economists are not sure recent graduates are hurt by AI (title only, not read).</p>
+  <h3>AI as a different kind of technology</h3>
+  <p>Imas asked the same question on Bloomberg Odd Lots (18 Apr 2026), and argued on The Ringer (12 May 2026, with host Derek Thompson, not a critic) that fears of mass unemployment outrun the evidence. <b>Sceptic on size:</b> Daron Acemoglu (MIT, Dec 2024) estimated a modest 1.1&ndash;1.6% GDP effect over ten years; this predates agentic AI.</p>
+  <h3>Growth of about 4&ndash;5%</h3>
+  <p><b>Consistent:</b> the NBER forecasting paper (2026) finds a median of 2.5% a year in every group, including AI-company staff, and about 4% in a rapid-AI scenario. <b>For explosive growth:</b> no named 2025&ndash;26 voice was verified; the host cites unnamed lab reports. Differences sit in the tails, not the medians (not read in detail).</p>
+  <h3>Negative income tax and capital endowments</h3>
+  <p><b>For:</b> Imas and Julian Jacobs (DeepMind, 16 Sep 2026) anchor their package on a negative income tax; Darrick Hamilton and Rep. Ayanna Pressley (Washington Post, 12 Jun 2025) argue for baby bonds over Trump accounts. <b>Against NIT over UBI:</b> no named critic was found; a search for AI public-finance voices returned only an NBER primer title that was not read, so no stance is claimed. <b>Human premium:</b> no named voice for or against was found.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card">
+  <p><b>What holds.</b> The two empirical anchors, a fall in exposed entry-level hiring and a flat aggregate, match the Stanford and Census material. The 2025 order, the baby-bonds history and the paper&rsquo;s existence also hold, with small slips (a name, a title). <b>Error direction.</b> Of 12 checks, 7 came out True or Mostly true on the substance. The weaker ones are the Starbucks story (Misleading), the 20&ndash;30% and 95% figures, the support-robustness correlation and the art study (Unverifiable, meaning we found no support, not that they are false), and a blog conclusion that is more hedged than the flat &ldquo;no&rdquo; he gives on the show. A handful of checks is not a base rate, and the points a check cannot test are the forecasts, which Imas himself presents as uncertain.</p>
+  <p><b>Messenger and stakes.</b> Imas is Director of AGI Economics at Google DeepMind, which builds AI systems, so the guest is affiliated with the subject. The host is also introduced as part of the DeepMind podcast, which is published on DeepMind&rsquo;s own channel; we found no sponsor information. The other sources cited here, and the compiler of this piece (an Anthropic model, made by a competitor of Google DeepMind), have their own institutional positions too. The speakers&rsquo; frequent hedges (&ldquo;too early to tell&rdquo;, &ldquo;conjecturing&rdquo;, &ldquo;no silver bullet&rdquo;) cut against over-claiming.</p>
+</div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>Exposed entry-level fields show decreased hiring since ChatGPT (2022); confounded by pandemic and rates (guest, 6:24&ndash;6:43)</td><td>True</td><td>4/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>In aggregate entry-level work is &ldquo;completely flat&rdquo;; a paper on summer 2026 shows it (guest, 7:47, 8:09)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Imas published a paper on negative economic growth almost a year ago concluding &ldquo;no&rdquo; (guest, 22:18)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Growth can reach 20&ndash;30% while 95% of society does not consume (guest, 23:10)</td><td>Unverifiable</td><td>3/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>&ldquo;Economic Policy for AGI&rdquo; lays out three scenarios and a least-regret package (guest, 12:28&ndash;13:56)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>Policy support and robustness to transformation are negatively correlated (guest, 35:04&ndash;35:19)</td><td>Unverifiable</td><td>2/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>A 2025 executive order created a sovereign wealth fund that &ldquo;hasn&rsquo;t been funded&rdquo; (guest, 31:22&ndash;31:29)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c8">8</a></td><td>Baby bonds proposed by &ldquo;Derek Hamilton and colleagues&rdquo;, with actual legislation (guest, 31:33)</td><td>Mostly true</td><td>4/5</td></tr>
+<tr><td><a href="#c9">9</a></td><td>Starbucks automated, then brought back baristas and reduced automation (guest, 48:09&ndash;48:37)</td><td>Misleading</td><td>3/5</td></tr>
+<tr><td><a href="#c10">10</a></td><td>Solow&rsquo;s paradox is &ldquo;from the 1970s&rdquo; (host, 4:00); US growth about 2% for 150 years (guest, 4:24)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c11">11</a></td><td>Near-term growth of 4&ndash;5%, not double digits; AI-lab forecasts up to 15% (guest 18:25, 26:25; host 26:11)</td><td>Open (forecast/opinion)</td><td>3/5</td></tr>
+<tr><td><a href="#c12">12</a></td><td>Own art study: AI one-off art valued far below human; phone operators phased out with worse jobs (guest, 44:03&ndash;46:16; 15:37&ndash;16:20)</td><td>Unverifiable</td><td>2/5</td></tr>
+</table>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li>Google DeepMind: The Podcast, &ldquo;AI, jobs and the future of the economy&rdquo;, 3 Dec 2026 (YouTube XIuZWuY_MB0), English auto-captions. Single source for what the speakers said.</li>
+<li><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford Digital Economy Lab, &ldquo;Canaries&rdquo; update</a>, 12 Aug 2026.</li>
+<li><a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-27.html">Census Bureau working paper CES 26-27</a> (Tucker), April 2026.</li>
+<li><a href="https://aleximas.substack.com/p/will-advanced-ai-lead-to-negative">Alex Imas, Substack post on negative growth</a>, 7 Jan 2026. Single source for checks 3 and 4.</li>
+<li><a href="https://deepmind.google/research/publications/260459/">DeepMind publication page, &ldquo;Economic Policy for AGI&rdquo;</a>, 16 Sep 2026. Single source for checks 5 and 6; full paper not read, and the publisher is the guest&rsquo;s employer.</li>
+<li><a href="https://www.presidency.ucsb.edu/documents/executive-order-14196-plan-for-establishing-united-states-sovereign-wealth-fund">Executive Order 14196</a>, 3 Feb 2025.</li>
+<li><a href="https://www.brookings.edu/articles/what-are-trump-accounts-what-are-baby-bonds">Brookings on Trump accounts and baby bonds</a>; <a href="https://pressley.house.gov/2025/06/12/in-washington-post-op-ed-pressley-hamilton-reject-trump-accounts-urge-congress-to-embrace-baby-bonds-to-close-wealth-gap/">Pressley and Hamilton op-ed</a>, 12 Jun 2025.</li>
+<li><a href="https://fortune.com/2024/11/01/starbucks-brian-niccol-sharpies-cup/">Fortune on Starbucks</a>, 1 Nov 2024; <a href="https://www.theringer.com/podcasts/plain-english-with-derek-thompson/2026/05/12/the-case-against-the-ai-job-apocalypse">The Ringer episode page</a>, 12 May 2026.</li>
+<li><a href="https://www.brookings.edu/articles/the-solow-productivity-paradox/">Brookings, The Solow Productivity Paradox</a> (not read in full).</li>
+<li><a href="https://www.nber.org/papers/w35046">NBER WP 35046</a>; <a href="https://economics.mit.edu/news/daron-acemoglu-what-do-we-know-about-economics-ai">MIT News on Acemoglu</a>, 6 Dec 2024.</li>
+<li>Title-only, not read: NPR, 18 Aug 2026; Bloomberg Odd Lots, 18 Apr 2026; NBER WP 34873.</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude), a competitor of the guest&rsquo;s employer. As of 17 Dec 2026.</div>
+</div>
+</body>
+</html>

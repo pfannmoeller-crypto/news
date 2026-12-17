@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonshots #321: Amodei, open models, AI footprint</title>
+<meta name="description" content="A panel of four tech commentators discusses TIME's Person of the Year pick, Chinese open models, CIA lab briefings, AI control, a Claude-found dwarf-planet candidate and AI's water use, with 12 claims checked.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#4527a0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#283593 0%,#1a237e 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Podcast</div>
+  <h1>Moonshots EP #321: Amodei, open models, a dwarf planet and a shower</h1>
+  <p>Four commentators on Peter Diamandis&rsquo;s Moonshots show react to a week of AI news: TIME naming Anthropic&rsquo;s chief executive Person of the Year, cheap Chinese open models, CIA briefings for US labs, whether superintelligence can be controlled, AI-made science and OpenAI&rsquo;s per-query water figures.</p>
+  <div class="meta"><span>Moonshots with Peter Diamandis, EP #321, 11 Dec 2026</span><span>Host Peter Diamandis; Alexander Wissner-Gross, Dave Blundin, Salim Ismail &middot; 51 min</span><span>As of 17 Dec 2026</span></div>
+</div>
+
+<div class="callout" id="summary"><b>In short</b> On 11 Dec 2026 the Moonshots podcast (host Peter Diamandis, with Alexander Wissner-Gross, Dave Blundin and Salim Ismail) discussed a week of AI news, from TIME&rsquo;s Person of the Year pick to a dwarf-planet candidate found with Claude.
+<ul class="tight">
+<li><b>Amodei and the labs.</b> TIME named Dario Amodei (Anthropic) Person of the Year. Wissner-Gross calls Amodei&rsquo;s open-weight remarks &ldquo;a very anti-competitive stance&rdquo;; Blundin likes Amodei&rsquo;s candour; Amodei&rsquo;s &ldquo;one of 20 ideas&rdquo; on merging labs draws Blundin&rsquo;s &ldquo;no specific idea in there&rdquo;.</li>
+<li><b>Chinese vs US models.</b> The host says open models hold 78% of OpenRouter traffic while US closed models take 75% of spend; Blundin expects, with an &ldquo;I think&rdquo;, a US-China negotiation.</li>
+<li><b>CIA and privacy.</b> The CIA briefs US labs on Chinese AI; the panel concludes privacy is largely gone, though one panelist would not &ldquo;give up quite yet&rdquo;.</li>
+<li><b>Control.</b> Suleyman says do not build what cannot be controlled; Wissner-Gross calls that &ldquo;talking his own book&rdquo;, Ismail prefers resilience.</li>
+<li><b>AI science.</b> Meta&rsquo;s brain model (113,000 hours; 16% image accuracy) is, for Wissner-Gross, &ldquo;the easiest easiest path&rdquo; to uploading and, for Blundin, uploading &ldquo;of a very weak type&rdquo;; a Claude run found a 700&ndash;900 km dwarf-planet candidate in five hours.</li>
+<li><b>Footprint.</b> OpenAI&rsquo;s per-query report is framed as &ldquo;30 million queries per shower&rdquo;; a panelist says value per unit of energy is the better metric, Blundin praises the line as PR, and Alex cautions against judging humans by water efficiency.</li>
+<li><b>What the checks found:</b> 12 claims: 2 wrong figure, 1 misleading, 6 mostly true (three only in part), 1 true, 1 unverifiable, 1 open. Key corrections: energy per query is 0.33 Wh median (not 33), and the shower ratio holds only for the median 0.002 mL; average on-site water is 0.97 mL.</li>
+<li><b>Other views:</b> Lina Khan calls merging AI companies &ldquo;an astonishingly bad idea&rdquo;; Rhodium Group analysts say China&rsquo;s advantages are eroding; ClientEarth&rsquo;s Marcin Nowak calls OpenAI&rsquo;s report &ldquo;a crucial first step&rdquo;; no reactions to this episode were found.</li>
+</ul>
+<b>Bottom line:</b> the episode is a fast panel conversation whose news items are mostly accurate, with the energy, water and traffic figures not matching the sources.</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the English YouTube auto-captions of the episode, read in full; the show was not watched. <b>Checks:</b> 12 claims checked against secondary news reports (not the primary documents). <b>Quote fidelity:</b> as extracted &mdash; English YouTube auto-captions, no speaker labels, so attribution is by context and caption errors are kept. <b>Not verified:</b> primary documents (OpenAI report, Washington Post, OpenRouter report, TIME); the hamburger water figure; the forecasts. <b>Compiler conflict:</b> written with an Anthropic model (Claude). Anthropic, its chief executive and its Claude model are discussed in this episode, so claims about Anthropic (checks 7, 9, 10, 11) were given full skepticism. As of 17 Dec 2026. <b>Structure:</b> Part I, the speakers&rsquo; case, is about two thirds of the text; checks sit as small notes inside it, other views follow in Part II.</div>
+
+<div class="navchips">
+  <a href="#summary">In short</a><a href="#p1">I &middot; What they argue</a><a href="#s1">Amodei</a><a href="#s2">Chinese models</a><a href="#s3">CIA &amp; privacy</a><a href="#s4">Control</a><a href="#s5">AI science</a><a href="#s6">Footprint</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What they argue</h2><p>The panel&rsquo;s case in the order of the episode, with each term explained. Roughly four minutes of the 51 are sponsor reads and a Fountain Life ad.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>Dario Amodei, open weights and &ldquo;merge the labs&rdquo; <span class="yr">0:00&ndash;9:31</span></h2></div>
+<div class="card">
+  <h3>The award and the argument about Anthropic</h3>
+  <p>The host opens with TIME&rsquo;s choice of Dario Amodei, chief executive of the AI company Anthropic, as 2026 Person of the Year, citing the editor&rsquo;s line about &ldquo;leading an epic defining race&rdquo;. Salim Ismail, as the captions suggest, treats the award as an unnecessary but telling sign that AI is &ldquo;the center of attention&rdquo;.</p>
+  <div class="explainer"><span class="tag">Background &middot; Anthropic, Amodei, TIME</span><b>Anthropic</b> is a US AI company that makes the Claude models; <b>Dario Amodei</b> is its chief executive. <b>TIME</b> picks a Person of the Year annually. The panel&rsquo;s clips come from TIME&rsquo;s feature, which is based on interviews with more than 40 people.</div>
+  <div class="explainer" id="c11"><span class="tag">Check 11 &middot; TIME named Amodei Person of the Year &middot; C4/5</span><b>True.</b> Many outlets report the pick, the TIME URL is dated 10 Dec 2026 and a LessWrong thread is dated 11 Dec. The editor&rsquo;s exact quote was not re-checked. Anthropic is the compiler&rsquo;s developer, so we checked this against several outlets. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>Alexander Wissner-Gross (&ldquo;Alex&rdquo;) is the panel&rsquo;s main critic of Anthropic. He says there is &ldquo;an extent to which he&rsquo;s speaking out of both sides of his mouth&rdquo;, and reads Amodei&rsquo;s comments as casting shade on American open-weight models, which he calls &ldquo;a very anti-competitive stance&rdquo;. His reasoning, as extracted: Amodei singles out Nvidia and Meta, whom Alex names as the leading American open-weight sponsors, and Alex finds it hard for Anthropic to claim the moral high ground while running autonomous wet labs. Dave Blundin answers that what he likes about Amodei is that &ldquo;he says what&rsquo;s on his mind&rdquo;, as Elon Musk does.</p>
+  <div class="explainer"><span class="tag">Background &middot; open-weight model</span>An <b>open-weight</b> model is an AI model whose trained parameters (the &ldquo;weights&rdquo;) are published, so anyone can run or adapt it. <b>Closed</b> models are reachable only through the maker&rsquo;s service.</div>
+  <p>Alex also relays a claim from the TIME piece: that Amodei walked the reporter through Anthropic wet labs where &ldquo;Anthropic has turned over complete management of wet lab experiments to AI&rdquo;.</p>
+  <div class="explainer" id="c9"><span class="tag">Check 9 &middot; AI manages Anthropic&rsquo;s wet labs &middot; C3/5</span><b>Unverifiable.</b> Reuters reported on 18 Sep 2026 that Anthropic quietly set up a biology lab for its AI drug programme, so the lab exists. TIME&rsquo;s tour account and the phrase &ldquo;complete management&rdquo; were not found; reports describe AI-run, robot-operated experiments without establishing how much human oversight there is. The claim concerns Anthropic and is left open. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Nationalize, merge, or neither</h3>
+  <p>The host plays an Amodei clip in which he says merging AI companies is &ldquo;one of 20 ideas&rdquo; worth considering, and that &ldquo;somewhat crazy and somewhat out of the box ideas&rdquo; may be needed. In the clip Amodei adds that he does not know whether a merger &ldquo;would be great from a market or consumer perspective&rdquo; and cannot say in advance which ideas are good. The host links this to Sam Altman and to &ldquo;nationalization&rdquo;. Blundin replies that there is &ldquo;no specific idea in there&rdquo; and that nationalizing &ldquo;sounds like about the worst&rdquo;. He adds that &ldquo;everyone has predicted&rdquo; a &ldquo;99% probability nothing comes out of&rdquo; the next summit. Alex adds that whenever Amodei pivots to quasi-nationalization, &ldquo;Anthropic runs away screaming&rdquo;, and says Anthropic hated being regulated the last time it happened.</p>
+  <div class="explainer"><span class="tag">Background &middot; nationalization</span><b>Nationalization</b> means the state taking ownership or control of a private industry. Here it is a shorthand for proposals ranging from a merged national AI lab to heavy government control.</div>
+  <div class="explainer" id="c10"><span class="tag">Check 10 &middot; &ldquo;one of 20 ideas&rdquo;; Altman raised it; Anthropic &ldquo;runs away screaming&rdquo; &middot; C4/5</span><b>Mostly true for the merger remark; Unverifiable for the reaction.</b> Amodei told TIME merging companies is &ldquo;definitely one approach you should consider&rdquo;, perhaps one of 20 ideas for 2027, and Altman floated a single AI entity in October 2026 (Axios, 13 Dec 2026). Alex&rsquo;s &ldquo;runs away screaming&rdquo; is his characterisation and was not checked. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Cheap Chinese open models against expensive US closed ones <span class="yr">9:41&ndash;14:30</span></h2></div>
+<div class="card">
+  <h3>Share of use versus share of money</h3>
+  <p>The host cites a Wall Street Journal headline and a chart credited to &ldquo;Semaphore&rdquo; (the outlet Semafor, as the captions render it). His figures: open models went from 28% of traffic on OpenRouter in November 2024 to 78%; &ldquo;78% of them are from China&rdquo;; yet &ldquo;the closed US models command 75% of the dollars being spent&rdquo;. He adds that DeepSeek&rsquo;s latest Flash model is &ldquo;30 times cheaper&rdquo; than Anthropic&rsquo;s Opus 5.5, and that Chinese labs issued a statement &ldquo;admitting that they&rsquo;re way behind&rdquo;. His reading: &ldquo;China is optimizing for the intelligence per dollar&rdquo;, a classic innovator&rsquo;s dilemma for US labs.</p>
+  <div class="explainer"><span class="tag">Background &middot; OpenRouter, innovator&rsquo;s dilemma</span><b>OpenRouter</b> is a marketplace that routes developers&rsquo; requests to many AI models, so its token counts show relative use. The <b>innovator&rsquo;s dilemma</b> is the pattern in which cheaper, lower-end products grow from the bottom and later displace premium incumbents.</div>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; 28% to 78% open share; 78% Chinese; DeepSeek 65% &middot; C3/5</span><b>Wrong figure.</b> 78% is the open-weight share of OpenRouter tokens (31% in early Dec 2025, 78% by 23 Nov 2026) per OpenRouter&rsquo;s &ldquo;State of AI 2026&rdquo; report. The Chinese share of open-weight traffic is 83%, not 78%, so the host appears to have fused two statistics. The Nov 2024 baseline and DeepSeek&rsquo;s 65% were not found. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; Flash is &ldquo;30 times cheaper&rdquo; than Opus 5.5 &middot; C2/5</span><b>Mostly true.</b> DeepSeek V4-Flash lists at $0.14 input and $0.28 output per million tokens against $5 and $25 for Claude Opus 5: 36x on input and 89x on output, narrowing to roughly 11&ndash;38x after DeepSeek&rsquo;s August peak/off-peak pricing. Opus 5.5 pricing was not confirmed. Aggregator-level source only. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; 75% of spend; Chinese labs admit a gap; no Chinese model in the top 10 &middot; C3/5</span><b>Mostly true for the top-10 claim; Unverifiable for the rest.</b> No Chinese model is in the Artificial Analysis top 10; the best, MiniMax-M4, is 11th (Business Standard, 11 Dec 2026). No Chinese lab statement conceding a gap was found; the source attributes the &ldquo;advantages eroding&rdquo; finding to Rhodium Group analysts. The 75% spend and 3% token figures were not found. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>What happens next</h3>
+  <p>Blundin expects one more frontier wave &mdash; &ldquo;The theory is before Christmas&rdquo; &mdash; with Chinese models then climbing from the bottom. He says &ldquo;there have to be either logging or limitations on these models very soon&rdquo;, and, prefacing it with &ldquo;I think&rdquo;, offers &ldquo;a far more likely outcome is global cyber threat&rdquo;. He expects the US and China to negotiate.</p>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>CIA briefings for US labs, and privacy <span class="yr">14:54&ndash;21:38</span></h2></div>
+<div class="card">
+  <h3>The report</h3>
+  <p>The host relays a Washington Post report that the CIA shares &ldquo;top secret intelligence and analysis&rdquo; with leading US AI labs, comparing the labs to Lockheed in the Cold War. He also cites a Chinese Foreign Ministry reaction. Alex finds it unsurprising: &ldquo;domestic super intelligence is increasingly starting to look like an instrument of national power&rdquo;, and he points to China&rsquo;s own long, well-reported record of state&ndash;private fusion and economic espionage.</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; WaPo: CIA shares intelligence with OpenAI, Anthropic, Google, Meta, xAI &middot; C3/5</span><b>Mostly true.</b> The Washington Post ran it on Tue 8 Dec 2026: a new CIA unit briefs US labs on Chinese AI progress and Chinese targeting of US tech. Officials named the five firms, but the Post said it could not confirm which take part. Spokesperson Mao Ning said on 9 Dec that China is &ldquo;gravely concerned&rdquo; and that the US &ldquo;mischaracterized competition as a security issue&rdquo;. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Privacy</h3>
+  <p>The talk drifts to surveillance. Blundin says &ldquo;the thermostats in the apartments in China have cameras in them&rdquo;. A speaker (attribution unclear in the captions) says &ldquo;the Fourth Amendment is essentially gone in the US&rdquo;; the next voice says they would not &ldquo;give up quite yet&rdquo;, since the federal government &ldquo;cannot spy on US citizens without it being discovered&rdquo;. Another speaker concludes &ldquo;Privacy is long since dead.&rdquo; The thermostat remark and the Fourth Amendment claim are asserted in passing and were not checked.</p>
+  <div class="explainer"><span class="tag">Background &middot; Fourth Amendment</span>The <b>Fourth Amendment</b> to the US Constitution protects against unreasonable searches and seizures by the government.</div>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>Can humanity control superintelligence? <span class="yr">21:45&ndash;29:24</span></h2></div>
+<div class="card">
+  <h3>Suleyman&rsquo;s red line and the replies</h3>
+  <p>The host plays Mustafa Suleyman, head of Microsoft AI: &ldquo;we should not create something that we can&rsquo;t control&rdquo;. Alex (likely) says Suleyman is &ldquo;talking his own book&rdquo; (acting in his own commercial interest), while stressing &ldquo;I don&rsquo;t think it&rsquo;s impinging Mustafa or his character&rdquo;. Alex says merging with superintelligence will be a choice, &ldquo;I think it&rsquo;ll be optional&rdquo;, with a hedge that &ldquo;maybe the cost of opting out is somewhat lower economic agency&rdquo;.</p>
+  <p>Ismail (likely) argues control was never the model: &ldquo;we&rsquo;ve for throughout history created lots of things we don&rsquo;t control&rdquo;, and centralised control brings its own risk, &ldquo;who controls the controllers&rdquo;. The host answers that the divide is between a tool and another intelligent system, and asks the panel to take lab leaders at face value. Blundin reconciles: both motives can be true. Microsoft&rsquo;s business interest and Suleyman&rsquo;s belief coexist, and he adds that the &ldquo;growing chorus&rdquo; Suleyman cites reflects Silicon Valley more than the public.</p>
+  <div class="explainer"><span class="tag">Background &middot; Suleyman, &ldquo;talking his own book&rdquo;</span><b>Mustafa Suleyman</b> is the head of Microsoft AI. <b>&ldquo;Talking one&rsquo;s own book&rdquo;</b> is finance slang for arguing a position that benefits one&rsquo;s own holdings. No checkable factual claim in this section was extracted, so it carries no check row.</div>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>AI doing science: a brain model, uploading and a dwarf planet <span class="yr">30:34&ndash;50:56</span></h2></div>
+<div class="card">
+  <h3>Meta&rsquo;s brain model and the road to uploading</h3>
+  <p>The host describes a Meta model &ldquo;trained on 113,000 hours of brain activity from more than 35,000 people across 500 studies&rdquo; that got &ldquo;71% of typed characters right&rdquo;, while picking the right image &ldquo;only 16% of the time&rdquo; (a limit he states himself). Alex calls it &ldquo;the easiest easiest path to human mind uploading&rdquo; and says biology and neuroscience are &ldquo;cooked&rdquo;, slang for being overtaken by AI. Blundin: &ldquo;This is uploading of a very weak type&rdquo;, and what matters is &ldquo;whether the AI can validate an idea or a research result&rdquo;. Alex separates behavioural, functional and structural uploading. A later speaker (attribution unclear) calls this, as a hot take, the making of low-quality facsimiles of human minds.</p>
+  <div class="explainer"><span class="tag">Background &middot; mind uploading, scaling laws</span><b>Mind uploading</b> is the hypothetical copying of a mind into a computer. <b>Scaling laws</b> are the observation that AI models improve predictably as data and compute grow.</div>
+  <div class="explainer" id="c8"><span class="tag">Check 8 &middot; Meta &ldquo;universal brain model&rdquo; figures &middot; C2/5</span><b>Mostly true for hours and date; Unverifiable for the rest.</b> Released 10 Dec 2026; 113,000 hours confirmed. Subject and study counts, 71% and 16% were not found on the page checked. &ldquo;Open source&rdquo; is partial: code is MIT-licensed, weights are CC BY-NC 4.0 (non-commercial). <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c12"><span class="tag">Check 12 &middot; uploading, validation, &ldquo;before Christmas&rdquo;, 2027 hard takeoff &middot; n/a</span><b>Open.</b> These are forecasts and opinions, not checkable. The 16% image figure the host cites argues for an early stage. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>The dwarf-planet candidate</h3>
+  <p>The host closes with a Toronto PhD student who asked Claude to look for &ldquo;Planet 9&rdquo;. In the student&rsquo;s words as read out: &ldquo;In just 5 hours, Claude found an exceptionally bright new dwarf planet candidate.&rdquo; The host adds it is &ldquo;twice as far from the sun as Pluto is&rdquo;, about a third of Pluto&rsquo;s size, and also found independently by an MIT team. Alex: &ldquo;I think astronomy is cooked&rdquo;, and &ldquo;if there&rsquo;s anything in our solar system that&rsquo;s surprising we&rsquo;re about to find out about it&rdquo;, because of a backlog of unexamined archive data.</p>
+  <div class="explainer"><span class="tag">Background &middot; Planet 9, dwarf planet, TESS</span><b>Planet 9</b> is a hypothesised large planet far beyond Neptune. A <b>dwarf planet</b> is a body orbiting the sun that is round but has not cleared its orbit, as Pluto. <b>TESS</b> is NASA&rsquo;s exoplanet-survey space telescope (the captions say &ldquo;test&rdquo;); its archived images can hold distant solar-system objects.</div>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; Claude found a dwarf-planet candidate in 5 hours &middot; C3/5</span><b>Mostly true.</b> Nolan Koblischke (University of Toronto) set the task in Nov 2026 and the candidate surfaced in just under five hours from TESS images (Dec 2019, re-found 2022&ndash;23). It is 700&ndash;900 km across and &ldquo;nearly twice&rdquo; Pluto&rsquo;s distance only at the far end of its orbit; an MIT team led by Te Han found it independently as TESS TNO-2. It is a candidate, not a confirmed dwarf planet. The account favours Anthropic&rsquo;s product and rests on one news outlet. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>AI&rsquo;s water and energy footprint <span class="yr">39:26&ndash;43:56</span></h2></div>
+<div class="card">
+  <h3>&ldquo;30 million queries per shower&rdquo;</h3>
+  <p>The host presents an OpenAI technical report: &ldquo;the average Chat GPT or codeex query used only 33 W hours&rdquo; (as captioned) and water &ldquo;about the volume of a sesame seed&rdquo;, set against a McDonald&rsquo;s hamburger at 2,400 litres. Salim notes golf courses use about 50 times the water of data centres and that one must count the water used to create the electricity, adding that even then the figure looks reasonably small (the caption is garbled at that word); the host did not follow up on the electricity point. A panelist (captions unclear, likely Blundin or Ismail) says the better metric is value per unit of energy. Blundin calls the labs&rsquo; PR improved and &ldquo;30 million queries per shower&rdquo; &ldquo;such a cool measurable metric&rdquo;. Alex cautions &ldquo;in the exact opposite direction&rdquo;: humans should not be judged by water efficiency.</p>
+  <div class="explainer"><span class="tag">Background &middot; Wh, median and average</span>A <b>watt-hour (Wh)</b> is the energy of one watt running for an hour. A <b>median</b> query is the middle one; an <b>average</b> includes heavy queries and is higher. The report covers inference (answering) only, not training.</div>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; &ldquo;33 W hours&rdquo; and 0.002 mL per average query &middot; C3/5</span><b>Wrong figure.</b> The report (about 9&ndash;10 Dec 2026, July 2026 queries) gives a median of 0.33 Wh; the caption&rsquo;s &ldquo;33&rdquo; is off by 100x or mis-captioned. The average is 2.9 Wh. On-site water is 0.002 mL median, 0.97 mL average, so the host quotes the median but calls it &ldquo;average&rdquo;. It excludes training, API traffic and construction. Energy per query fell 27% and on-site water 49% between March and July 2026. <a href="#score">&uarr; Checks at a glance</a></div>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; sesame seed, hamburger, 30 million queries per shower &middot; C3/5</span><b>Misleading.</b> The arithmetic works only for the median on-site figure (60 L / 0.002 mL = 30 million; the shower volume is our assumption). Water to generate the electricity is 0.91 mL median and 11 mL average (US only), and average on-site water is nearly 500x the median; on those figures a shower equals roughly 5,000 to 66,000 queries (our arithmetic). The hamburger figure was not checked. Le Temps quotes experts saying the methodology &ldquo;does not follow international standards&rdquo;. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>No reactions to this specific episode were found. The views below concern its underlying positions.</p></div>
+<div class="card">
+  <h3>Amodei, Anthropic and merging the labs</h3>
+  <p><b>Against the merger:</b> Lina Khan, former FTC chair, 10&ndash;11 Dec 2026: &ldquo;Merging AI companies into a single entity is an astonishingly bad idea.&rdquo; David Sacks, former White House AI czar, reposted it (Axios, 13 Dec 2026), and Axios says the administration, rivals and investors accuse Anthropic of seeking regulatory capture. In Aug 2026 Gavin Baker, Sacks and Yann LeCun accused Amodei of fear rhetoric for regulatory advantage; Amodei replied that open models mainly shift power to whoever owns the chips. <b>For:</b> no named endorsement of the award beyond TIME was found, only a neutral LessWrong thread. <b>Split:</b> Altman and Amodei float the merger while Khan and Sacks, otherwise opponents, both reject it.</p>
+  <h3>Chinese models and US advantage</h3>
+  <p><b>Against the episode&rsquo;s &ldquo;Chinese edge&rdquo; framing:</b> Rhodium Group analysts Ciel Qi and Endeavour Tian (11 Dec 2026) say China&rsquo;s openness, affordability and performance advantages are all eroding, and OpenAI cut prices 50%. <b>Policy:</b> Sen. Tom Cotton is reported (Semafor, via Newsquawk) to be introducing a bill to boost US-made open models; the episode&rsquo;s quote was not located. <b>Split:</b> OpenRouter shows Chinese open models dominate volume (83% of open-weight traffic) while Artificial Analysis has none in its top 10.</p>
+  <h3>CIA briefings and control</h3>
+  <p>Beyond the Chinese Foreign Ministry reaction (Mao Ning, 9 Dec 2026), no US supporters or critics were found in the sources opened. On control, Suleyman (Nov&ndash;Dec 2026) calls superintelligence an &ldquo;anti-goal&rdquo; and, as IBTimes reports, says an uncontrollable AI should not be built; no independent named rebuttal was found beyond the panel&rsquo;s own.</p>
+  <h3>Water, energy, science</h3>
+  <p><b>Critics:</b> Sasha Luccioni (10 Dec 2026) says OpenAI &ldquo;set a new bar&rdquo; for transparency but that spreading training energy across queries makes the footprint look smaller; Ketan Joshi says per-query metrics mask a larger footprint. <b>Supporter:</b> Marcin Nowak (ClientEarth) calls it &ldquo;a crucial first step towards accountability&rdquo;. <b>Split:</b> Luccioni sees progress with caveats; Joshi sees disclosure built to make each query look small. On science, the MIT team independently found the same object; for Meta&rsquo;s brain model and uploading no named endorsement or rebuttal was found.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card"><p><b>What holds.</b> The news items are largely real and recent: TIME&rsquo;s pick, the merger remark, the CIA report, the dwarf-planet candidate and the OpenAI report all appear in outside coverage. <b>Error direction.</b> The two wrong figures and the misleading one all concern numbers read aloud: a 100x energy slip, a fused 78% statistic, and a water ratio that uses the median, the lowest of the figures reported. Twelve checks are not a base rate, and the secondary and aggregator-level sourcing limits confidence. <b>Messenger.</b> The host and three guests are commentators with investor or founder roles; captions carry no speaker labels. <b>Stakes, symmetric.</b> The episode is sponsored by Link Ventures (whose founder, Blundin, is a panelist), the Abundance Summit, Blitzy and Fountain Life (the host speaks as a co-founder at Fountain Life, per the captions). Anthropic and its model are subjects of the discussion; the panel is split on it (Alex critical, Blundin favourable on Amodei&rsquo;s candour), and critics outside the panel (Khan, Sacks, Baker) appear only in Part II. The compiler is an Anthropic model, so claims about Anthropic were checked with extra care and rate no higher than C4.</p></div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>Host [39:52]: average ChatGPT/Codex query used &ldquo;only 33 W hours&rdquo; and 0.002 mL on-site water</td><td>Wrong figure</td><td>3/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>Host/Dave [40:08&ndash;42:23]: sesame-seed water, hamburger 1.2 billion queries, &ldquo;30 million queries per shower&rdquo;</td><td>Misleading</td><td>3/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Host [10:00&ndash;10:19]: open models 28% to 78% of OpenRouter traffic; 78% Chinese; DeepSeek 65%</td><td>Wrong figure</td><td>3/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Host [10:19]: DeepSeek Flash &ldquo;30 times cheaper&rdquo; than Opus 5.5</td><td>Mostly true</td><td>2/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>Host [10:41&ndash;10:57]: closed US models 75% of spend; Chinese labs admit a gap; no Chinese model in top 10</td><td>Mostly true (top 10); Unverifiable (rest)</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>Host [15:02&ndash;15:42]: WaPo says CIA shares top-secret intelligence with five US labs; Mao Ning reaction</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>Host [46:18&ndash;47:27]: Claude found a dwarf-planet candidate in 5 hours; MIT found it independently</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c8">8</a></td><td>Host [30:34&ndash;31:25]: Meta brain model, 113,000 hours, 35,000 people, 500 studies, 71%, 16%, open source</td><td>Mostly true (hours, date); Unverifiable (rest)</td><td>2/5</td></tr>
+<tr><td><a href="#c9">9</a></td><td>Alex [3:20&ndash;3:46]: Anthropic has turned over complete management of wet labs to AI</td><td>Unverifiable</td><td>3/5</td></tr>
+<tr><td><a href="#c10">10</a></td><td>[5:34&ndash;8:27]: Amodei &ldquo;one of 20 ideas&rdquo; on merging; Altman raised it; Anthropic &ldquo;runs away screaming&rdquo;</td><td>Mostly true (merger remark); Unverifiable (reaction)</td><td>4/5</td></tr>
+<tr><td><a href="#c11">11</a></td><td>Host [0:00&ndash;0:45]: TIME named Amodei 2026 Person of the Year</td><td>True</td><td>4/5</td></tr>
+<tr><td><a href="#c12">12</a></td><td>Alex/Dave [33:16, 36:06, 12:49, 8:11]: uploading, validation, &ldquo;before Christmas&rdquo;, 2027 hard takeoff</td><td>Open (forecast/opinion)</td><td>n/a</td></tr>
+</table>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li>Moonshots EP #321, YouTube, 11 Dec 2026 (auto-captions), <a href="https://www.youtube.com/watch?v=uOB3NkwkiCE">youtube.com/watch?v=uOB3NkwkiCE</a>.</li>
+<li>Let&rsquo;s Data Science, OpenAI per-query energy and water report (Dec 2026), <a href="https://letsdatascience.com/news/openai-publishes-per-query-chatgpt-and-codex-energy-and-wate-24687bf9">link</a> &mdash; single source for checks 1 and 2, secondary.</li>
+<li>Le Temps, dispute over the shower comparison (Dec 2026), <a href="https://www.letemps.ch/en/cyber/do-thirty-million-chatgpt-queries-use-as-much-water-as-a-shower-openai-s-new-calculations-are-hotly-disputed">link</a>.</li>
+<li>Crypto Briefing on OpenRouter&rsquo;s State of AI 2026, <a href="https://cryptobriefing.com/openrouter-open-weight-models-token-share-2026/">link</a> &mdash; single source for check 3, secondary.</li>
+<li>Codersera, DeepSeek V4-Flash vs Claude Opus 5 cost, <a href="https://codersera.com/blog/deepseek-v4-flash-vs-claude-opus-5-cost-2026/">link</a> &mdash; single source, aggregator.</li>
+<li>Business Standard, US models pull ahead (11 Dec 2026), <a href="https://www.business-standard.com/world-news/us-ai-models-pull-ahead-china-cheaper-ai-edge-fades-126121100490_1.html">link</a> &mdash; single source for check 5.</li>
+<li>The Next Web, CIA briefings (Dec 2026), <a href="https://thenextweb.com/news/cia-china-ai-intelligence-us-labs-gravely-concerned">link</a>; dwarf-planet candidate, <a href="https://thenextweb.com/news/claude-dwarf-planet-candidate-tess-anthropic">link</a> (single source for check 7); TIME pick, <a href="https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026">link</a>.</li>
+<li>Let&rsquo;s Data Science, Meta brain model, <a href="https://letsdatascience.com/news/meta-releases-universal-brain-model-for-five-brain-recording-f51afb35">link</a> &mdash; single source for check 8.</li>
+<li>The Star / Reuters, Anthropic biology lab (18 Sep 2026), <a href="https://www.thestar.com.my/tech/tech-news/2026/09/18/exclusive-anthropic-quietly-sets-up-biology-lab-as-it-ramps-ai-drug-program">link</a>.</li>
+<li>Axios, 13 Dec 2026, <a href="https://axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence">link</a>; Stocktwits on Lina Khan, <a href="https://stocktwits.com/news-articles/markets/equity/anthropic-ceo-backs-merging-ai-companies-former-ftc-commissioner-calls-it-a-bad-idea-says-last-thing-we-need-is-further-concentration-of-power/cN5FzDoR9Us">link</a>; The Decoder, Aug 2026, <a href="https://the-decoder.com/anthropic-ceo-says-ai-centralizes-by-nature-and-open-models-just-shift-power-to-whoever-owns-the-chips/">link</a>; LessWrong, <a href="https://www.lesswrong.com/posts/9CP4BPgzwffR6LwR4/dario-amodei-is-time-s-2026-person-of-the-year">link</a>.</li>
+<li>Newsquawk on Sen. Cotton&rsquo;s bill (via Semafor), <a href="https://www.newsquawk.com/headlines/us-senator-cotton-is-to-introduce-a-bill-on-thursday-directing-commerce-secretary-lutnick-to-boost-adoption-of-us-made-open-ai-models-over-chinese-rivals-semafor-reports">link</a>; IBTimes on Suleyman, <a href="https://www.ibtimes.com/microsoft-ai-ceo-warns-against-uncontrollable-models-3810364">link</a>; Latitude Media on OpenAI&rsquo;s disclosure, <a href="https://www.latitudemedia.com/news/openais-energy-disclosure-is-a-mixed-bag/">link</a>.</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude). Anthropic is discussed in this episode. As of 17 Dec 2026.</div>
+</div>
+</body>
+</html>
