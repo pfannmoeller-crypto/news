@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google&rsquo;s Kilpatrick and Johnson on faster Gemini releases and AI agents</title>
+<meta name="description" content="Two Google DeepMind staff tell a16z why they think Gemini now improves faster and what would make AI agents trustworthy; one speaker is bullish on a first AI cancer cure in 2027. Seven checks.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#1a73e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#283593; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#1a73e8 0%,#174ea6 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Podcast</div>
+  <h1>Google&rsquo;s Kilpatrick and Johnson on faster Gemini releases and AI agents</h1>
+  <p>On The a16z Show, two Google DeepMind staff explain why they think their Gemini models now improve faster, and what would make people trust an AI agent. Asked when AI will first cure a form of cancer, one speaker answers &ldquo;2027. I&rsquo;m bullish&rdquo; and another says three years. These are guesses, not findings.</p>
+  <div class="meta"><span>The a16z Show, &ldquo;Gemini&rsquo;s Post-Training VP and API Lead on How Google Accelerated Its AI Breakthroughs&rdquo;, 22 Dec 2026</span><span>Guests: Logan Kilpatrick (API lead) and Melvin Johnson (post-training VP), Google DeepMind &middot; Hosts: Anish Acharya and Alex Immerman, a16z</span><span>About 52 minutes &middot; English</span><span>As of 31 Dec 2026</span></div>
+</div>
+
+<div class="callout" id="summary"><b>In short</b> A friendly conversation between two investors from the venture capital firm a16z and two Google DeepMind people who work on Google&rsquo;s Gemini AI, about how the models are made and where AI &ldquo;agents&rdquo; (software that carries out tasks for you) are heading.
+<ul class="tight">
+<li><b>Faster loop.</b> Johnson says much of his team&rsquo;s work is trying to turn users&rsquo; impressions into measurable training goals, and that quick follow-up releases let Google fix rough edges.</li>
+<li><b>Why Google moves more slowly.</b> A guest (probably Kilpatrick) argues that with very large user numbers Google cannot change products as fast as startups.</li>
+<li><b>Writing and personality.</b> The model Gemini 4 Neon is praised for its writing. Kilpatrick says a pleasant manner is not enough if the model cannot do the job.</li>
+<li><b>Agents and trust.</b> Johnson likes the new Gemini agent; the other guest, apparently Kilpatrick, says agents right now feel like they turn life into more work. One guest calls trust the biggest factor.</li>
+<li><b>Swarms and shopping.</b> Groups of AI agents working together may tackle big problems; agents that deal with sellers will need a sort of &ldquo;trust but verify&rdquo;, one guest says.</li>
+<li><b>Science.</b> A guest hopes for major AI-enabled discoveries in 2027; one speaker answers &ldquo;2027&rdquo; to when AI first cures a form of cancer, another voice says about three years.</li>
+<li><b>What the 7 checks found:</b> 3 Mostly true, 2 Open, 1 Wrong figure (a host&rsquo;s number, lower than the company&rsquo;s published one), 1 Unverifiable.</li>
+<li><b>Other views:</b> some outside commentators question how open Google&rsquo;s Gmail and Drive will remain to rival agents, and how safe it is to hand an agent your accounts; others see ways around the rules, or think Google well placed. Cancer researchers have doubted a broader ten-year goal put forward by the chief of Anthropic, a Google rival and maker of the model used to write this piece.</li>
+</ul>
+<b>Bottom line:</b> a useful inside view of how Google says it now builds Gemini, from people with an obvious stake; the product praise is their own, and the health predictions are hopes and guesses.</div>
+
+<div class="epistemic"><b>About this piece.</b> Source: the full YouTube episode, read as a transcript. <b>Quote fidelity:</b> verbatim from the YouTube transcript, no speaker labels, attribution by context, proper nouns corrected (for example &ldquo;neon&rdquo;, &ldquo;LIA&rdquo; to Lyria); &ldquo;um&rdquo;, &ldquo;uh&rdquo; and stutters dropped. Where the speaker is uncertain we say so. <b>Checks:</b> 7 claims checked against Google documents, company and press reports and specialist commentary; the table lists all of them. <b>Not verified:</b> Google&rsquo;s internal testing and the figure of 100,000 engineers, benchmark scores, the rare-disease example, and the music model. <b>Compiler conflict:</b> written with an Anthropic model (Claude). Anthropic is a party here: its Claude models compete with Gemini, and Google is also a major Anthropic investor and chip supplier (in April 2026 Google planned to invest up to 40 billion dollars, 10 billion of it committed at once, <a href="https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/">TechCrunch</a>). Weigh our choice of outside views with that in mind. This is not investment advice. <b>As of</b> 31 Dec 2026. <b>Structure:</b> Part I explains what the speakers argue, with short checks inside; Part II gives other views; then a step back, the check table and sources.</div>
+
+<div class="navchips">
+  <a href="#summary">In short</a><a href="#p1">I &middot; What they argue</a><a href="#s1">Speed</a><a href="#s2">Writing</a><a href="#s3">Google&rsquo;s apps</a><a href="#s4">Agents</a><a href="#s5">Swarms and shopping</a><a href="#s6">Science and music</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What Kilpatrick and Johnson argue</h2><p>In the order of the conversation. The hosts ask and also give their own opinions; those are marked as theirs.</p></div>
+
+<div class="sechead" id="s1"><div class="num">1</div><h2>Critics, feedback and a faster release loop <span class="yr">0:00&ndash;6:23</span></h2></div>
+<div class="card">
+  <h3>What the critics got right</h3>
+  <p>The hosts open with Google&rsquo;s year: a long gap without a new top model, then two releases close together. Asked what critics got right, Johnson does not dismiss them. Many critics use the models, he says, and &ldquo;what they got right is their subjective feeling of why they like it and why they don&rsquo;t like it&rdquo; (1:18). Much of post-training, he says, is trying to turn such impressions into something that can be scored. In his words: &ldquo;trying to convert that subjective thing into a hill climbing target for us&rdquo; (1:18). He then asks whether a complaint also shows up in Google&rsquo;s own measurements and whether it is typical of a large group such as coders or lawyers.</p>
+  <div class="explainer"><span class="tag">Background &middot; post-training and hill climbing</span><b>Pre-training</b> is the first, very large learning phase, mostly on text. <b>Post-training</b> is the later stage that shapes how the model answers and behaves; it includes <b>reinforcement learning</b> (RL), where the model is rewarded for good results. <b>Hill climbing</b> means improving step by step against a score.</div>
+  <p>Frequent launches help, he argues, because rough edges can be fixed soon afterwards. He also says he enjoys critical videos more than praise, expecting that the cheering will move to the next company&rsquo;s model.</p>
+  <h3>Teams closer together</h3>
+  <p>Asked what changed in two years, the answer is that pre-training, post-training and RL moved closer: &ldquo;we used to operate a bit more independently of each other&rdquo; (3:12). Another speaker, apparently Kilpatrick, adds that customer feedback once waited months and now can land in the next version, which may be &ldquo;next week&rdquo;.</p>
+  <div class="explainer" id="c1"><span class="tag">Check 1 &middot; 200-plus days without a new top model, then two in 28 days &middot; C2/5</span><b>Mostly true.</b> A host puts this to Johnson as something he had said. Wikipedia&rsquo;s release table shows 236 days from Gemini 3.1 Pro (19 Feb) to 4 Argon (13 Oct), and 28 days from Argon to 4 Carbon (10 Nov). Smaller &ldquo;Flash&rdquo; models appeared in the long gap, so the count depends on what counts as a top (&ldquo;frontier&rdquo;) model. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Why Google was slower to ship products</h3>
+  <p>A host notes that Google long held much of the world&rsquo;s best AI talent yet shipped products more slowly than rivals. The reply, probably from Kilpatrick, is that Google is a front door to the internet and has a &ldquo;stewardship responsibility&rdquo;. Users of Gmail want improvements, not a reinvention: &ldquo;they don&rsquo;t want you to fundamentally rethink the experience&rdquo; (5:25). That gap, he says, is where startups find room. He also concedes: &ldquo;I don&rsquo;t think you&rsquo;ll ever see the pace of change that you see in the startup ecosystem&rdquo; (6:02), while saying that cheaper building now allows more experiments inside Google.</p>
+</div>
+
+<div class="sechead" id="s2"><div class="num">2</div><h2>Better writing, and a personality backed by ability <span class="yr">6:23&ndash;11:16</span></h2></div>
+<div class="card">
+  <h3>Writing quality</h3>
+  <p>A host says AI prose got worse after &ldquo;reasoning&rdquo; models arrived and that Neon is a breakthrough. Johnson, as far as the context shows, is modest: &ldquo;I&rsquo;d be lying if I said we knew that people would love the writing so much&rdquo; (6:43). The team did work on it, and early feedback came from staff: &ldquo;we have 100,000 engineers at Google using the models&rdquo; (7:07).</p>
+  <p>Taste differs, he says. Among his own analysts, one likes longer answers because she loves to read; another wants to scan. Google wants to serve both, and is trying to write down a &ldquo;spec framework&rdquo;, a sort of rulebook for each dimension of behaviour. He says it is hard.</p>
+  <div class="explainer"><span class="tag">Background &middot; reasoning models and Neon</span><b>Reasoning models</b> work through a problem in steps before answering. <b>Gemini 4 Neon</b> is the model Google released on 18 Nov 2026 (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google</a>), placed between Carbon (hardest long tasks) and Hydrogen (fast daily work).</div>
+  <h3>Personality needs capability</h3>
+  <p>Kilpatrick (he addresses Johnson by name) offers his own mental model, asking to be corrected if wrong: ability and manner have to meet at the right point. A pleasant model that cannot do the task is, &ldquo;for lack of a better word&rdquo;, the best &ldquo;bullshitter&rdquo;. Truthfulness and explaining what it is doing belong to the same mix.</p>
+  <p>Johnson adds that some models are strong on one &ldquo;island&rdquo;, such as software engineering, and behave differently elsewhere: &ldquo;jagged&rdquo; ability. Neon &ldquo;feels smooth to me&rdquo; (10:11) across work, family matters and coding. Kilpatrick widens the point about testers: lawyers, sales staff and others inside Google use the models daily. He thinks this internal loop is &ldquo;hard to replicate&rdquo; (11:16). These are the makers&rsquo; impressions of their own product.</p>
+</div>
+
+<div class="sechead" id="s3"><div class="num">3</div><h2>Google&rsquo;s own apps against everyone else&rsquo;s <span class="yr">11:19&ndash;15:57</span></h2></div>
+<div class="card">
+  <h3>Model and &ldquo;harness&rdquo; built together</h3>
+  <p>The hosts ask what Google&rsquo;s coding tool Antigravity has that rivals using Google&rsquo;s model do not. Kilpatrick answers that the edge is less in the programming interface than in building model and harness together, and notes that other AI labs do the same. Companies that do not train their own models get a different advantage: they can pick the best of every provider, because the lead keeps moving. He calls both good businesses.</p>
+  <div class="explainer"><span class="tag">Background &middot; harness, API, MCP</span>A <b>harness</b> is the software around a model that gives it tools, memory and rules. An <b>API</b> (application programming interface) is the doorway through which other programs use a service. <b>MCP</b> (Model Context Protocol) is a shared standard for plugging AI assistants into data and tools. Anthropic, maker of the model used to write this piece, introduced MCP.</div>
+  <h3>Gmail, Docs and Sheets</h3>
+  <p>Are there things Gemini does with Google&rsquo;s office apps that rival models do less well? Kilpatrick says integrations exist but &ldquo;those are not usually like exclusive&rdquo; (13:27), and that &ldquo;you can mostly do, you know, all of these things through public APIs or MCP&rdquo; (13:27). Google&rsquo;s own version is mainly easier to switch on.</p>
+  <div class="explainer" id="c3"><span class="tag">Check 3 &middot; outsiders can mostly do the same through public APIs or MCP &middot; C3/5</span><b>Open.</b> Outside access exists today, and Kilpatrick said &ldquo;mostly&rdquo;. But from 1 Feb 2027 Google requires external agents to use its MCP servers or command-line tool (<a href="https://developers.google.com/workspace/tools-safety">Google</a>), and one analyst reports that the published Gmail agent tools lack a new-mail alert (<a href="https://futurumgroup.com/insights/new-rules-for-google-workspace-ai-agents-change-how-developers-use-gmail/">Futurum</a>). Whether rivals stay on equal footing is disputed. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Limits, fees and data</h3>
+  <p>A host raises a new rule: agents that use Google tools such as Gmail beyond a certain limit will have to pay, after what he calls an ecosystem that was &ldquo;incredibly open&rdquo;. Kilpatrick frames it as a balance. People trust Google with their data, he says, and should be free to use it, &ldquo;but also want to be able to protect customers by default&rdquo; (14:50). Connecting an unknown service should not send your whole history to a company that does &ldquo;who knows what with it&rdquo;. He calls it &ldquo;an interesting point of tension&rdquo;. A host replies that the current period has been unusually open, and hopes openness and protection can both be had, because he feels software that works together &ldquo;is just better for everyone&rdquo; (15:57). The reply is agreement.</p>
+  <div class="explainer" id="c2"><span class="tag">Check 2 &middot; beyond a limit, agent access to Google tools will cost money &middot; C5/5</span><b>Mostly true.</b> Google&rsquo;s page shows a free tier that slows requests at its cap without charging, and a paid tier with billing from 1 Apr 2027. The host says the news came &ldquo;this week&rdquo;; Google dates the launch of the tiers to 24 Nov. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s4"><div class="num">4</div><h2>Agents for everyday life: help, noise and trust <span class="yr">16:01&ndash;27:42</span></h2></div>
+<div class="card">
+  <h3>The Gemini agent</h3>
+  <p>Johnson says this is the product form he was most excited about: one continuous text thread that acts before you ask. In his example it reminds him in the morning of an appointment, the commute and a QR code sent by e-mail. He corrects it by texting back, and it learns what is worth interrupting him for. He thinks even his parents would adopt it, because texting is familiar.</p>
+  <h3>More help, or more work?</h3>
+  <p>The other guest, apparently Kilpatrick, is more cautious. He says he uses all the products and that they are great, but &ldquo;it does feel like inning one still of this&rdquo; (17:43), meaning a very early stage. He reports a remark that such products tend to turn private life into work, and agrees: &ldquo;right now it feels like the agents are just turning your life into more work&rdquo; (19:12). Running his own life now feels like &ldquo;a second part-time job&rdquo;. His ideal is an agent that at some point says to ignore things and go to dinner.</p>
+  <div class="explainer"><span class="tag">Background &middot; agent and proactivity</span>An <b>agent</b> is AI that does things, such as sorting mail or booking, not only answering. <b>Proactive</b> means it acts or alerts you unasked. The Gemini agent began rolling out on 14 Dec 2026 in the United States, Canada, Australia and South Korea (<a href="https://www.thurrott.com/a-i/344868/google-launches-consumer-focused-gemini-agent-in-select-markets">Thurrott</a>).</div>
+  <h3>Why trust matters</h3>
+  <p>A guest names trust as the biggest factor and thinks that in 2027 people will move towards the products and companies they trust. He adds that the moment when a product first impresses you is arriving faster, and gives the example of finding forgotten subscriptions. He says non-Google products have already given him such moments.</p>
+  <p>A host argues that Google starts strong because it may already hold people&rsquo;s card details, and compares this with the newcomer Instinct. Another host remark defines trust in product terms: an agent that can safely presume what you want, provided it is right. An agent announcing that it has refinanced your mortgage sounds &ldquo;terrifying&rdquo;, the speaker says, but he asks listeners to imagine the trust and correctness that would make it possible.</p>
+  <div class="explainer" id="c4"><span class="tag">Check 4 &middot; host: 30&ndash;35% of Instinct users gave card details within 3 weeks &middot; C3/5</span><b>Wrong figure.</b> Instinct&rsquo;s own published figure is about 40% after three weeks (<a href="https://sacra.com/c/instinct/">Sacra</a>; founder Noah Shinn said &ldquo;nearly 40%&rdquo; as relayed by <a href="https://benzatine.com/news-room/trust-in-ai-a-new-era-of-financial-assistance-unfolds">Benzatine</a>). The host&rsquo;s number is lower than the company&rsquo;s, so the slip does not flatter it. Neither is an independent audit. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>One agent or many?</h3>
+  <p>Asked whether one general agent will rule, a guest first cautions that predictions of specialisation have been wrong before, as models kept improving. A host objects that the difference may be temperament rather than ability: bold for a social planner, cautious for a financial one. A guest agrees, possibly with one model underneath and different settings around it. Another says he already uses many narrow agents, because mixing all roles into one memory would &ldquo;pollute the context&rdquo;. He expects many specialised products, though general agents will squeeze them somewhat. One phrase from the exchange: some agents should maximise productivity, others experience.</p>
+  <h3>Reaching people who do not pay</h3>
+  <p>A host says that only 6% of US households pay for an AI subscription, and says access to the best models therefore does not seem that important to people. The reply in the conversation is that perhaps it has just not been packaged right, in familiar forms such as text or e-mail.</p>
+  <div class="explainer" id="c5"><span class="tag">Check 5 &middot; host: 6% of US households pay for AI &middot; C3/5</span><b>Mostly true.</b> a16z&rsquo;s own chart, using PNC bank payment data, gave 6.1% at the end of November 2026 (<a href="https://dealroom.co/news/183877-paid-us-consumer-ai-doubles-to-6-1-of-households-in-2026/">Dealroom</a>). Bank of America&rsquo;s customer data showed about 3% in March (<a href="https://institute.bankofamerica.com/economic-insights/consumer-ai-usage.html">Bank of America Institute</a>); different samples and dates. <a href="#score">&uarr; Checks at a glance</a></div>
+</div>
+
+<div class="sechead" id="s5"><div class="num">5</div><h2>Agent swarms, shopping and selling intelligence <span class="yr">27:47&ndash;38:40</span></h2></div>
+<div class="card">
+  <h3>How swarms work</h3>
+  <p>Johnson explains that a swarm differs from one boss agent with helpers: the agents are more like peers, talk to each other, probably keep a shared task log and &ldquo;lock&rdquo; tasks so work is not done twice. The model team tries to teach delegation and communication. Kilpatrick expects that much of this may move inside the model itself, though some cases will stay outside it. How hard a system tries depends on a trade-off between cost, quality and latency (waiting time), and Johnson imagines a user dial for it.</p>
+  <p>Why is this not built in already? Kilpatrick suggests that very long tasks, such as building a whole video game, are hard and costly to check during training. Johnson agrees the learning loop is slower: they find out after a model is built how good it is at swarming and plan for the next one, though he expects the pace of progress to help.</p>
+  <h3>Agents that negotiate</h3>
+  <p>A host suggests thinking of swarms as economies rather than teams, since good results can come from parties acting against each other. A voice in the discussion says agents should learn to negotiate and to disagree, because today they tend to answer &ldquo;you&rsquo;re absolutely right&rdquo;. (Our background remark: users have <a href="https://github.com/anthropics/claude-code/issues/3382">complained of the same habit</a> in Claude, made by Anthropic.) A host describes a portfolio founder whose agents, one per car buyer, compete and cooperate.</p>
+  <h3>Shopping and business model</h3>
+  <p>Should sellers be able to pay to steer your agent? A guest says sellers should be able to supply information, and the agent should decide in your interest. He warns that &ldquo;there&rsquo;s a bunch of nefarious things that can also happen&rdquo; (35:28), so agents need to &ldquo;trust but verify&rdquo;. A host adds that free services must earn money somehow, through referral fees or a cut of sales.</p>
+  <p>On how Alphabet&rsquo;s business will change, a guest, probably Kilpatrick, expects &ldquo;selling intelligence&rdquo; to grow, from selling raw computing on Google&rsquo;s own AI chips to selling AI output by volume to selling finished results. Google is well placed, in his view, because it owns the &ldquo;full stack&rdquo;.</p>
+  <div class="explainer"><span class="tag">Background &middot; TPU, token, full stack</span>A <b>TPU</b> (tensor processing unit) is Google&rsquo;s own AI chip. A <b>token</b> is the small piece of text by which AI use is billed. <b>Full stack</b> means owning every layer: chips, data centres, models and apps.</div>
+</div>
+
+<div class="sechead" id="s6"><div class="num">6</div><h2>Science, health and creative tools <span class="yr">39:00&ndash;52:16</span></h2></div>
+<div class="card">
+  <h3>Discovery as the next goal</h3>
+  <p>Johnson says science is very important to Google and that the Gemini team now works much more closely with the science groups at Google DeepMind, whose tools include AlphaFold (predicting the shape of proteins) and AlphaGenome (reading genetic code). Kilpatrick adds that the scientists are serious people and less inclined to tell grand stories. He hopes that 2027 brings major AI-enabled discoveries from Google or a partner, and that by 2028 a student somewhere with few resources might make one. He puts it as his hope and belief (&ldquo;maybe&rdquo;, &ldquo;I think&rdquo;).</p>
+  <h3>Cancer and rare diseases</h3>
+  <p>A host asks when AI will first cure a form of cancer. One answer is &ldquo;2027. I&rsquo;m bullish&rdquo; (42:12); another voice, apparently the other guest, says &ldquo;I want to say three years&rdquo; (42:34). A guest adds that even with cures, smoking and drinking would still cost quality of life.</p>
+  <div class="explainer" id="c7"><span class="tag">Check 7 &middot; a first form of cancer cured by AI in 2027, or within about three years &middot; C3/5</span><b>Open.</b> A forecast, and the episode does not define &ldquo;cured&rdquo;. Cancer researchers quoted by <a href="https://www.inc.com/lucia-auerbach/anthropic-ceo-cancer-will-be-relic-10-years-researchers-missing-factor/91436749">Inc.</a> called even a ten-year goal for ending cancer, a broader claim from Anthropic&rsquo;s chief Dario Amodei, a stretch or overstatement. <a href="#score">&uarr; Checks at a glance</a></div>
+  <p>Johnson then points to rare diseases. Models, he says, are getting good at naming conditions that affect perhaps one person in a million, sparing families a long tour of specialists. A doctor could then order a drug made for that single patient (&ldquo;N of one&rdquo;), with the model helping again. He says &ldquo;we&rsquo;re already getting there&rdquo;. A speaker, apparently a guest, remembers that on a related test the score was in single digits six months ago and is now about 80%.</p>
+  <div class="explainer" id="c6"><span class="tag">Check 6 &middot; from memory, a test score rose from single digits to about 80% in six months &middot; C &ndash;</span><b>Unverifiable.</b> The speaker says &ldquo;I think I remember&rdquo; and no test is named. A test score would also not show how often real patients are diagnosed correctly. <a href="#score">&uarr; Checks at a glance</a></div>
+  <h3>Music and video as instruments</h3>
+  <p>Google&rsquo;s music model Lyria 4 is described as built for collaboration. Kilpatrick says typing one request for a whole song is less interesting than using the model inside an artist&rsquo;s own process, with an agent also handling cover art through Google&rsquo;s image model Nano Banana. He expects both: casual users asking their personal agent, professionals using specialist tools. A guest, probably Kilpatrick, notes that games are where many developers combine these media models.</p>
+  <h3>Wish list for 2027</h3>
+  <p>The hopes are &ldquo;more intelligence&rdquo;, faster and cheaper. Johnson, apparently, names health and the trust it requires, a higher bar than coding. Kilpatrick wants Google to stay at the front for a long stretch instead of &ldquo;trying to play catch-up&rdquo; (51:37). He says Google has been moving back and forth between the front and catching up, and that his team will do even cooler things from a position of strength.</p>
+</div>
+
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>Commentators on the same questions. None of them was found responding to this episode.</p></div>
+<div class="card">
+  <h3>How does Neon compare?</h3>
+  <p><b>Company figures.</b> Google says Neon can keep up with Claude Opus 5.5 from Anthropic (a party, see above) and GPT-6.2 Sol at lower cost, though on some tests it trails Opus 5.5. <a href="https://digitaltrends.com/computing/google-says-gemini-4-neon-can-hang-with-claude-opus-5-5-and-gpt-6-2-sol-for-less">Digital Trends</a> stresses that these are Google&rsquo;s own benchmarks and that independent tests may differ. Google chief executive Sundar Pichai said use of the Gemini app hit all-time highs after the launch (<a href="https://www.siliconreport.com/pichai-says-gemini-usage-hit-all-time-highs-after-gemini-4-neon">Silicon Report</a>), also a company figure.</p>
+  <h3>Should an agent hold your accounts?</h3>
+  <p><b>Doubts.</b> Alexander Maxham of <a href="https://www.androidheadlines.com/2026/12/googles-free-gemini-agent-wants-my-inbox-my-passwords-and-google-pay.html">Android Headlines</a> (15 Dec) finds the amount of access &ldquo;a bit scary&rdquo; and reports Google&rsquo;s own statement that not every hidden-instruction attack (malicious text in a mail or web page that steers the agent) will be caught. As general background, this is a known weakness of AI agents, Anthropic&rsquo;s included. <b>The case for Google.</b> Daniel Bader of <a href="https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/">9to5Google</a> argues Google may win simply because it is already everywhere, even if its agent is not the best; his own picks are others, among them Claude Duet from Anthropic (a party).</p>
+  <h3>Open doors or walled garden?</h3>
+  <p><b>Critics.</b> Andrew Amann, chief executive of the software firm NineTwoThree, warns that platforms are &ldquo;turning into moats&rdquo;; the report notes that Google&rsquo;s documents support only part of his reading. Serge Kruppa of the translation company DeepL says the Gmail MCP server was too restrictive for his own use. <b>Counterpoint.</b> Osano founder Arlo Gilbert says there are many ways around the rules (all via <a href="https://ppc.land/google-forces-outside-ai-agents-onto-its-workspace-servers-from-february-1/">PPC Land</a>). <b>In between.</b> Vikram Rathnam of the Futurum Group thinks separate rules for agents are right, but that honest developers who label their agents may end up worse off. The rules they discuss affect rivals of Gemini, Anthropic&rsquo;s Claude among them.</p>
+  <h3>How soon could AI beat cancer?</h3>
+  <p><b>Optimists.</b> Anthropic&rsquo;s chief Amodei (a party) has said AI could make cancer and other diseases &ldquo;relics of the past&rdquo; within less than a decade. <b>Sceptics.</b> Olivier Elemento (Weill Cornell) calls that a stretch, Jia Wu (MD Anderson) an overstatement, and Ravi Parikh (Emory) notes that cancer is more than 200 diseases (<a href="https://www.inc.com/lucia-auerbach/anthropic-ceo-cancer-will-be-relic-10-years-researchers-missing-factor/91436749">Inc.</a>, 19 Nov). AI critic <a href="https://garymarcus.substack.com/p/no-dario-amodei-we-will-not-be-curing">Gary Marcus</a> argued in August that clinical trials cannot be skipped. They answered Anthropic&rsquo;s chief, not these guests; curing one form of cancer is a narrower target than ending cancer.</p>
+</div>
+
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card">
+  <p><b>What holds.</b> The release gap, the new paid access tiers and the small share of paying US households are broadly as described, and the guests voice real doubts about their own field: agents that create work, ways shopping agents could be abused, Google&rsquo;s catch-up phases.</p>
+  <p><b>Which way errors lean.</b> Too few checks to show a lean. The one wrong number, a host&rsquo;s, was lower than the company&rsquo;s own claim. The open points concern how open Google stays and how fast medicine moves.</p>
+  <p><b>Interests.</b> Both guests work for Google, which sells the products discussed. A host says Kilpatrick has invested in the coding companies Cursor and Cognition and that a16z partners with both; a host also mentions an a16z investment in a company started by a founder linked to the car seller Kavak. The show notes say a16z may hold investments in companies discussed. The compiler&rsquo;s maker, Anthropic, competes with Google and receives investment from it.</p>
+</div>
+
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>200-plus days without a new top model, then two in 28 days</td><td>Mostly true</td><td>2/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>Beyond a limit, agent access to Google tools will cost money (host)</td><td>Mostly true</td><td>5/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Outsiders can mostly do the same through public APIs or MCP</td><td>Open</td><td>3/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>30&ndash;35% of Instinct users gave card details within 3 weeks (host)</td><td>Wrong figure</td><td>3/5</td></tr>
+<tr><td><a href="#c5">5</a></td><td>6% of US households pay for an AI subscription (host)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>From memory: a test score rose from single digits to about 80% in six months</td><td>Unverifiable</td><td>&ndash;</td></tr>
+<tr><td><a href="#c7">7</a></td><td>A first form of cancer cured by AI in 2027, or within about three years (forecast)</td><td>Open</td><td>3/5</td></tr>
+</table>
+<p class="sub">C is a confidence score for the evidence: 5 primary source, 4 two independent sources, 3 one credible source, 2 aggregator only, &ndash; none.</p>
+</div>
+
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li>Episode: <a href="https://www.youtube.com/watch?v=6XL5RtYNyTc">The a16z Show</a>, 22 Dec 2026 (single source for all quotes).</li>
+<li>Check 1: <a href="https://en.wikipedia.org/wiki/Gemini_(language_model)">Wikipedia, Gemini release table</a> (aggregator, single source).</li>
+<li>Checks 2 and 3: <a href="https://developers.google.com/workspace/tools-safety">Google Workspace, agent tools and APIs</a> (primary); <a href="https://futurumgroup.com/insights/new-rules-for-google-workspace-ai-agents-change-how-developers-use-gmail/">Futurum Group, 2 Dec 2026</a>; <a href="https://ppc.land/google-forces-outside-ai-agents-onto-its-workspace-servers-from-february-1/">PPC Land, 16 Dec 2026</a>.</li>
+<li>Check 4: <a href="https://sacra.com/c/instinct/">Sacra</a> and <a href="https://benzatine.com/news-room/trust-in-ai-a-new-era-of-financial-assistance-unfolds">Benzatine, citing Business Insider</a> (both relay the company&rsquo;s own figure).</li>
+<li>Check 5: <a href="https://dealroom.co/news/183877-paid-us-consumer-ai-doubles-to-6-1-of-households-in-2026/">Dealroom on a16z and PNC data</a>; <a href="https://institute.bankofamerica.com/economic-insights/consumer-ai-usage.html">Bank of America Institute</a>.</li>
+<li>Check 7: <a href="https://www.inc.com/lucia-auerbach/anthropic-ceo-cancer-will-be-relic-10-years-researchers-missing-factor/91436749">Inc., 19 Nov 2026</a> (single source for the researchers&rsquo; comments); <a href="https://garymarcus.substack.com/p/no-dario-amodei-we-will-not-be-curing">Gary Marcus, 17 Aug 2026</a>.</li>
+<li>Context: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google on Neon</a>; <a href="https://www.thurrott.com/a-i/344868/google-launches-consumer-focused-gemini-agent-in-select-markets">Thurrott on the agent launch</a>; <a href="https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/">TechCrunch on Google and Anthropic</a>; Part II links above.</li>
+</ul></div>
+
+<div class="foot">Written with an Anthropic model (Claude). Not investment advice. As of 31 Dec 2026.</div>
+</div>
+</body>
+</html>

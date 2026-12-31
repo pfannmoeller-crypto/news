@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* webzeitung width + mobile overrides */
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  table[width]{width:100%!important}
+  td,th{word-break:break-word}
+  body{-webkit-text-size-adjust:100%}
+}
+.wz-back{position:fixed;bottom:16px;right:16px;z-index:9999;background:#202124;color:#fff;
+  text-decoration:none;font:500 14px Roboto,Arial,sans-serif;padding:10px 18px;border-radius:24px;
+  opacity:.92}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levine on robots, big AI labs and the data problem</title>
+<meta name="description" content="Sergey Levine, co-founder of a robotics model company, tells Dwarkesh Patel why he thinks data from real physical work matters. What he argues, and what we could check.">
+<meta name="wz-icon" content="idea">
+<meta name="wz-color" content="#1565c0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1a73e8; --blue-d:#174ea6; --green:#188038; --red:#c5221f; --amber:#f29900;
+    --accent:#1565c0; --grey-900:#202124; --grey-700:#3c4043; --grey-600:#5f6368;
+    --grey-300:#dadce0; --grey-100:#f1f3f4; --grey-50:#f8f9fa; --white:#fff;
+    --shadow-1:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-2:0 1px 3px 0 rgba(60,64,67,.30),0 4px 8px 3px rgba(60,64,67,.15);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--grey-100);
+       font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       color:var(--grey-900);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 72px}
+  h1,h2,h3,h4{font-family:'Google Sans','Roboto',sans-serif;font-weight:500;letter-spacing:-.2px}
+
+  .hero{background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%);
+        color:#fff;padding:44px 30px 34px;border-radius:20px;box-shadow:var(--shadow-2);
+        margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;
+          font-weight:500;margin-bottom:12px}
+  .hero h1{font-size:30px;line-height:1.24;margin:0 0 16px;color:#fff;font-weight:700}
+  .hero p{font-size:16px;line-height:1.6;margin:0;opacity:.95;max-width:66ch}
+  .hero .meta{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.28);
+              font-size:13px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  .epistemic{background:var(--white);border:1px solid var(--grey-300);border-radius:12px;
+             padding:13px 18px;margin-bottom:12px;font-size:13.5px;color:var(--grey-600);
+             line-height:1.6}
+  .epistemic b{color:var(--grey-700);font-weight:500}
+
+  .navchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .navchips a{background:var(--white);border:1px solid var(--grey-300);border-radius:20px;
+              padding:7px 16px;font-size:13.5px;font-weight:500;color:var(--grey-700);
+              font-family:'Google Sans',sans-serif}
+  .navchips a:hover{background:var(--grey-50);text-decoration:none}
+
+  .card{background:var(--white);border-radius:14px;box-shadow:var(--shadow-1);
+        padding:26px 28px;margin-bottom:18px}
+  .card h2{font-size:22px;margin:0 0 6px;color:var(--grey-900)}
+  .card h3{font-size:17.5px;margin:30px 0 8px;color:var(--grey-900)}
+  .card h3:first-of-type{margin-top:14px}
+  .card p{margin:0 0 14px;font-size:15.5px;color:var(--grey-700)}
+  .sub{font-size:13.5px;color:var(--grey-600);margin:0 0 18px}
+  .yr{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11.5px;
+      background:var(--grey-100);color:var(--grey-600);border-radius:6px;padding:2px 8px;
+      margin-left:8px;vertical-align:middle;font-weight:500}
+
+  .sechead{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+  .sechead .num{background:var(--accent);color:#fff;width:30px;height:30px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+       font-family:'Google Sans',sans-serif;flex:0 0 30px}
+  .sechead h2{font-size:21px;margin:0;color:var(--grey-900)}
+
+  .partband{background:var(--white);border:1px solid var(--grey-300);border-left:5px solid var(--accent);
+            border-radius:12px;padding:14px 18px;margin:34px 0 8px}
+  .partband .pl{font-family:'Google Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+            text-transform:uppercase;color:var(--accent)}
+  .partband h2{font-size:22px;margin:2px 0 4px;color:var(--grey-900)}
+  .partband p{margin:0;font-size:13.5px;color:var(--grey-600)}
+
+  .quote{border-left:3px solid var(--accent);background:var(--grey-50);border-radius:0 10px 10px 0;
+         padding:12px 18px;margin:0 0 12px;font-size:15px;color:var(--grey-700);font-style:italic}
+  .quote b{font-style:normal;color:var(--grey-900);font-weight:500}
+
+  .explainer{background:#f6f9ff;border:1px solid #d3e0f5;border-radius:10px;padding:13px 17px;margin:14px 0;
+             font-size:14px;line-height:1.6;color:var(--grey-700)}
+  .explainer .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+             text-transform:uppercase;display:block;margin-bottom:4px;color:var(--blue-d)}
+  .explainer b{color:var(--grey-900);font-weight:500}
+
+  .dialogue{border:1px solid var(--grey-300);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--white);
+            font-size:14.5px;color:var(--grey-700);line-height:1.6}
+  .dialogue .tag{font-family:'Google Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;
+            text-transform:uppercase;display:block;margin-bottom:4px;color:var(--grey-600)}
+  .dialogue b{color:var(--grey-900);font-weight:500}
+
+  .hedge{font-size:13.5px;color:var(--grey-600);font-style:italic;margin:8px 0 14px}
+
+  .camp{border:1px solid var(--grey-300);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--white)}
+  .camp h3{margin:0 0 4px !important;font-size:16.5px}
+  .camp .who{font-size:13.5px;color:var(--grey-900);margin:0 0 8px}
+  .camp p{font-size:15px;margin:0 0 10px}
+  .camp .diff{font-size:14px;color:var(--grey-600);margin:0}
+  .camp .diff b{color:var(--grey-900);font-weight:500}
+  .gtag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;color:var(--grey-600);
+        background:var(--grey-100);border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+        white-space:normal}
+
+  .callout{background:#fef7e0;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;
+           padding:15px 18px;margin:16px 0;font-size:14.5px;color:#5c4200}
+  .callout.violet{background:#e8eaf6;border-left-color:var(--accent);color:#1a237e}
+  .callout b{font-weight:700}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+  th{text-align:left;background:var(--grey-50);color:var(--grey-700);font-weight:500;
+     padding:8px 10px;border-bottom:2px solid var(--grey-300);font-family:'Google Sans',sans-serif;
+     font-size:12.5px}
+  td{padding:8px 10px;border-bottom:1px solid var(--grey-300);color:var(--grey-700);
+     vertical-align:top}
+  td b{color:var(--grey-900);font-weight:500}
+
+  ul.tight{margin:6px 0 14px;padding-left:20px}
+  ul.tight li{margin-bottom:8px;font-size:15px;color:var(--grey-700)}
+  ul.tight li b{color:var(--grey-900);font-weight:500}
+
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .foot{text-align:center;font-size:12.5px;color:var(--grey-600);padding:26px 10px 0;line-height:1.8}
+
+  @media (max-width:600px){
+    .hero{padding:28px 20px 24px;border-radius:14px}
+    .hero h1{font-size:24px}
+    .card{padding:20px 18px}
+    .wrap{padding:10px 10px 48px}
+  }
+</style>
+</head>
+<body>
+<a class="wz-back" href="../index.html">&#8962; Home</a>
+<div class="wrap">
+<div class="hero">
+  <div class="kicker">Research &middot; Short read &middot; Podcast</div>
+  <h1>Levine on robots, big AI labs and the data problem</h1>
+  <p>Will the large AI labs take over robot software? In a 71-minute conversation, Sergey Levine argues that, on the whole, data has driven AI progress more than algorithms, and that robots need experience of the real job. He gives only rough, hedged timelines. He co-founded Physical Intelligence, a robotics model company.</p>
+  <div class="meta"><span>Dwarkesh Podcast, &ldquo;Are the big labs about to eat robotics?&rdquo; (YouTube title), 22 Dec 2026 (date from dwarkesh.com)</span><span>Host: Dwarkesh Patel &middot; Guest: Sergey Levine, UC Berkeley and Physical Intelligence</span><span>About 71 minutes &middot; English</span><span>As of 31 Dec 2026</span></div>
+</div>
+<div class="callout" id="summary"><b>In short</b> A podcast interview about whether general AI from the big labs will soon handle robots too, or whether robotics needs something of its own.
+<ul class="tight">
+<li><b>Data first.</b> Levine thinks that, on the whole, recent AI progress came more from data than from new methods, though methods advanced too. He thinks a system that learns how to learn is possible, but it needs to really understand the world it acts in.</li>
+<li><b>Simulation is useful but, in his view, not enough.</b> Training has to aim at the real task, not at something that merely looks right.</li>
+<li><b>No secret weapon claimed.</b> He says he sees no reason other companies cannot do what his does. What he thinks sets robotics apart from other AI fields is that robots at work could feed data back into the models.</li>
+<li><b>Timing is uncertain.</b> He repeats a rough &ldquo;single digits&rdquo; of years for practically usable robots. He thinks assembling IKEA furniture is plausible within a year, with many conditions, and cleaning a used holiday flat much later.</li>
+<li><b>Jobs.</b> The host expects most people to lose their jobs once machines can do everything, but thinks automation is still good and that with democracy and redistribution everyone could be better off. Levine calls the point valid and says the risk should be discussed openly, but argues that an imagined end state says little about how things will actually unfold.</li>
+<li><b>Checks:</b> of 7 claims, 3 are mostly true, 1 has a wrong figure (the host&rsquo;s &ldquo;almost all&rdquo; robotics equipment from China; China&rsquo;s share of industrial robot production, one part of that equipment, is 54 percent), 2 cannot be verified (the company&rsquo;s own progress figures, and the host&rsquo;s $200 billion of cash for Anthropic, where the last reported figure is $131.8 billion) and 1 is an open forecast.</li>
+<li><b>Other views:</b> researchers at OpenAI reportedly believe general models can control robots directly; several robotics researchers, as reported second-hand, say that is not solved; experts differ on which data will matter most.</li>
+</ul>
+<b>Bottom line:</b> Levine does not predict who wins. He argues that what matters is getting the right data from real physical action, that other companies can pursue this too, and that the most money does not always produce the better solution. He has a commercial stake in the question, and much of the timing is, by his own account, unknown.</div>
+<div class="epistemic"><b>About this piece.</b> Source: the full YouTube episode, read as a transcript. <b>Title and date:</b> YouTube calls the episode &ldquo;Are the big labs about to eat robotics?&rdquo;. The host&rsquo;s own episode page (<a href="https://dwarkesh.com/p/sergey-levine-2">dwarkesh.com</a>) gives it another title, &ldquo;Sergey Levine - Will we unlock general-purpose robotics in 2027?&rdquo;, and the date used here, 22 Dec 2026. The year in that title should not be read as Levine&rsquo;s forecast: in the conversation he does not name 2027 for general-purpose robotics, only a rough &ldquo;single digits&rdquo; of years for practically usable robots. <b>Interests:</b> Levine co-founded Physical Intelligence, a robotics model company. <b>Quote fidelity:</b> verbatim from the YouTube transcript, no speaker labels, attribution by context, proper nouns corrected. <b>Checks:</b> 7 claims, against company filings, an industry federation, press and secondary reports and summaries of a study. <b>Not verified:</b> the company&rsquo;s test results themselves, the GDPval score mentioned by the host, the OpenAI agent the captions call Skydive, the original 1963 paper, and the Fortune and The Information reports, which we saw only second-hand. <b>Compiler conflict:</b> written with an Anthropic model (Claude). Anthropic is a party: it is one of the labs discussed, the host cites its cash and its model Claude, and The Information reportedly wrote of early talks about Anthropic buying Levine&rsquo;s company (seen by us only in a secondary post; unconfirmed). <b>As of</b> 31 Dec 2026. <b>Structure:</b> Part I, the conversation, is the bulk of the text; checks sit as small notes inside it; other views follow in Part II.</div>
+<div class="navchips">
+  <a href="#summary">In short</a><a href="#p1">I &middot; What Levine argues</a><a href="#s1">Data</a><a href="#s2">Simulation</a><a href="#s3">Labs and China</a><a href="#s4">Timelines</a><a href="#s5">Jobs</a><a href="#s6">What comes next</a><a href="#p2">II &middot; Other views</a><a href="#step">Stepping back</a><a href="#score">Checks at a glance</a><a href="#src">Sources</a>
+</div>
+<div class="partband" id="p1"><div class="pl">Part I</div><h2>What Levine argues</h2><p>His case in the order of the conversation, with the host&rsquo;s objections and background on the terms.</p></div>
+<div class="sechead" id="s1"><div class="num">1</div><h2>Robotics is above all a data problem, in Levine&rsquo;s view <span class="yr">0:00&ndash;4:06</span></h2></div>
+<div class="card">
+
+<h3>The question the host opens with</h3>
+<p>Dwarkesh Patel introduces Sergey Levine as a professor at UC Berkeley and &ldquo;one of the co-founders of Physical Intelligence, which is a robotics model company&rdquo; (0:00). His question: will robot software end up as a by-product of what the large AI labs already build? He sketches one route. If an AI became very good at AI research, it might invent methods that let a system learn to steer a new robot within hours or days, as a person can.</p>
+<div class="explainer"><span class="tag">Background &middot; robotics foundation model</span>A &ldquo;foundation model&rdquo; is a large, general AI model that many applications are built on. A robotics one takes in camera images and instructions and puts out movements, ideally for many tasks and many kinds of robot.</div>
+<p>Levine answers that it depends on whether AI is mainly a matter of better algorithms (the learning recipe) or of data (the examples learned from). His reading of the last 5 to 10 years, &ldquo;on the whole&rdquo;: &ldquo;a lot of the capabilities are driven more by data than they are by algorithms&rdquo; (1:39). He grants that algorithms have progressed too.</p>
+<p>The reason he gives: a method beats guessing only because it already knows something about its field. Language is plentiful, pictures took more work, and maths and computer code are easy because practice material can be generated automatically. Writing that does not sound machine-made is harder, because you have to see how people react. This unevenness is what people call a &ldquo;jagged frontier&rdquo;: very strong in some places, weak in others.</p>
+<h3>Learning to learn still needs knowledge of the world</h3>
+<p>Levine does not rule out the host&rsquo;s idea. A powerful system that learns how to learn is possible, he says (&ldquo;I think you can have that system&rdquo;, 3:40), but it &ldquo;needs to really understand the universe that it&rsquo;s in&rdquo; (3:48). That understanding, in turn, comes from lots of data. The host replies that coding assistants already do things far from anything in their training material, so the open point is how far such transfer reaches.</p>
+</div>
+<div class="sechead" id="s2"><div class="num">2</div><h2>Simulation helps, but the target has to be the real job <span class="yr">4:06&ndash;10:18</span></h2></div>
+<div class="card">
+
+<h3>The host&rsquo;s case for simulation</h3>
+<p>Patel argues that AI models have become strikingly good at building simulations and games. If they could rebuild a video of the real world as code, including contact and bending, robots could practise there and need only slight adjustment afterwards. He calls this possible &ldquo;at least theoretically&rdquo; and says it might still not match reality.</p>
+<div class="explainer"><span class="tag">Background &middot; sim-to-real gap</span>A robot that practises in a computer world meets small differences in the real one: friction, weight, lighting. The drop in performance is called the gap between simulation and reality.</div>
+<h3>Levine&rsquo;s lesson from chatbots</h3>
+<p>Levine agrees that simulation will be &ldquo;tremendously useful for a lot of robotics problems&rdquo; (5:53), then names a catch. Early chat assistants were tuned on whether people liked the answer. That was a really good idea, he says, but it sometimes produced text that looked convincing and was completely wrong. Things improved, he says, when models were increasingly rewarded for results, such as code that actually runs.</p>
+<div class="explainer"><span class="tag">Background &middot; reinforcement learning, RLHF and verifiers</span>Reinforcement learning (RL) means learning by trial and reward. With RLHF (reinforcement learning from human feedback) the reward comes from people&rsquo;s ratings. With a &ldquo;verifier&rdquo; it comes from an automatic test: did the program run, is the maths correct?</div>
+<p>For a robot the consequence is that it &ldquo;really needs to do that thing in the situation that it&rsquo;s situated in&rdquo; (7:16). Simulation is not uniquely hard here, he says: an overly contrived laboratory causes the same problem. The better the learner, the more effectively it pursues whatever target it is given, so the target has to be right. Plausible-looking practice worlds &ldquo;can be a part of the solution. But I think there&rsquo;s more that&rsquo;s needed&rdquo; (7:51).</p>
+<p>The host pushes back: much of today&rsquo;s training already happens in artificial practice environments, and the results carry over to real users. Levine replies that the interaction with users is probably exactly where models are still roughest. They have read a great deal about people, yet do not intuit what a user wants as well as one would expect. Areas where results are easy to verify have advanced much faster than free writing or assistants.</p>
+</div>
+<div class="sechead" id="s3"><div class="num">3</div><h2>The labs, his company, and who gets the robot data <span class="yr">10:26&ndash;21:21</span></h2></div>
+<div class="card">
+
+<h3>What would make Physical Intelligence different</h3>
+<p>Patel notes that labs &ldquo;like OpenAI, Anthropic, et cetera, are spinning up robotics teams&rdquo; (10:26) and asks what Levine&rsquo;s company does differently.</p>
+<div class="explainer" id="c1"><span class="tag">Check 1 &middot; large labs are building up robotics &middot; C 3/5</span><b>Mostly true.</b> Anthropic&rsquo;s stock-market filing says it is extending its model Claude into robotics. OpenAI folded its separate robotics team into other departments in mid-November 2026; it called this not a retreat, and a hiring count of 27 November still showed robotics staff and open posts (<a href="https://aiweekly.co/alerts/openai-folds-robotics-team-into-main-research-and-applied-orgs">AI Weekly</a>, <a href="https://nextsignalprediction.substack.com/p/talent-is-the-earlier-signal-openai">Next Signal</a>). <a href="#score">&uarr; Checks at a glance</a></div>
+<p>Levine does not claim a secret. Most people who work on such models would probably agree that data matters, he says, and he sees no reason other companies cannot do what his does; the task is to focus on it and execute well. One thing that does set robotics apart from other AI fields, in his view, is that experience from robots already at work could become far more plentiful than other sources. Web pictures and human driving exist already; robot experience mostly does not. That leaves room for a &ldquo;self-improvement loop&rdquo;.</p>
+<div class="explainer"><span class="tag">Background &middot; data flywheel</span>Robots do work, the recordings improve the model, the better model gets more robots hired, which yields more recordings.</div>
+<h3>Money and China</h3>
+<p>The host asks whether whoever can build the most robots, or collect their data, will win. He says almost all robotics equipment is made in China and that Anthropic is &ldquo;sitting on $200 billion of cash&rdquo;.</p>
+<div class="explainer" id="c2"><span class="tag">Check 2 &middot; host: almost all robotics equipment is made in China &middot; C 5/5</span><b>Wrong figure.</b> The International Federation of Robotics (IFR) puts China&rsquo;s share of global industrial robot production at 54 percent (<a href="https://ifr.org/img/worldrobotics/Editorial_WR_2026_-_Industrial_Robots.pdf">IFR editorial 2026</a>). China is by far the largest market, with about 59 percent of new installations. The IFR figure does not cover all &ldquo;robotics equipment&rdquo;; for humanoids one outside estimate is about 80 percent of 2025 shipments by Chinese firms. <a href="#score">&uarr; Checks at a glance</a></div>
+<div class="explainer" id="c3"><span class="tag">Check 3 &middot; host: Anthropic has $200 billion of cash &middot; C 3/5</span><b>Unverifiable.</b> No reported balance we found reaches this. Anthropic showed $131.8 billion in cash and short-term investments at 30 September 2026 (<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm">SEC filing</a>). Adding the estimated proceeds of about $104.8 billion from its later share sale gives about $232 billion, but that is a calculation on the September figure, not a balance anyone has reported (<a href="https://fourweekmba.com/ai-anthropics-ipo-cash-could-earn-9-9b-a-year-in-t-bills/">FourWeekMBA</a>). <a href="#score">&uarr; Checks at a glance</a></div>
+<p>Levine agrees robotics is partly an industrial problem, but one &ldquo;very deeply tied to the underlying tech&rdquo; (12:54), and the richest does not always win. He also expects many robot shapes, not one mechanical person, much as computers come as desktops, laptops and phones. Computing took off, he says, when hardware and software could be developed separately, joined by an operating system. For robots he sees &ldquo;this intelligence layer&rdquo; in that role.</p>
+<p>Patel suggests a business: a warehouse gets 10 percent more work from the same robots using Physical Intelligence&rsquo;s models and in return lets the company learn from the data. Levine leaves it open: there could also be shared data or a consortium, and he cannot lay out &ldquo;an entire business model in a 30-second answer&rdquo; (15:05). What he is &ldquo;fairly convinced of&rdquo; is that robots will be varied and their data will matter.</p>
+<h3>What changed in 15 years</h3>
+<p>Around the mid-2010s, Levine worked on a Google project nicknamed the &ldquo;Arm Farm&rdquo;, where many robot arms tried things out on their own. They picked up skills, but &ldquo;What it was missing was prior knowledge&rdquo; (18:30): nobody could tell them to cook a meal. In the 2020s language models, then joined to vision, supplied such knowledge. Connecting them to robot practice led to the founding of Physical Intelligence.</p>
+<p>He calls robustness probably the hardest problem. It has two halves: do the expected job well, which takes practice data, and handle surprises with common sense, such as picking up a dropped part and cleaning it.</p>
+</div>
+<div class="sechead" id="s4"><div class="num">4</div><h2>How fast: in Levine&rsquo;s view, furniture well before a messy flat <span class="yr">21:29&ndash;34:56</span></h2></div>
+<div class="card">
+
+<h3>No firm date</h3>
+<p>Levine expects a turning point once many robots are out in the world. Until then progress may look slow from the outside. On practically usable robots he repeats an earlier estimate of &ldquo;single digits&rdquo; of years, which he himself calls a non-answer, and adds: &ldquo;I think if anything, these things are progressing faster than I would have thought&rdquo; (22:58).</p>
+<p>The host gives two tests: cleaning a holiday flat (an Airbnb) after a guest has left, and assembling boxed IKEA furniture. Levine says &ldquo;I honestly don&rsquo;t know the answer&rdquo; (24:57), but ranks them: furniture is a known, closed task, while a flat can contain anything. A coding assistant can work with a person at its side; a cleaning robot that needs a team next to it is pointless. So he thinks the furniture will happen &ldquo;much sooner&rdquo;. Asked whether it is plausible within a year: &ldquo;Yeah, I think so&rdquo; (26:09), with &ldquo;a lot of asterisks&rdquo;, for example whether it means any item or a fixed set.</p>
+<div class="explainer" id="c4"><span class="tag">Check 4 &middot; furniture assembly by a robot plausible within about a year &middot; C &ndash;</span><b>Open.</b> A forecast with the speaker&rsquo;s own conditions attached; it cannot be tested yet. <a href="#score">&uarr; Checks at a glance</a></div>
+<h3>Why long tasks are hard</h3>
+<p>An hour-long job needs more than good skills for each step, Levine says. It needs &ldquo;a huge repertoire of skills to handle all the things that will go wrong&rdquo; (27:06), such as a screw rolling under the couch. Without that, the chance of finishing shrinks rapidly as tasks get longer.</p>
+<p>Patel says the company&rsquo;s new model, π1, shows tasks getting longer, much like a well-known chart for coding AI.</p>
+<div class="explainer"><span class="tag">Background &middot; task horizon</span>METR, an AI testing organisation, measures how long a task (in human working time) AI agents can complete. Physical Intelligence uses a related idea for robots: the task length at which the robot still completes at least half the required steps.</div>
+<div class="explainer" id="c5"><span class="tag">Check 5 &middot; π1 handles much longer tasks than earlier models &middot; C 3/5</span><b>Unverifiable.</b> The company reports a horizon of nearly seven minutes for π1, against 39 seconds and 8 seconds for two earlier models. These are its own tests, not independently repeated, and the figure does not mean π1 reliably finishes a seven-minute job (<a href="https://theaiinsider.tech/2026/12/17/physical-intelligence-unveils-%CF%801-robot-ai-model-raises-1-5b-at-20-6b-valuation/">AI Insider, 17 Dec 2026</a>). <a href="#score">&uarr; Checks at a glance</a></div>
+<h3>Thinking and doing are tangled</h3>
+<p>The host suggests that general AI can already plan (&ldquo;move the couch&rdquo;), so perhaps only the low-level movement is missing. Levine says it is &ldquo;a bit of both&rdquo;. Software has clean building blocks; &ldquo;The real world basically never has clean abstractions&rdquo; (29:34). His example is peeling the film off a box of mushrooms: the tab may break or be missing, and at some point you reach for a knife. You only find that out by handling it, so the decision and the movement cannot be neatly separated.</p>
+<p>Patel raises OpenAI&rsquo;s computer-using agent (the captions call it Skydive) and asks if one unified model like it would suit robots. Levine reads it as support for the idea that understanding action is basic to real AI, and says the next step is systems trained on physical interaction itself.</p>
+<h3>The kittens</h3>
+<p>To illustrate, he describes an old experiment with pairs of kittens. One walks; the other rides in a basket and sees the same things without steering. He says the passive one &ldquo;develops much worse visual acuity&rdquo; (34:25). His point: experience you control teaches more, which may be why a small child learns movement from relatively little data.</p>
+<div class="explainer" id="c6"><span class="tag">Check 6 &middot; passive kittens developed much worse visual acuity &middot; C 4/5</span><b>Mostly true.</b> The 1963 study by Held and Hein had this design, and passive kittens failed tests of vision-guided behaviour such as placing a paw or avoiding a drop. It did not measure acuity (sharpness of sight), and basic visual reflexes were normal (<a href="https://www.lri.fr/~mbl/ENS/FONDIHM/2012/papers/about-HeldHein63.pdf">study summary</a>, <a href="https://www.simplypsychology.org/held-and-hein-1963.html">Simply Psychology</a>). His broader point, that self-controlled movement matters, matches the study. <a href="#score">&uarr; Checks at a glance</a></div>
+<p>He adds that language is only &ldquo;the tip of the iceberg&rdquo; of human abilities; much physical knowing is hard to put into words.</p>
+</div>
+<div class="sechead" id="s5"><div class="num">5</div><h2>Jobs: tasks are not jobs, and the two weigh the end state differently <span class="yr">36:55&ndash;53:50</span></h2></div>
+<div class="card">
+
+<h3>Why benchmarks have not yet meant mass layoffs</h3>
+<p>Patel observes that AI scores well on GDPval, a test of work tasks, yet &ldquo;there&rsquo;s been very little impact from current AIs on white-collar employment&rdquo; (38:13), as far as economists can tell.</p>
+<div class="explainer" id="c7"><span class="tag">Check 7 &middot; host: very little effect on white-collar employment so far &middot; C 3/5</span><b>Mostly true.</b> A late-December 2026 report finds the overall effect still modest, but says new evidence has convinced even many once-sceptical economists that AI is slowing hiring in some fields, especially for beginners (<a href="https://www.thestar.com.my/tech/tech-news/2026/12/26/is-ai-affecting-the-job-market-more-evidence-points-to-yes">The Star, 26 Dec</a>). Other causes are not ruled out. <a href="#score">&uarr; Checks at a glance</a></div>
+<p>Levine says he is no economist. From the AI side, a whole job is harder to fence in than a single task: an AI researcher codes and runs experiments, but also hunts for data and interviews new hires. He is very optimistic, &ldquo;perhaps a little bit irrationally so&rdquo; (40:07), that AI trained on physical experience will see the world more as people do and so come closer to some human flexibility; that goal, he says, is the true reason he works on robotics. He expects partly independent robots working around people, not &ldquo;mechanical people walking onto a job site&rdquo; (41:04).</p>
+<p>His picture is the personal computer: once a room-sized industrial machine, now even inside refrigerators. Robots could likewise be many small specialised devices running a shared model of physical interaction, until in 2050 people ask where the robots are while surrounded by them.</p>
+<h3>Where the host disagrees</h3>
+<p>Patel thinks physical automation would feel different from more office automation: factories that build factories, plus automated mining and transport, would expand physical output. Levine says he would hope so, but questions whether everyday life changes that sharply (he asks whether self-driving Waymo taxis have drastically changed what having a car is like). He is sure industry will change significantly over time, mostly out of view, and suspects the larger changes will be things not done today at all, which usually creates new work for people.</p>
+<p>The host answers that if machines can do everything a person can, &ldquo;I think it&rsquo;s bad news for humans as laborers&rdquo; (46:33). His own position: automating physical production is good, &ldquo;but it will still result in most people losing their jobs&rdquo; (48:13); with democracy and redistribution everyone could still be better off. He says parts of the tech industry are not straight about this.</p>
+<p>Levine first answers why automation is good at all: much useful physical work is not being done. On jobs he calls the host&rsquo;s point &ldquo;valid&rdquo; and says &ldquo;we should be upfront about the potential for technology to displace jobs&rdquo; (51:34). He keeps two reservations: the path may matter a great deal, because abilities arrive unevenly, and new abilities mean it is not a simple split of a fixed pile of work between people and machines. He also grants that if an employer really thought an AI (his example is Claude) could do everything its software engineers do, he thinks they would be fired; in his view that job has not yet been automated, though it might be in a year or two.</p>
+<h3>Data centres and homes</h3>
+<p>Patel suggests the first valuable robot job may be wiring data centres for AI. Levine stresses flexibility: plugging in a cable is one skill, coping with everything unexpected is the hurdle. Homes are an extreme case of that, and a good reason to build general-purpose systems.</p>
+</div>
+<div class="sechead" id="s6"><div class="num">6</div><h2>Hardware, a yardstick, and learning on the job <span class="yr">55:14&ndash;1:10:35</span></h2></div>
+<div class="card">
+
+<h3>Hardware</h3>
+<p>Asked for a median year for robots matching a person steering them by remote control (&ldquo;teleoperation&rdquo;), Levine declines: for unfamiliar tasks that amounts to asking when AI will match humans in everything, and he has no more informed answer than others, though he thinks things are moving very quickly. Whether hardware is a bottleneck depends, he says, on what for. He thinks it &ldquo;is not the bottleneck for development of AI technology&rdquo; (56:59), but once models are capable, better hardware will be wanted for particular jobs, from huge construction machines to tiny surgical tools.</p>
+<h3>What to measure</h3>
+<p>His team&rsquo;s yardstick is how long a task can last, chosen as a stand-in for flexibility: in a longer, realistic task more things go wrong. Repeating one movement millions of times would not count. By this measure the old models were &ldquo;not very good&rdquo;, and recent changes raised it quickly, mainly by linking what the model sees and understands to what it does. On what will drive further progress, &ldquo;we have guesses, but I don&rsquo;t think we have concrete answers&rdquo; (1:00:58); more data certainly helps, he says, and model size probably.</p>
+<h3>Outside the demos</h3>
+<p>The host asks whether the robot could, say, re-sort misplaced books. The company tests with task requests written by another AI model. Short ones often resemble training material; the longest do not. Many fail. Levine says he would have to test the book case, and that an unfamiliar job such as repairing underwater cables would probably score 0 percent. The aim for now is &ldquo;to show that we have a recipe&rdquo; (1:03:37), which would then need data from each new field.</p>
+<h3>Learning during use</h3>
+<p>Some argue that a model only needs to adapt within a conversation and never change itself. Levine says you need both.</p>
+<div class="explainer"><span class="tag">Background &middot; in-context learning and weight updates</span>In-context learning is like short-term memory: the model uses what is in front of it. A weight update changes the model&rsquo;s internal numbers, so the lesson stays and connects with older knowledge.</div>
+<p>&ldquo;I think in the long run, weight updates are actually really important&rdquo; (1:05:21), he says, if a system is to keep learning and one day discover things people never did. Looking back, he says it makes sense that today&rsquo;s reward-based training works on language models; it depends on having a good practice world, such as a coding environment. His surprise of the decade is coding assistants: better than expected at predicting what code will do, yet still needing more spoon-feeding than he would have guessed.</p>
+</div>
+<div class="partband" id="p2"><div class="pl">Part II</div><h2>Other views</h2><p>Named positions on the same questions. Our searches turned up summaries and reposts of this episode but no substantive reaction to it, so none of the following is a reply to it.</p></div>
+<div class="card">
+<h3>Can the labs&rsquo; general models simply run robots?</h3>
+<p><b>Leaning yes:</b> researchers at OpenAI are reported to believe that general models such as its GPT-6 Astra can control robots directly. An Nvidia study, as reported, found an Astra-based agent succeeding in 74.8 percent of simulated handling tasks against 51.0 percent for specialised robot models; results on real hardware were much weaker, with 7 of 100 desk tasks completed (a specialised model managed none), and costs were high (<a href="https://dev.to/frankchu/748-in-sim-36-a-task-openai-killed-its-robot-team-2807">DEV Community</a>, <a href="https://aiweekly.co/alerts/openai-folds-robotics-team-into-main-research-and-applied-orgs">AI Weekly, Nov 2026</a>). <b>Not yet:</b> the researchers Russ Tedrake, Guanya Shi and Pete Florence told Fortune that general models have not solved intelligence in physical bodies (paraphrased by a <a href="https://dev.to/frankchu/748-in-sim-36-a-task-openai-killed-its-robot-team-2807">secondary report</a>; Florence co-founded a robot-model company and Tedrake runs a robotics company, so both have their own stake).</p>
+
+<h3>Which data will count?</h3>
+<p><b>Jim Fan</b> of Nvidia argued in spring 2026 that video of people doing things, filmed from their own point of view, will be the main source, with remote-control recording being phased out and simulation moving to AI-generated worlds (<a href="https://www.thedeepfeed.ai/posts/2026-05-01-jim-fan-robotics-llm-playbook/">The Deep Feed</a>). <b>Siyan Wang</b>, writing in June 2026, sees every source as limited and argues for combining them; few deployed robots yet do useful work on their own (<a href="https://physicalstack.substack.com/p/what-openais-robotics-restart-reveals">The Physical Stack</a>). Levine puts more weight on experience from deployed robots, without calling it the only source.</p>
+
+<h3>Who ends up ahead?</h3>
+<p>One mid-2026 <a href="https://aiproem.substack.com/p/bodies-are-cheap-data-is-not-a-mid">analysis (AI Proem)</a> expects the lasting advantage to lie with whoever can put a large fleet to work and collect its data, and says it is too early to name winners. The line between labs and robot companies could also shift. According to <a href="https://nextsignalprediction.substack.com/p/talent-is-the-earlier-signal-openai">one secondary post</a>, the press outlet The Information reported early talks in spring 2026 about Anthropic buying Physical Intelligence. We did not read that report and found no confirmation.</p>
+
+<h3>Jobs</h3>
+<p>Economists cited in the <a href="https://www.thestar.com.my/tech/tech-news/2026/12/26/is-ai-affecting-the-job-market-more-evidence-points-to-yes">26 December report</a> see early damage to entry-level hiring but a modest overall effect, and many consider Anthropic chief Dario Amodei&rsquo;s warning about half of entry-level office jobs too fast (Anthropic makes the model that compiled this piece). That evidence concerns office work, not physical robots.</p>
+
+</div>
+<div class="sechead" id="step"><div class="num">&#8594;</div><h2>Stepping back</h2></div>
+<div class="card"><p>Levine&rsquo;s core argument, that robots need data tied to the real job and the ability to recover from surprises, is reasoning and experience more than a set of checkable facts, and he marks much of the future as unknown. Of the few checks, the clearest error is the host&rsquo;s: &ldquo;almost all&rdquo; overstates China&rsquo;s production share. His $200 billion of cash for Anthropic, the maker of the model that compiled this piece, is far above the last reported $131.8 billion, and only a calculation gets there. Levine&rsquo;s kitten example names the wrong measurement but keeps the study&rsquo;s direction. His company&rsquo;s progress figures are its own.</p>
+<p>Documented interests: Levine is a co-founder of Physical Intelligence, a robotics model company, so he has a stake in how this question comes out; the company was reported in December 2026 to have raised more than $1.5 billion at a $20.6 billion valuation. The episode carries paid spots for Antithesis, WorkOS and Jane Street. Anthropic, whose model compiled this piece, is one of the labs under discussion, and according to a second-hand, unconfirmed report it held early talks about buying Levine&rsquo;s company.</p></div>
+<div class="sechead" id="score"><div class="num">&#10003;</div><h2>Checks at a glance</h2></div>
+<div class="card">
+<p class="sub">C is our confidence in the evidence: 5 primary source, 4 two independent sources, 3 one credible source, 2 aggregator only.</p>
+<table><tr><th>Check</th><th>Claim</th><th>Verdict</th><th>C</th></tr>
+<tr><td><a href="#c1">1</a></td><td>Large labs are building up robotics (host)</td><td>Mostly true</td><td>3/5</td></tr>
+<tr><td><a href="#c2">2</a></td><td>Almost all robotics equipment is made in China (host)</td><td>Wrong figure</td><td>5/5</td></tr>
+<tr><td><a href="#c3">3</a></td><td>Anthropic has $200 billion of cash (host)</td><td>Unverifiable</td><td>3/5</td></tr>
+<tr><td><a href="#c4">4</a></td><td>Furniture assembly by a robot plausible within about a year (Levine)</td><td>Open</td><td>&ndash;</td></tr>
+<tr><td><a href="#c5">5</a></td><td>π1 handles much longer tasks than earlier models (raised by host; company figures)</td><td>Unverifiable</td><td>3/5</td></tr>
+<tr><td><a href="#c6">6</a></td><td>Passive kittens developed much worse visual acuity (Levine)</td><td>Mostly true</td><td>4/5</td></tr>
+<tr><td><a href="#c7">7</a></td><td>Very little effect on white-collar employment so far (host)</td><td>Mostly true</td><td>3/5</td></tr>
+</table>
+</div>
+<div class="sechead" id="src"><div class="num">&#167;</div><h2>Sources</h2></div>
+<div class="card"><ul class="tight">
+<li><a href="https://www.youtube.com/watch?v=ZEheHVY89Iw">Dwarkesh Podcast on YouTube: the episode (transcript)</a></li>
+<li><a href="https://dwarkesh.com/p/sergey-levine-2">Dwarkesh Patel&rsquo;s site: episode page, titled &ldquo;Sergey Levine - Will we unlock general-purpose robotics in 2027?&rdquo;, dated 22 Dec 2026</a></li>
+<li><a href="https://theaiinsider.tech/2026/12/17/physical-intelligence-unveils-%CF%801-robot-ai-model-raises-1-5b-at-20-6b-valuation/">AI Insider, 17 Dec 2026: π1 figures and funding (single source; company tests; funding via Reuters)</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm">Anthropic, amended stock-market filing (primary; first part read)</a></li>
+<li><a href="https://fourweekmba.com/ai-anthropics-ipo-cash-could-earn-9-9b-a-year-in-t-bills/">FourWeekMBA: cash including share-sale proceeds (secondary, citing the final prospectus)</a></li>
+<li><a href="https://ifr.org/img/worldrobotics/Editorial_WR_2026_-_Industrial_Robots.pdf">IFR, World Robotics 2026 editorial: China&rsquo;s production share</a></li>
+<li><a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">IFR press release: installations</a></li>
+<li><a href="https://aiweekly.co/alerts/openai-folds-robotics-team-into-main-research-and-applied-orgs">AI Weekly: OpenAI robotics reorganisation (builds on Fortune, which we did not read)</a></li>
+<li><a href="https://nextsignalprediction.substack.com/p/talent-is-the-earlier-signal-openai">Next Signal, 10 Dec 2026: robotics hiring at OpenAI and Anthropic (one author&rsquo;s count; also our only route to The Information&rsquo;s report on acquisition talks)</a></li>
+<li><a href="https://dev.to/frankchu/748-in-sim-36-a-task-openai-killed-its-robot-team-2807">DEV Community: researcher reactions (paraphrase of Fortune) and Nvidia study figures (single source)</a></li>
+<li><a href="https://www.thestar.com.my/tech/tech-news/2026/12/26/is-ai-affecting-the-job-market-more-evidence-points-to-yes">The Star, 26 Dec 2026: AI and the job market (single report summarising several studies)</a></li>
+<li><a href="https://www.lri.fr/~mbl/ENS/FONDIHM/2012/papers/about-HeldHein63.pdf">Course note on Held and Hein (1963)</a></li>
+<li><a href="https://www.simplypsychology.org/held-and-hein-1963.html">Simply Psychology on Held and Hein (1963)</a></li>
+<li><a href="https://www.thedeepfeed.ai/posts/2026-05-01-jim-fan-robotics-llm-playbook/">The Deep Feed: Jim Fan&rsquo;s talk (single source)</a></li>
+<li><a href="https://physicalstack.substack.com/p/what-openais-robotics-restart-reveals">Siyan Wang, The Physical Stack, June 2026</a></li>
+<li><a href="https://aiproem.substack.com/p/bodies-are-cheap-data-is-not-a-mid">AI Proem: humanoid data and shipments (single source)</a></li>
+</ul></div>
+<div class="foot">Written with an Anthropic model (Claude). As of 31 Dec 2026.</div>
+</div>
+</body>
+</html>
